@@ -20,9 +20,9 @@ export default function Footer() {
             decoding="async"
           />
           <p className="text-sm leading-relaxed text-neutral-400">
-            Edilizia 24 Ore è il magazine online dedicato al mondo delle costruzioni: notizie
-            quotidiane su bonus, normative e mercato, classifiche dei migliori prodotti e guide
-            pratiche per professionisti e privati.
+            Edilizia 24 Ore si occupa di bonus e fisco edilizio: detrazioni, Conto Termico, IVA
+            agevolata e crediti d’imposta, con requisiti e scadenze spiegati per privati, imprese
+            e tecnici.
           </p>
         </div>
 

@@ -31,7 +31,7 @@ const distDir = path.join(rootDir, 'dist');
 const SITE_URL = 'https://www.edilizia24ore.it';
 const SITE_NAME = 'Edilizia 24 Ore';
 const SITE_DESCRIPTION =
-  "Il portale dell'edilizia italiana: news quotidiane su bonus edilizi, normative, mercato immobiliare, innovazione e sostenibilità, più guide e classifiche per professionisti e privati.";
+  "Bonus e fisco edilizio: detrazioni per casa e condominio, Conto Termico, IVA agevolata e crediti d’imposta, con requisiti e scadenze per privati e imprese.";
 
 /* ------------------------------------------------------------------ */
 /* Article metadata extraction (TypeScript AST, regex-free)            */

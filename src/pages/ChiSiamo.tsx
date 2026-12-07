@@ -8,24 +8,24 @@ import { breadcrumbLd } from '@/lib/seo';
 // describes the process instead of listing people a reader could not verify.
 const DESKS = [
   {
-    area: 'Bonus e fiscalità',
+    area: 'Detrazioni',
     detail:
-      'Aliquote, massimali, requisiti e adempimenti verso Agenzia delle Entrate ed ENEA, sempre riferiti al provvedimento che li istituisce.',
+      'Bonus ristrutturazioni, ecobonus, sismabonus e bonus mobili: aliquote, massimali, requisiti e adempimenti verso Agenzia delle Entrate ed ENEA, sempre riferiti al provvedimento che li istituisce.',
   },
   {
-    area: 'Normative e cantiere',
+    area: 'Conto Termico',
     detail:
-      'Decreti, recepimenti di direttive europee, criteri ambientali minimi e sicurezza sul lavoro, con le scadenze operative.',
+      'Incentivi GSE per impianti ed efficienza energetica: chi può chiederli, quali interventi rientrano, come si presenta la domanda e in quanto tempo arriva il contributo.',
   },
   {
-    area: 'Impianti ed energia',
+    area: 'IVA in edilizia',
     detail:
-      'Pompe di calore, caldaie, fotovoltaico e isolamento: dati di targa dichiarati dai costruttori e rendimenti stagionali a confronto.',
+      'Aliquote agevolate al 4% e al 10%, beni significativi, reverse charge e fatturazione dei lavori, con le regole che valgono per imprese e committenti.',
   },
   {
-    area: 'Materiali e progetto',
+    area: 'Crediti d’imposta',
     detail:
-      'Serramenti, rivestimenti, pavimenti e finiture, con prezzi indicativi di mercato e destinazione d’uso.',
+      'Cessione del credito e sconto in fattura dove ancora ammessi, compensazione, controlli e responsabilità di chi cede e di chi acquista.',
   },
 ];
 
@@ -54,10 +54,12 @@ export default function ChiSiamo() {
 
           <div className="article-body mt-6">
             <p>
-              Edilizia 24 Ore è un magazine online indipendente dedicato ai bonus edilizi e alla
-              fiscalità della casa: detrazioni, ecobonus, Conto Termico e sismabonus spiegati con
-              requisiti, massimali e scadenze. Anche le guide di confronto sui prodotti nascono da
-              lì: servono a capire quali interventi e quali soluzioni danno davvero diritto
+              Edilizia 24 Ore è una testata online indipendente che si occupa di bonus e fisco
+              edilizio: detrazioni per la casa e il condominio, Conto Termico, IVA agevolata nei
+              lavori edili, crediti d'imposta, cessione e sconto in fattura. Scriviamo per i
+              privati che ristrutturano, per le imprese e per i tecnici che seguono le pratiche,
+              con requisiti, massimali, scadenze e adempimenti. Anche le guide di confronto sui
+              prodotti nascono da lì: servono a capire quali interventi danno diritto
               all'agevolazione.
             </p>
             <p>

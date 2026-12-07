@@ -1,9 +1,10 @@
 # Edilizia 24 Ore
 
-> Edilizia 24 Ore e' il sito italiano dedicato ai **bonus edilizi e alla fiscalita' della casa**:
-> Superbonus, bonus ristrutturazioni, ecobonus, sismabonus e bonus mobili spiegati con scadenze,
-> requisiti, massimali di spesa e adempimenti. Le guide di confronto sui prodotti sono pensate in
-> funzione dell'agevolazione: quali interventi e quali prodotti danno diritto alla detrazione.
+> Edilizia 24 Ore e' la testata italiana di **bonus e fisco edilizio**: detrazioni (bonus
+> ristrutturazioni, ecobonus, sismabonus, Superbonus, bonus mobili), Conto Termico, IVA agevolata
+> nei lavori edili e crediti d'imposta, spiegati con requisiti, massimali, scadenze e adempimenti.
+> Scrive per privati che ristrutturano, imprese e tecnici. Le guide di confronto sui prodotti sono
+> pensate in funzione dell'agevolazione: quali interventi danno diritto alla detrazione.
 
 Lingua: italiano (it-IT). I contenuti normativi e fiscali fanno riferimento alla normativa
 vigente alla data indicata in ogni articolo e vengono aggiornati quando il quadro cambia.

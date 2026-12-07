@@ -22,7 +22,7 @@ const NEWS_SUBCATEGORIES: NewsSubcategory[] = [
   'Sostenibilità',
 ];
 
-const HOME_TITLE = "Edilizia 24 Ore — Bonus edilizi, incentivi e fiscalità della casa";
+const HOME_TITLE = "Edilizia 24 Ore — Bonus e fisco edilizio";
 
 export default function Home() {
   const data = useMemo(() => {
@@ -73,7 +73,7 @@ export default function Home() {
         {...(data.featured.image
           ? { ogImage: absoluteUrl(data.featured.image.src), ogImageWidth: 1200, ogImageHeight: 675 }
           : {})}
-        keywords={['edilizia', 'costruzioni', 'bonus edilizi 2026', 'ristrutturazioni', 'normative edilizia']}
+        keywords={['bonus edilizi 2026', 'detrazioni', 'conto termico', 'iva agevolata edilizia', 'crediti d\'imposta']}
         jsonLd={jsonLd}
       />
 
@@ -81,7 +81,7 @@ export default function Home() {
         <AdSlot id="leaderboard-home-top" format="leaderboard" className="my-6" />
 
         <h1 className="sr-only">
-          Edilizia 24 Ore: bonus edilizi, detrazioni e fiscalità della casa
+          Edilizia 24 Ore: bonus e fisco edilizio
         </h1>
 
 
