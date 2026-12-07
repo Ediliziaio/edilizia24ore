@@ -101,7 +101,7 @@ function calcola(intervento: Intervento, principale: boolean, spesa: number): Es
       detrazioneOrdinaria(
         'Sismabonus',
         MASSIMALE_ORDINARIO,
-        'Le aliquote possono variare con la riduzione di classe di rischio certificata da un tecnico abilitato.',
+        'Nel 2026 il Sismabonus ha le stesse aliquote del Bonus ristrutturazioni: le maggiorazioni per la riduzione della classe di rischio sono finite con il 2024. Serve comunque l’asseverazione di un tecnico abilitato.',
       ),
     );
   }

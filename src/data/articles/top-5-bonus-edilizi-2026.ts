@@ -20,7 +20,7 @@ const article: Article = {
     'GSE',
   ],
   publishedAt: '2026-06-15T09:00:00+02:00',
-  updatedAt: '2026-07-12T10:00:00+02:00',
+  updatedAt: '2026-12-07T10:00:00+01:00',
   author: { name: 'Redazione Edilizia 24 Ore', role: '' },
   readingTime: 10,
   faq: [
@@ -53,7 +53,7 @@ const article: Article = {
     {
       heading: 'Bonus edilizi 2026: la Top 5 in sintesi',
       paragraphs: [
-        'Quali sono i bonus edilizi attivi nel 2026? Le cinque misure principali sono: Bonus ristrutturazioni (50% sull’abitazione principale, 36% sulle altre unità, massimale 96.000 euro), Ecobonus per l’efficientamento energetico, Sismabonus fino all’80%, Conto Termico 3.0 con incentivo diretto GSE fino al 65% e Bonus mobili al 50%. Li ha confermati la Legge di Bilancio 2026.',
+        'Quali sono i bonus edilizi attivi nel 2026? Le cinque misure principali sono: Bonus ristrutturazioni (50% sull’abitazione principale, 36% sulle altre unità, massimale 96.000 euro), Ecobonus per l’efficientamento energetico, Sismabonus (50% prima casa, 36% altre unità), Conto Termico 3.0 con incentivo diretto GSE fino al 65% e Bonus mobili al 50%. Li ha confermati la Legge di Bilancio 2026.',
         'La cornice è quella della [Legge di Bilancio 2026](/articolo/news-bonus-ristrutturazioni-50-2026), che ha confermato l’impianto a doppia aliquota introdotto l’anno precedente: 50% per l’abitazione principale, 36% per le altre unità immobiliari, con l’obiettivo dichiarato di concentrare la spesa pubblica sulla prima casa. Il massimale di riferimento del Bonus ristrutturazioni resta di 96.000 euro per unità immobiliare, recuperabile in 10 quote annuali di pari importo.',
         'Attenzione al metodo: la scelta del bonus va fatta prima dell’avvio dei lavori, perché titoli edilizi, bonifici e pratiche ENEA o GSE non sono intercambiabili a posteriori. In questa Top 5 analizziamo per ogni misura aliquote, massimali, interventi ammessi ed errori da evitare, con un’avvertenza: dove i decreti attuativi 2026 risultano ancora in itinere, segnaliamo esplicitamente i punti in attesa di chiarimento. Per tutti gli aggiornamenti su aliquote e scadenze, segui la [sezione Bonus e Fisco](/categoria/bonus-fisco).',
       ],
@@ -75,9 +75,9 @@ const article: Article = {
       ],
     },
     {
-      heading: '3. Chi può richiedere il Sismabonus fino all’80%?',
+      heading: '3. Chi può richiedere il Sismabonus nel 2026?',
       paragraphs: [
-        'Il Sismabonus resta nel 2026 la misura con le aliquote potenzialmente più alte: per gli interventi di riduzione del rischio sismico su edifici situati nelle zone classificate 1, 2 e 3, la detrazione può arrivare all’80% quando i lavori determinano il passaggio a due classi di rischio inferiori, con scaglioni intermedi per il miglioramento di una sola classe. Il massimale di spesa è di 96.000 euro per unità immobiliare e per anno.',
+        'Il Sismabonus copre gli interventi di riduzione del rischio sismico su edifici situati nelle zone classificate 1, 2 e 3. Le aliquote maggiorate legate al salto di classe di rischio (70-80%, fino all’85% nei condomini) sono finite con il 2024: dal 2025, e per tutto il 2026 grazie alla Legge di Bilancio 2026, il Sismabonus segue le stesse aliquote del Bonus ristrutturazioni, 50% sull’abitazione principale e 36% sulle altre unità, con massimale di 96.000 euro per unità immobiliare e recupero in 10 anni. Dal 2027, salvo nuove proroghe, le aliquote sono previste al 36% e al 30%.',
         'La platea è più ampia di quanto si pensi: non solo consolidamento strutturale di edifici storici, ma anche rinforzo di solai, cerchiature, catene e controventi in edifici ordinari situati in zone a rischio. La condizione tecnica è la doppia classificazione di rischio, prima e dopo l’intervento, asseverata da un professionista abilitato con i metodi convenzionali previsti dalle linee guida.',
         'Vale la regola di non cumulabilità con il Bonus ristrutturazioni sulla stessa spesa, ma la combinazione per interventi distinti è frequente nei cantieri di ristrutturazione integrale: Sismabonus sulle strutture, Bonus ristrutturazioni su finiture e impianti. In caso di demolizione e ricostruzione vale invece il Sismabonus ricostruzione, con disciplina dedicata.',
       ],

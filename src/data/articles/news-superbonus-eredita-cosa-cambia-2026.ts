@@ -21,7 +21,7 @@ const article: Article = {
     'conto termico 3.0',
   ],
   publishedAt: '2026-06-17T09:00:00+02:00',
-  updatedAt: '2026-07-15T10:00:00+02:00',
+  updatedAt: '2026-12-07T10:00:00+01:00',
   author: { name: 'Redazione Edilizia 24 Ore', role: '' },
   readingTime: 10,
   faq: [
@@ -47,7 +47,7 @@ const article: Article = {
     },
     {
       q: 'Quali bonus usare al posto del Superbonus per i nuovi lavori?',
-      a: 'Per i cantieri avviati nel 2026 il riferimento sono le detrazioni ordinarie: Bonus ristrutturazioni al 50% sull’abitazione principale (36% sulle altre unità) fino a 96.000 euro, Ecobonus con massimali per intervento, Sismabonus fino all’80% per la riduzione del rischio sismico e Conto Termico 3.0 con incentivo diretto GSE.',
+      a: 'Per i cantieri avviati nel 2026 il riferimento sono le detrazioni ordinarie: Bonus ristrutturazioni al 50% sull’abitazione principale (36% sulle altre unità) fino a 96.000 euro, Ecobonus con massimali per intervento, Sismabonus con le stesse aliquote (50% e 36%) per la riduzione del rischio sismico e Conto Termico 3.0 con incentivo diretto GSE.',
     },
   ],
   sections: [
@@ -94,7 +94,7 @@ const article: Article = {
     {
       heading: 'Quali bonus usare al posto del Superbonus nel 2026?',
       paragraphs: [
-        'Per chi oggi pianifica lavori — eredi compresi, che spesso ristrutturano proprio gli immobili ricevuti in successione — il panorama operativo del 2026 è quello delle detrazioni ordinarie. [Bonus ristrutturazioni al 50%](/articolo/news-bonus-ristrutturazioni-50-2026) sull’abitazione principale e al 36% sulle altre unità, con massimale di 96.000 euro e recupero in 10 anni; [Ecobonus](/articolo/top-5-bonus-edilizi-2026) con la stessa doppia aliquota e massimali dedicati per cappotto, generatori e infissi; Sismabonus fino all’80% per il miglioramento di due classi di rischio.',
+        'Per chi oggi pianifica lavori — eredi compresi, che spesso ristrutturano proprio gli immobili ricevuti in successione — il panorama operativo del 2026 è quello delle detrazioni ordinarie. [Bonus ristrutturazioni al 50%](/articolo/news-bonus-ristrutturazioni-50-2026) sull’abitazione principale e al 36% sulle altre unità, con massimale di 96.000 euro e recupero in 10 anni; [Ecobonus](/articolo/top-5-bonus-edilizi-2026) con la stessa doppia aliquota e massimali dedicati per cappotto, generatori e infissi; Sismabonus per gli interventi antisismici, anch’esso al 50% e al 36%: le aliquote maggiorate per il salto di classe di rischio sono finite con il 2024.',
         'A questi si aggiunge il [Conto Termico 3.0](/articolo/news-conto-termico-3-0-incentivi-2026), incentivo diretto GSE particolarmente utile per chi, come molti eredi, ha redditi medio-bassi e poca capienza IRPEF: l’incentivo non richiede detrazione e arriva sul conto corrente in tempi brevi. La regola trasversale resta la non cumulabilità sulla stessa spesa, con possibilità di combinare misure diverse su interventi diversi.',
         'Il cambio di paradigma rispetto agli anni del 110% è netto: finita l’era del "tutto gratis" a carico della fiscalità generale, il 2026 premia la pianificazione. Un computo metrico serio, un tecnico che confronti [i regimi incentivo](/categoria/bonus-fisco) prima dell’apertura del cantiere e una verifica preventiva della capienza fiscale valgono oggi più di qualsiasi aliquota maggiorata.',
       ],

@@ -21,7 +21,7 @@ const article: Article = {
     'Legge di Bilancio 2026',
   ],
   publishedAt: '2026-06-29T09:00:00+02:00',
-  updatedAt: '2026-07-15T11:00:00+02:00',
+  updatedAt: '2026-12-07T10:00:00+01:00',
   author: { name: 'Redazione Edilizia 24 Ore', role: '' },
   readingTime: 11,
   faq: [
@@ -87,7 +87,7 @@ const article: Article = {
     {
       heading: 'Bonus ristrutturazioni o Ecobonus: quale conviene nel 2026?',
       paragraphs: [
-        "Il 2026 presenta un [panorama di incentivi stratificato](/articolo/top-5-bonus-edilizi-2026), in cui il Bonus ristrutturazioni funge da misura di base. Ecobonus (50% prima casa, 36% altre unità, con massimali per tipologia di intervento) si applica agli interventi di efficientamento energetico e può essere più conveniente del Bonus ristrutturazioni quando i massimali specifici sono elevati, come per cappotto termico e generatori. Il Sismabonus copre invece gli interventi antisismici con aliquote fino all'80% per il miglioramento di due classi di rischio, secondo scaglioni e zone sismiche.",
+        "Il 2026 presenta un [panorama di incentivi stratificato](/articolo/top-5-bonus-edilizi-2026), in cui il Bonus ristrutturazioni funge da misura di base. Ecobonus (50% prima casa, 36% altre unità, con massimali per tipologia di intervento) si applica agli interventi di efficientamento energetico e può essere più conveniente del Bonus ristrutturazioni quando i massimali specifici sono elevati, come per cappotto termico e generatori. Il Sismabonus copre invece gli interventi antisismici nelle zone sismiche 1, 2 e 3, con le stesse aliquote del 2026 (50% prima casa, 36% altre unità): le maggiorazioni legate al salto di classe di rischio sono finite con il 2024.",
         "Il [Conto Termico 3.0](/articolo/news-conto-termico-3-0-incentivi-2026) resta l'alternativa non fiscale per pompe di calore, collettori solari e generatori a biomassa, con erogazione diretta GSE. La regola aurea del 2026 è la non cumulabilità sulla stessa spesa: ogni euro di fattura può essere coperto da un solo incentivo. La pianificazione con un professionista prima dell'avvio dei lavori permette però di assegnare a ciascun intervento il regime più favorevole, massimizzando il beneficio complessivo.",
         "In prospettiva, la tendenza legislativa punta a semplificare: le bozze di riforma circolate nella primavera 2026 ipotizzano per il 2027 un testo unico delle [agevolazioni edilizie](/categoria/bonus-fisco) con aliquote progressive per reddito. Per ora, la cornice del Bonus ristrutturazioni al 50% resta il pilastro su cui famiglie e imprese stanno programmando i cantieri della seconda metà del 2026.",
       ],
