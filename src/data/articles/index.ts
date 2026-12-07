@@ -11,7 +11,6 @@ import top10MiglioriInfissiPvc2026 from './top-10-migliori-infissi-pvc-2026';
 import top10MaterialiIsolantiCappottoTermico from './top-10-materiali-isolanti-cappotto-termico';
 import top10SoftwareProgettazioneEdileBim from './top-10-software-progettazione-edile-bim';
 import top10PavimentiInterni2026 from './top-10-pavimenti-interni-2026';
-import top10CaldaieACondensazione2026 from './top-10-caldaie-a-condensazione-2026';
 import top10ImpiantiFotovoltaiciDomestici2026 from './top-10-impianti-fotovoltaici-domestici-2026';
 import top10FacciateVentilateRivestimenti from './top-10-facciate-ventilate-rivestimenti';
 import top10ScaleInterneModerne from './top-10-scale-interne-moderne';
@@ -33,7 +32,6 @@ import newsSicurezzaCantieriDecreto2026 from './news-sicurezza-cantieri-decreto-
 import newsMercatoImmobiliarePrezzi2026 from './news-mercato-immobiliare-prezzi-2026';
 import newsSettoreCostruzioni2026RapportoAnce from './news-settore-costruzioni-2026-rapporto-ance';
 import newsPrezziMaterialiCostruzione2026 from './news-prezzi-materiali-costruzione-2026';
-import newsStampa3dEdiliziaItalia from './news-stampa-3d-edilizia-italia';
 import newsCalcestruzzoSostenibileInnovazioni from './news-calcestruzzo-sostenibile-innovazioni';
 import newsFotovoltaicoPlugPlayBalcone from './news-fotovoltaico-plug-play-balcone';
 import newsEdiliziaLegnoCltSostenibilita from './news-edilizia-legno-clt-sostenibilita';
@@ -48,7 +46,6 @@ const all: Article[] = [
   top10MaterialiIsolantiCappottoTermico,
   top10SoftwareProgettazioneEdileBim,
   top10PavimentiInterni2026,
-  top10CaldaieACondensazione2026,
   top10ImpiantiFotovoltaiciDomestici2026,
   top10FacciateVentilateRivestimenti,
   top10ScaleInterneModerne,
@@ -66,7 +63,6 @@ const all: Article[] = [
   newsMercatoImmobiliarePrezzi2026,
   newsSettoreCostruzioni2026RapportoAnce,
   newsPrezziMaterialiCostruzione2026,
-  newsStampa3dEdiliziaItalia,
   newsCalcestruzzoSostenibileInnovazioni,
   newsFotovoltaicoPlugPlayBalcone,
   newsEdiliziaLegnoCltSostenibilita,

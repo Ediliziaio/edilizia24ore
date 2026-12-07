@@ -58,6 +58,16 @@
       "source": "/articolo/news-direttiva-case-green-recepimento-italia",
       "destination": "https://www.rassegnaedile.it/normative/direttiva-case-green-cosa-cambia/",
       "permanent": true
+    },
+    {
+      "source": "/articolo/news-stampa-3d-edilizia-italia",
+      "destination": "https://www.rassegnaedile.it/tecnologie-innovazione/stampa-3d-edilizia-case/",
+      "permanent": true
+    },
+    {
+      "source": "/articolo/top-10-caldaie-a-condensazione-2026",
+      "destination": "https://www.mediaedile.it/impianti/top-5-caldaie-condensazione-2026",
+      "permanent": true
     }
   ],
   "headers": [
