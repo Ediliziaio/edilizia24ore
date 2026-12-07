@@ -53,6 +53,11 @@
       "source": "/autore/:slug*",
       "destination": "https://www.edilizia24ore.it/chi-siamo",
       "permanent": true
+    },
+    {
+      "source": "/articolo/news-direttiva-case-green-recepimento-italia",
+      "destination": "https://www.rassegnaedile.it/normative/direttiva-case-green-cosa-cambia/",
+      "permanent": true
     }
   ],
   "headers": [

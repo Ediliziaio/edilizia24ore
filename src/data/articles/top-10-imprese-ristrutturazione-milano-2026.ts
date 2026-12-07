@@ -118,7 +118,7 @@ const article: Article = {
     {
       heading: 'Mercato, tempi e tendenze dei cantieri milanesi nel 2026',
       paragraphs: [
-        'Il 2026 conferma due fenomeni: la carenza di manodopera qualificata, che ha spinto il costo orario delle squadre specializzate in crescita del 6-8% annuo, e la stabilizzazione dei prezzi dei materiali dopo gli anni volatili, con eccezioni su legno e alluminio. La domanda resta sostenuta dalla combinazione di bonus fiscali e dalla prospettiva della [Direttiva Case Green](/articolo/news-direttiva-case-green-recepimento-italia), che spinge molti proprietari ad anticipare la riqualificazione energetica prima delle scadenze europee.',
+        'Il 2026 conferma due fenomeni: la carenza di manodopera qualificata, che ha spinto il costo orario delle squadre specializzate in crescita del 6-8% annuo, e la stabilizzazione dei prezzi dei materiali dopo gli anni volatili, con eccezioni su legno e alluminio. La domanda resta sostenuta dalla combinazione di bonus fiscali e dalla prospettiva della [Direttiva Case Green](https://www.rassegnaedile.it/normative/direttiva-case-green-cosa-cambia/), che spinge molti proprietari ad anticipare la riqualificazione energetica prima delle scadenze europee.',
         'La tendenza progettuale dominante è l\u2019intervento integrato: un solo cantiere per distribuzione interna, impianti, efficienza energetica e domotica, che massimizza le detrazioni e riduce i disagi. In sintesi: a Milano nel 2026 l\u2019impresa giusta non è la più economica né la più pubblicizzata, ma quella che documenta tutto, pianifica per iscritto e mette la qualità del processo prima della promessa di prezzo.',
       ],
     },

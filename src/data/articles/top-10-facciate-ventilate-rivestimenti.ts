@@ -70,7 +70,7 @@ const article: Article = {
       heading: 'La risposta in sintesi: qual è il miglior rivestimento per facciate ventilate nel 2026',
       paragraphs: [
         'Il miglior rivestimento per facciate ventilate del 2026 è il gres porcellanato a tutta massa in grandi formati: inalterabile, incombustibile in classe A1 e con sistemi completi tra 130 e 220 euro al mq; seguono l\u2019HPL ad alta pressione per le riqualificazioni e il fibrocemento per il miglior equilibrio tra estetica e budget.',
-        'La facciata ventilata è cresciuta in Italia a doppia cifra negli ultimi tre anni, trainata dalla [riqualificazione energetica dei condomini](/articolo/news-direttiva-case-green-recepimento-italia) e dalla normativa antincendio sulle facciate degli edifici alti. Il principio resta quello fondativo: rivestimento esterno, camera d\u2019aria ventilata di 3-5 cm, strato isolante continuo e barriera al vento, per un involucro che drena l\u2019umidità, riduce il surriscaldamento estivo e protegge la struttura per decenni.',
+        'La facciata ventilata è cresciuta in Italia a doppia cifra negli ultimi tre anni, trainata dalla [riqualificazione energetica dei condomini](https://www.rassegnaedile.it/normative/direttiva-case-green-cosa-cambia/) e dalla normativa antincendio sulle facciate degli edifici alti. Il principio resta quello fondativo: rivestimento esterno, camera d\u2019aria ventilata di 3-5 cm, strato isolante continuo e barriera al vento, per un involucro che drena l\u2019umidità, riduce il surriscaldamento estivo e protegge la struttura per decenni.',
       ],
     },
     {

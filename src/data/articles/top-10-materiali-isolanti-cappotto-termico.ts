@@ -70,7 +70,7 @@ const article: Article = {
       heading: 'La risposta in sintesi: qual è il miglior isolante per il cappotto nel 2026',
       paragraphs: [
         'Il miglior materiale isolante per il cappotto termico del 2026 è l\u2019EPS con grafite: con conduttività di 0,031 W/mK, costo contenuto e messa in opera rapida copre oltre due terzi dei cantieri italiani; dove servono incombustibilità in classe A1, isolamento acustico o sfasamento termico estivo, le alternative migliori sono lana di roccia e fibra di legno.',
-        'Il cappotto esterno resta l\u2019intervento di riqualificazione energetica più efficace sul patrimonio esistente: su una villetta in classe G può abbattere i consumi di riscaldamento del 30-45% e, abbinato a [infissi nuovi](/articolo/top-10-migliori-infissi-pvc-2026), consentire il salto di due classi energetiche. Nel 2026, con l\u2019Ecobonus al 50% e l\u2019avvicinarsi delle scadenze della [Direttiva Case Green](/articolo/news-direttiva-case-green-recepimento-italia), la domanda è tornata a crescere a doppia cifra.',
+        'Il cappotto esterno resta l\u2019intervento di riqualificazione energetica più efficace sul patrimonio esistente: su una villetta in classe G può abbattere i consumi di riscaldamento del 30-45% e, abbinato a [infissi nuovi](/articolo/top-10-migliori-infissi-pvc-2026), consentire il salto di due classi energetiche. Nel 2026, con l\u2019Ecobonus al 50% e l\u2019avvicinarsi delle scadenze della [Direttiva Case Green](https://www.rassegnaedile.it/normative/direttiva-case-green-cosa-cambia/), la domanda è tornata a crescere a doppia cifra.',
       ],
     },
     {

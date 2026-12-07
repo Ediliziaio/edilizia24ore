@@ -29,7 +29,6 @@ import newsBonusRistrutturazioni502026 from './news-bonus-ristrutturazioni-50-20
 import newsSuperbonusEreditaCosaCambia2026 from './news-superbonus-eredita-cosa-cambia-2026';
 import newsContoTermico30Incentivi2026 from './news-conto-termico-3-0-incentivi-2026';
 import newsCamEdiliziaNormativa2026 from './news-cam-edilizia-normativa-2026';
-import newsDirettivaCaseGreenRecepimentoItalia from './news-direttiva-case-green-recepimento-italia';
 import newsSicurezzaCantieriDecreto2026 from './news-sicurezza-cantieri-decreto-2026';
 import newsMercatoImmobiliarePrezzi2026 from './news-mercato-immobiliare-prezzi-2026';
 import newsSettoreCostruzioni2026RapportoAnce from './news-settore-costruzioni-2026-rapporto-ance';
@@ -63,7 +62,6 @@ const all: Article[] = [
   newsSuperbonusEreditaCosaCambia2026,
   newsContoTermico30Incentivi2026,
   newsCamEdiliziaNormativa2026,
-  newsDirettivaCaseGreenRecepimentoItalia,
   newsSicurezzaCantieriDecreto2026,
   newsMercatoImmobiliarePrezzi2026,
   newsSettoreCostruzioni2026RapportoAnce,
