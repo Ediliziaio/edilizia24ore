@@ -20,7 +20,7 @@ const article: Article = {
     'preventivo rifacimento bagno',
   ],
   publishedAt: '2026-06-08T09:00:00+02:00',
-  updatedAt: '2026-07-10T10:00:00+02:00',
+  updatedAt: '2026-12-07T10:00:00+01:00',
   author: { name: 'Redazione Edilizia 24 Ore', role: '' },
   readingTime: 11,
   faq: [
@@ -42,7 +42,7 @@ const article: Article = {
     },
     {
       q: 'Quando scade il Bonus ristrutturazioni per il bagno?',
-      a: 'L’aliquota del 50% sull’abitazione principale è confermata per i bonifici effettuati entro il 31 dicembre 2026. Dal 2027, secondo l’impianto della Legge di Bilancio 2026, le aliquote ordinarie sono previste in riduzione: chi può completare pagamenti e pratiche entro fine 2026 mette al sicuro il regime più favorevole.',
+      a: 'L’aliquota del 50% sull’abitazione principale è confermata per i bonifici effettuati entro il 31 dicembre 2026. Per il 2027 la norma in vigore prevede il 36% sull’abitazione principale e il 30% sugli altri immobili; il disegno di legge di bilancio 2027, all’esame del Parlamento a dicembre 2026, propone di mantenere il 50% e il 36% anche per le spese del 2027. Finché non è approvato vale la norma in vigore: chi può completare i pagamenti entro fine 2026 mette al sicuro il regime più favorevole.',
     },
     {
       q: 'Qual è l’errore più grave quando si rifà il bagno?',

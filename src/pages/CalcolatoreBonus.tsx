@@ -331,7 +331,7 @@ export default function CalcolatoreBonus() {
           </p>
           <p className="mt-3 text-ink/80">
             Le detrazioni ordinarie valgono per i bonifici effettuati entro il <strong>31 dicembre 2026</strong>:
-            dal 2027 le aliquote sono previste in riduzione.
+            per il 2027 la norma in vigore prevede il 36% e il 30%, mentre il disegno di legge di bilancio 2027, ancora in Parlamento, propone di mantenere il 50% e il 36%.
           </p>
 
           <h2 className="mt-10 font-serif text-2xl font-bold text-ink">I limiti di questa stima</h2>

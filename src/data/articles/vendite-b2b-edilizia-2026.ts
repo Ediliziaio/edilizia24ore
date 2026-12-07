@@ -14,7 +14,7 @@ const article: Article = {
     "outbound B2B"
   ],
   publishedAt: "2026-09-14T14:00:00+02:00",
-  updatedAt: "2026-09-14T14:00:00+02:00",
+  updatedAt: '2026-12-07T10:00:00+01:00',
   author: {
     name: "Redazione Edilizia 24 Ore",
     role: ""
@@ -23,7 +23,7 @@ const article: Article = {
   faq: [
     {
       q: "I bonus edilizi sono davvero finiti nel 2026?",
-      a: "No. Nel 2026 ristrutturazioni, ecobonus e sismabonus restano al 50% sull’abitazione principale e al 36% sugli altri immobili, con tetti di spesa per i redditi più elevati; dal 2027 scendono al 36% e al 30%. Il superbonus è chiuso salvo i casi legati al sisma. È finito l’effetto trainante, non lo strumento."
+      a: "No. Nel 2026 ristrutturazioni, ecobonus e sismabonus restano al 50% sull’abitazione principale e al 36% sugli altri immobili, con tetti di spesa per i redditi più elevati; per il 2027 la norma in vigore li porta al 36% e al 30%, ma il disegno di legge di bilancio 2027, ancora in Parlamento, propone di mantenerli. Il superbonus è chiuso salvo i casi legati al sisma. È finito l’effetto trainante, non lo strumento."
     },
     {
       q: "Che differenza c’è tra inbound e outbound nel B2B?",
@@ -197,13 +197,13 @@ const article: Article = {
     {
       heading: "Cosa aspettarsi nel 2027",
       paragraphs: [
-        "Le aliquote scendono al 36% sull’abitazione principale e al 30% sugli altri immobili. La coda del PNRR si esaurisce, e con essa il traino delle opere pubbliche. In compenso il recepimento della direttiva europea sull’efficienza degli edifici e il Conto Termico 3.0 aprono un mercato diverso: più tecnico e più contrattualizzato.",
+        "Secondo la norma in vigore le aliquote scendono al 36% sull’abitazione principale e al 30% sugli altri immobili; il disegno di legge di bilancio 2027, all’esame del Parlamento a dicembre 2026, propone invece di mantenere il 50% e il 36%. La coda del PNRR si esaurisce, e con essa il traino delle opere pubbliche. In compenso il recepimento della direttiva europea sull’efficienza degli edifici e il Conto Termico 3.0 aprono un mercato diverso: più tecnico e più contrattualizzato.",
         "È un mercato che premia chi sa spiegare un ritorno economico, non chi sa compilare un modulo per una detrazione. E premia chi il cliente lo va a cercare. Il tema delle vendite B2B edilizia 2026 non è il listino: è che la domanda arrivata da sola per tre anni ora va costruita, e costruirla richiede mesi. È l’unica voce che non si recupera tagliando."
       ],
       blocks: [
         {
           type: "p",
-          text: "Le aliquote scendono al 36% sull’abitazione principale e al 30% sugli altri immobili. La coda del PNRR si esaurisce, e con essa il traino delle opere pubbliche. In compenso il recepimento della direttiva europea sull’efficienza degli edifici e il Conto Termico 3.0 aprono un mercato diverso: più tecnico e più contrattualizzato."
+          text: "Secondo la norma in vigore le aliquote scendono al 36% sull’abitazione principale e al 30% sugli altri immobili; il disegno di legge di bilancio 2027, all’esame del Parlamento a dicembre 2026, propone invece di mantenere il 50% e il 36%. La coda del PNRR si esaurisce, e con essa il traino delle opere pubbliche. In compenso il recepimento della direttiva europea sull’efficienza degli edifici e il Conto Termico 3.0 aprono un mercato diverso: più tecnico e più contrattualizzato."
         },
         {
           type: "p",

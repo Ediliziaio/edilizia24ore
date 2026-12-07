@@ -43,7 +43,7 @@ const article: Article = {
     },
     {
       q: 'Quando scade il Bonus ristrutturazioni 2026?',
-      a: 'L’aliquota del 50% sull’abitazione principale vale per i bonifici effettuati entro il 31 dicembre 2026. Dal 2027, secondo l’impianto della Legge di Bilancio 2026, le aliquote ordinarie sono previste in riduzione: programmare pagamenti e fine lavori entro l’anno mette al sicuro il regime più favorevole.',
+      a: 'L’aliquota del 50% sull’abitazione principale vale per i bonifici effettuati entro il 31 dicembre 2026. Per il 2027 la norma in vigore prevede il 36% sull’abitazione principale e il 30% sugli altri immobili; il disegno di legge di bilancio 2027, all’esame del Parlamento a dicembre 2026, propone di mantenere il 50% e il 36% anche per le spese del 2027. Finché non è approvato vale la norma in vigore: programmare i pagamenti entro l’anno mette al sicuro il regime più favorevole.',
     },
     {
       q: 'Il Bonus ristrutturazioni è cumulabile con altri incentivi?',

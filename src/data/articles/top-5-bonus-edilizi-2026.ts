@@ -34,7 +34,7 @@ const article: Article = {
     },
     {
       q: 'Quando scadono i bonus edilizi del 2026?',
-      a: 'Le detrazioni fiscali ordinarie (Bonus ristrutturazioni ed Ecobonus) valgono per i bonifici effettuati entro il 31 dicembre 2026; dal 2027, secondo l’impianto della Legge di Bilancio 2026, le aliquote sono previste in riduzione. Il Conto Termico 3.0 non ha una scadenza annuale ma dipende dalle dotazioni GSE e dagli aggiornamenti delle tabelle.',
+      a: 'Le detrazioni fiscali ordinarie (Bonus ristrutturazioni ed Ecobonus) valgono per i bonifici effettuati entro il 31 dicembre 2026; per il 2027 la norma in vigore prevede il 36% e il 30%, mentre il disegno di legge di bilancio 2027, ancora in Parlamento, propone di mantenere il 50% e il 36%. Il Conto Termico 3.0 non ha una scadenza annuale ma dipende dalle dotazioni GSE e dagli aggiornamenti delle tabelle.',
     },
     {
       q: 'Si possono cumulare più bonus sullo stesso immobile?',
@@ -96,6 +96,28 @@ const article: Article = {
         'Chiude la Top 5 il Bonus mobili ed elettrodomestici, la misura più sottovalutata del panorama 2026: detrazione del 50% sull’acquisto di mobili e grandi elettrodomestici destinati all’arredo di un immobile oggetto di ristrutturazione agevolata. La condizione di accesso è l’esistenza di un intervento di manutenzione straordinaria avviato con regolare titolo edilizio: è la ristrutturazione che "apre" il bonus arredi.',
         'Le regole operative: massimale di spesa dedicato (secondo le indicazioni vigenti per il 2026, in linea con il tetto di 5.000 euro fissato negli anni precedenti, salvo conferma del decreto attuativo), pagamenti tracciabili con bonifico, carta o strumenti elettronici, data dell’acquisto successiva all’inizio dei lavori di ristrutturazione. Gli elettrodomestici devono rispettare classi energetiche minime, con requisiti più stringenti per forni e lavasciuga.',
         'Il coordinamento temporale è il punto critico: il titolo edilizio deve precedere l’acquisto, e la detrazione si aggancia all’unità immobiliare ristrutturata. [Chi pianifica cucina, armadi ed elettrodomestici insieme al cantiere](/articolo/top-5-tendenze-design-cucine-2026) può sommare il beneficio a quello del Bonus ristrutturazioni, rispettando però la separazione documentale tra le due spese.',
+      ],
+    },
+    {
+      heading: 'Lo stato di ogni misura: 2026 e 2027',
+      paragraphs: [
+        'Aggiornato al 7 dicembre 2026. Per il 2027 la norma in vigore prevede la discesa delle aliquote; il disegno di legge di bilancio 2027, all’esame del Parlamento, propone di mantenere quelle del 2026. Finché non è approvato, vale la norma in vigore: conta la data del bonifico.',
+      ],
+      blocks: [
+        { type: 'p', text: 'Aggiornato al 7 dicembre 2026. Per il 2027 la norma in vigore prevede la discesa delle aliquote; il disegno di legge di bilancio 2027, all’esame del Parlamento, propone di mantenere quelle del 2026. Finché non è approvato, vale la norma in vigore: conta la data del bonifico.' },
+        {
+          type: 'table',
+          headers: ['Misura', '2026', '2027: norma in vigore', '2027: disegno di legge di bilancio'],
+          rows: [
+            ['Bonus ristrutturazioni', '50% abitazione principale, 36% altre unità; 96.000 € per unità', '36% e 30%', 'Proposta: 50% e 36%'],
+            ['Ecobonus', '50% abitazione principale, 36% altre unità; caldaie solo a gas escluse dal 2025', '36% e 30%', 'Proposta: 50% e 36%'],
+            ['Sismabonus', '50% abitazione principale, 36% altre unità; niente maggiorazioni per salto di classe', '36% e 30%', 'Proposta: 50% e 36%'],
+            ['Bonus mobili', '50% fino a 5.000 €, legato a una ristrutturazione', 'Da prorogare', 'Proposta: 50% fino a 5.000 €, secondo le prime letture senza grandi elettrodomestici'],
+            ['Conto Termico 3.0', 'Incentivo GSE fino al 65%, domanda entro 90 giorni dalla fine lavori', 'Non legato all’anno: dipende dalle risorse GSE', '—'],
+            ['Bonus barriere architettoniche 75%', 'Finito il 31 dicembre 2025', '—', '—'],
+          ],
+        },
+        { type: 'p', text: 'Come leggere la tabella: le aliquote del 2027 diventano certe solo con la legge approvata, di norma entro fine dicembre. Chi ha lavori a cavallo d’anno e non vuole rischiare paga entro il 31 dicembre 2026 la parte già eseguita; per le simulazioni si può usare il [calcolatore dei bonus edilizi](/calcolatore-bonus-edilizi).' },
       ],
     },
     {
