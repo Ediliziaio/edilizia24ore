@@ -7,6 +7,7 @@ import CategoryBadge from '@/components/CategoryBadge';
 import ArticleVisual from '@/components/ArticleVisual';
 import FaqAccordion from '@/components/FaqAccordion';
 import AuthorBox from '@/components/AuthorBox';
+import GooglePreferiti from '@/components/GooglePreferiti';
 import ArticleCard from '@/components/ArticleCard';
 import AdSlot from '@/components/AdSlot';
 import NewsletterBox from '@/components/NewsletterBox';
@@ -220,6 +221,8 @@ export default function Article() {
                   <span>{article.readingTime} min di lettura</span>
                 </p>
               </header>
+
+              <GooglePreferiti />
 
               <ArticleVisual
                 article={article}
