@@ -35,6 +35,10 @@ export interface ArticleImage {
   src: string;
   alt: string;
   caption?: string;
+  /** Open Graph / Twitter image when it differs from the 1200x675 hero. */
+  ogSrc?: string;
+  ogWidth?: number;
+  ogHeight?: number;
 }
 
 export type NewsSubcategory =

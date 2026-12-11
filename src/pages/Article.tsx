@@ -169,7 +169,11 @@ export default function Article() {
         canonical={absoluteUrl(articleUrl(article))}
         ogType="article"
         {...(article.image
-          ? { ogImage: absoluteUrl(article.image.src), ogImageWidth: 1200, ogImageHeight: 675 }
+          ? {
+              ogImage: absoluteUrl(article.image.ogSrc ?? article.image.src),
+              ogImageWidth: article.image.ogWidth ?? 1200,
+              ogImageHeight: article.image.ogHeight ?? 675,
+            }
           : {})}
         keywords={article.keywords}
         publishedTime={article.publishedAt}

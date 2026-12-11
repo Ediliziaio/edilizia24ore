@@ -38,6 +38,7 @@ import newsEdiliziaLegnoCltSostenibilita from './news-edilizia-legno-clt-sosteni
 import newsRigenerazioneUrbanaProgetti2026 from './news-rigenerazione-urbana-progetti-2026';
 import newsVenditeB2bEdilizia2026 from './vendite-b2b-edilizia-2026';
 import newsAccertamentoCreditiSuperbonus from './accertamento-crediti-superbonus-imprese';
+import newsCaroMaterialiDl220 from './caro-materiali-dl-220-buco-950-milioni';
 
 const all: Article[] = [
   top10PompeDiCalore2026,
@@ -69,6 +70,7 @@ const all: Article[] = [
   newsRigenerazioneUrbanaProgetti2026,
   newsVenditeB2bEdilizia2026,
   newsAccertamentoCreditiSuperbonus,
+  newsCaroMaterialiDl220,
 ];
 
 /** All 30 articles, sorted by publication date (most recent first). */
