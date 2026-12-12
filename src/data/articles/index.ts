@@ -1,3 +1,4 @@
+import riconciliareBonus from './riconciliare-fatture-bonifici-bonus-ristrutturazione';
 import { condono2027 } from "./condono-2027";
 import nuovaGuida from "./preventivo-lavori-prezzo-ipotesi-bonus";
 import { editorialNative } from "./editorial-native";
@@ -72,6 +73,7 @@ const all: Article[] = [
   newsVenditeB2bEdilizia2026,
   newsAccertamentoCreditiSuperbonus,
   newsCaroMaterialiDl220,
+  riconciliareBonus,
   newsProjectFinancingDl220,
 ];
 
