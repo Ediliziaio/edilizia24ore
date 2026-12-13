@@ -1,3 +1,4 @@
+import ricevutaEnea from './recuperare-ricevuta-enea-cpid-scheda';
 import riconciliareBonus from './riconciliare-fatture-bonifici-bonus-ristrutturazione';
 import { condono2027 } from "./condono-2027";
 import nuovaGuida from "./preventivo-lavori-prezzo-ipotesi-bonus";
@@ -73,6 +74,7 @@ const all: Article[] = [
   newsVenditeB2bEdilizia2026,
   newsAccertamentoCreditiSuperbonus,
   newsCaroMaterialiDl220,
+  ricevutaEnea,
   riconciliareBonus,
   newsProjectFinancingDl220,
 ];

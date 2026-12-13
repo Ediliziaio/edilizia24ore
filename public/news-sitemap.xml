@@ -2,6 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.edilizia24ore.it/articolo/recuperare-ricevuta-enea-cpid-scheda</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Edilizia 24 Ore</news:name>
+        <news:language>it</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-13T10:00:00.000Z</news:publication_date>
+      <news:title>Ricevuta ENEA e codice CPID: come ritrovare la scheda inviata</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.edilizia24ore.it/articolo/riconciliare-fatture-bonifici-bonus-ristrutturazione</loc>
     <news:news>
       <news:publication>
@@ -21,17 +32,6 @@
       </news:publication>
       <news:publication_date>2026-12-11T17:00:00.000Z</news:publication_date>
       <news:title>Project financing: il Dl 220 toglie la prelazione</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.edilizia24ore.it/articolo/caro-materiali-dl-220-buco-950-milioni</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Edilizia 24 Ore</news:name>
-        <news:language>it</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-11T08:00:00.000Z</news:publication_date>
-      <news:title>Caro materiali 2025: i 300 milioni non chiudono i ristori</news:title>
     </news:news>
   </url>
 </urlset>
