@@ -65,4 +65,6 @@ export async function inviaLead(formId: string, data: Record<string, string | un
   });
   const json = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
   if (!res.ok || json.error) throw new Error(json.error || `Invio non riuscito (${res.status})`);
+  if (json.ok === true && data.tipo === "newsletter") window.dispatchEvent(new Event("eic:newsletter-accepted"));
+  if (json.ok === true && data.tipo === "contatto") window.dispatchEvent(new Event("eic:crm-accepted"));
 }

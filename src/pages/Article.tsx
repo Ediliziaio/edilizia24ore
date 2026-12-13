@@ -316,7 +316,12 @@ export default function Article() {
                 ))}
               </div>
 
-              <span id="faq-heading-anchor" aria-hidden="true" />
+              {article.slug === "preventivo-lavori-prezzo-ipotesi-bonus" && (<aside className="my-7 border-l-4 border-current pl-5 py-2" aria-labelledby="esempio-operativo">
+              <h2 id="esempio-operativo" className="text-2xl font-bold leading-tight">Come separare il prezzo dei lavori dal risparmio ipotizzato</h2>
+              <p className="my-4 leading-relaxed">Supponiamo che l’offerta A riporti 18.000 € di lavori e metta in evidenza 12.000 € dopo un recupero ipotetico. L’offerta B indica 16.500 € per lo stesso perimetro, senza simulazioni. A parità di imposte, il primo contratto costa 1.500 € in più.</p><p className="my-4 leading-relaxed">Chiedi due prospetti separati. Nel primo annota acconto, pagamenti intermedi, saldo ed esclusioni. Nel secondo fai indicare chi ha calcolato l’eventuale beneficio e su quali presupposti. Usa il primo per pianificare i pagamenti.</p>
+              <a className="font-semibold underline underline-offset-4" href="/guide">Consulta le altre guide ai lavori</a>
+            </aside>)}
+            <span id="faq-heading-anchor" aria-hidden="true" />
               <FaqAccordion faq={article.faq} />
 
               <AuthorBox name={article.author.name} />
