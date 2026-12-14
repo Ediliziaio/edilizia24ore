@@ -1,3 +1,4 @@
+import epdOfferte from './epd-edilizia-confrontare-offerte-unita-moduli';
 import ricevutaEnea from './recuperare-ricevuta-enea-cpid-scheda';
 import riconciliareBonus from './riconciliare-fatture-bonifici-bonus-ristrutturazione';
 import { condono2027 } from "./condono-2027";
@@ -76,6 +77,7 @@ const all: Article[] = [
   newsCaroMaterialiDl220,
   ricevutaEnea,
   riconciliareBonus,
+  epdOfferte,
   newsProjectFinancingDl220,
 ];
 
