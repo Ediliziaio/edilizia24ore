@@ -6,7 +6,7 @@ const article: Article = {
   "h1": "Bonus per le parti comuni: come leggere la certificazione del condominio",
   "seoDescription": "Distinguete anno del bonifico condominiale, quota attribuita e versamento personale. Esempio a cavallo d’anno e riscontri per la precompilata.",
   "category": "news",
-  "subcategory": "Bonus e fisco",
+  "subcategory": "Bonus & Fisco",
   "excerpt": "La data della delibera, il pagamento al fornitore e la rata personale non dicono la stessa cosa. I controlli per leggere certificazione e precompilata.",
   "keywords": [
     "bonus condominio certificazione amministratore",
