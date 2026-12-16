@@ -32,6 +32,7 @@ export function getPrerenderRoutes(): string[] {
     '/metodologia',
     '/calcolatore-bonus-edilizi',
     '/chi-siamo',
+    '/diventa-autore',
     '/contatti',
     '/privacy-policy',
     '/cookie-policy',

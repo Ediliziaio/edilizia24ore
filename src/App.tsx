@@ -22,6 +22,7 @@ import EagerMetodologia from '@/pages/Metodologia';
 import EagerCalcolatoreBonus from '@/pages/CalcolatoreBonus';
 import EagerChiSiamo from '@/pages/ChiSiamo';
 import EagerContatti from '@/pages/Contatti';
+import EagerDiventaAutore from '@/pages/DiventaAutore';
 import EagerPrivacyPolicy from '@/pages/PrivacyPolicy';
 import EagerCookiePolicy from '@/pages/CookiePolicy';
 import EagerTerminiCondizioni from '@/pages/TerminiCondizioni';
@@ -37,6 +38,7 @@ const Tag: PageComponent = import.meta.env.SSR ? EagerTag : lazy(() => import('@
 const Metodologia: PageComponent = import.meta.env.SSR ? EagerMetodologia : lazy(() => import('@/pages/Metodologia'));
 const CalcolatoreBonus: PageComponent = import.meta.env.SSR ? EagerCalcolatoreBonus : lazy(() => import('@/pages/CalcolatoreBonus'));
 const ChiSiamo: PageComponent = import.meta.env.SSR ? EagerChiSiamo : lazy(() => import('@/pages/ChiSiamo'));
+const DiventaAutore: PageComponent = import.meta.env.SSR ? EagerDiventaAutore : lazy(() => import('@/pages/DiventaAutore'));
 const Contatti: PageComponent = import.meta.env.SSR ? EagerContatti : lazy(() => import('@/pages/Contatti'));
 const PrivacyPolicy: PageComponent = import.meta.env.SSR ? EagerPrivacyPolicy : lazy(() => import('@/pages/PrivacyPolicy'));
 const CookiePolicy: PageComponent = import.meta.env.SSR ? EagerCookiePolicy : lazy(() => import('@/pages/CookiePolicy'));
@@ -56,6 +58,7 @@ export default function App() {
         <Route path="/metodologia" element={<Metodologia />} />
         <Route path="/calcolatore-bonus-edilizi" element={<CalcolatoreBonus />} />
         <Route path="/chi-siamo" element={<ChiSiamo />} />
+        <Route path="/diventa-autore" element={<DiventaAutore />} />
         <Route path="/contatti" element={<Contatti />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/cookie-policy" element={<CookiePolicy />} />

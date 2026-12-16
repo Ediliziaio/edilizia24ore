@@ -94,6 +94,11 @@ export default function Footer() {
               </Link>
             </li>
             <li>
+              <Link to="/diventa-autore" className="hover:text-brand">
+                Diventa autore
+              </Link>
+            </li>
+            <li>
               <Link to="/contatti" className="hover:text-brand">
                 Contatti e ufficio stampa
               </Link>

@@ -16,6 +16,7 @@ const NAV_ITEMS = [
 
 const SECONDARY_ITEMS = [
   { to: '/chi-siamo', label: 'Chi siamo' },
+  { to: '/diventa-autore', label: 'Diventa autore' },
   { to: '/contatti', label: 'Contatti' },
 ];
 
