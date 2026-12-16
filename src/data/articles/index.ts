@@ -1,3 +1,4 @@
+import bonusCondominio from './bonus-condominio-certificazione-amministratore';
 import epdOfferte from './epd-edilizia-confrontare-offerte-unita-moduli';
 import ricevutaEnea from './recuperare-ricevuta-enea-cpid-scheda';
 import riconciliareBonus from './riconciliare-fatture-bonifici-bonus-ristrutturazione';
@@ -77,6 +78,7 @@ const all: Article[] = [
   newsCaroMaterialiDl220,
   ricevutaEnea,
   riconciliareBonus,
+  bonusCondominio,
   epdOfferte,
   newsProjectFinancingDl220,
 ];
