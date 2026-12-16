@@ -176,6 +176,7 @@ function buildSitemap(articles, tagSlugs) {
   push('/calcolatore-bonus-edilizi', { changefreq: 'monthly', priority: '0.8' });
   push('/metodologia', { changefreq: 'monthly', priority: '0.6' });
   push('/chi-siamo', { priority: '0.5' });
+  push('/diventa-autore', { priority: '0.5' });
   push('/contatti', { priority: '0.4' });
   push('/privacy-policy', { changefreq: 'yearly', priority: '0.3' });
   push('/cookie-policy', { changefreq: 'yearly', priority: '0.3' });
