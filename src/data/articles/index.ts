@@ -1,3 +1,4 @@
+import auditDemolizione from './demolizione-selettiva-inventario-materiali-ristrutturazione';
 import bonusCondominio from './bonus-condominio-certificazione-amministratore';
 import epdOfferte from './epd-edilizia-confrontare-offerte-unita-moduli';
 import ricevutaEnea from './recuperare-ricevuta-enea-cpid-scheda';
@@ -46,6 +47,7 @@ import newsCaroMaterialiDl220 from './caro-materiali-dl-220-buco-950-milioni';
 import newsProjectFinancingDl220 from './project-financing-dl-220-art-193';
 
 const all: Article[] = [
+  auditDemolizione,
   top10PompeDiCalore2026,
   top10ImpreseRistrutturazioneMilano2026,
   top10MiglioriInfissiPvc2026,
