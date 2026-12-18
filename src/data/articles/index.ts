@@ -46,8 +46,10 @@ import newsVenditeB2bEdilizia2026 from './vendite-b2b-edilizia-2026';
 import newsAccertamentoCreditiSuperbonus from './accertamento-crediti-superbonus-imprese';
 import newsCaroMaterialiDl220 from './caro-materiali-dl-220-buco-950-milioni';
 import newsProjectFinancingDl220 from './project-financing-dl-220-art-193';
+import prezziCaseTrimestre from './prezzi-case-iii-trimestre-2026-istat-omi';
 
 const all: Article[] = [
+  prezziCaseTrimestre,
   contributoTransizione,
   auditDemolizione,
   top10PompeDiCalore2026,
