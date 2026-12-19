@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://www.edilizia24ore.it/</loc><lastmod>2026-12-19T05:00:00.000Z</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
-  <url><loc>https://www.edilizia24ore.it/categoria/news</loc><lastmod>2026-12-19T05:00:00.000Z</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.edilizia24ore.it/</loc><lastmod>2026-12-19T17:00:00.000Z</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://www.edilizia24ore.it/categoria/news</loc><lastmod>2026-12-19T17:00:00.000Z</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.edilizia24ore.it/categoria/bonus-fisco</loc><lastmod>2026-12-18T10:00:00.000Z</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.edilizia24ore.it/categoria/normative</loc><lastmod>2026-12-11T17:00:00.000Z</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.edilizia24ore.it/categoria/mercato</loc><lastmod>2026-12-19T05:00:00.000Z</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.edilizia24ore.it/categoria/mercato</loc><lastmod>2026-12-19T17:00:00.000Z</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.edilizia24ore.it/categoria/innovazione</loc><lastmod>2026-10-22T00:00:00.000Z</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.edilizia24ore.it/categoria/sostenibilita</loc><lastmod>2026-12-17T07:00:00.000Z</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.edilizia24ore.it/guide</loc><lastmod>2026-12-07T09:00:00.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.edilizia24ore.it/articolo/rialzo-tassi-bce-mutui-casa-costruzioni-2027</loc><lastmod>2026-12-19T17:00:00.000Z</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><image:image><image:loc>https://www.edilizia24ore.it/images/articoli/rialzo-tassi-bce-mutui-casa-costruzioni-2027.jpg</image:loc><image:caption>Grafica editoriale di Edilizia 24 Ore sul rialzo BCE del 17 dicembre 2026: depositi al 2,75%, mutuo FABI fino a 32mila euro in meno a parità di rata e investimenti Istat in abitazioni a −11,7% nel terzo trimestre</image:caption></image:image></url>
   <url><loc>https://www.edilizia24ore.it/articolo/produzione-costruzioni-ottobre-2026-istat</loc><lastmod>2026-12-19T05:00:00.000Z</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><image:image><image:loc>https://www.edilizia24ore.it/images/articoli/produzione-costruzioni-ottobre-2026-istat.jpg</image:loc><image:caption>Grafica editoriale di Edilizia 24 Ore sulla produzione nelle costruzioni a ottobre 2026: +0,6% sul mese, −1,8% sull’anno al netto del calendario e −2,5% nel trimestre agosto-ottobre</image:caption></image:image></url>
   <url><loc>https://www.edilizia24ore.it/articolo/prezzi-case-iii-trimestre-2026-istat-omi</loc><lastmod>2026-12-18T17:00:00.000Z</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><image:image><image:loc>https://www.edilizia24ore.it/images/articoli/prezzi-case-iii-trimestre-2026-istat-omi.jpg</image:loc><image:caption>Grafica editoriale di Edilizia 24 Ore sui prezzi delle case nel terzo trimestre 2026: indice Istat a +4,0%, abitazioni nuove a +5,1% e quota prima casa Omi al 73,6%</image:caption></image:image></url>
   <url><loc>https://www.edilizia24ore.it/articolo/transizione-50-erogazione-contributo-progetti-ammessi</loc><lastmod>2026-12-18T10:00:00.000Z</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><image:image><image:loc>https://www.edilizia24ore.it/images/articoli/transizione-50-erogazione-contributo-progetti-ammessi.jpg</image:loc><image:caption>Una cartella senza scritte su una scrivania, con moduli fotovoltaici visibili sul tetto industriale oltre la finestra</image:caption></image:image></url>
@@ -63,6 +64,7 @@
   <url><loc>https://www.edilizia24ore.it/tag/agenzia-delle-entrate</loc><lastmod>2026-12-07T09:00:00.000Z</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.edilizia24ore.it/tag/bonus-ristrutturazioni-2026</loc><lastmod>2026-12-07T09:00:00.000Z</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.edilizia24ore.it/tag/bonus-ristrutturazioni-50</loc><lastmod>2026-12-07T09:00:00.000Z</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.edilizia24ore.it/tag/previsioni-mercato-immobiliare-2027</loc><lastmod>2026-12-19T17:00:00.000Z</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.edilizia24ore.it/calcolatore-bonus-edilizi</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.edilizia24ore.it/metodologia</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.edilizia24ore.it/chi-siamo</loc><priority>0.5</priority></url>

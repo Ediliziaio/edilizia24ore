@@ -2,6 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.edilizia24ore.it/articolo/rialzo-tassi-bce-mutui-casa-costruzioni-2027</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Edilizia 24 Ore</news:name>
+        <news:language>it</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-19T17:00:00.000Z</news:publication_date>
+      <news:title>BCE al 2,75%: mutui e case nel 2027</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.edilizia24ore.it/articolo/produzione-costruzioni-ottobre-2026-istat</loc>
     <news:news>
       <news:publication>
@@ -32,17 +43,6 @@
       </news:publication>
       <news:publication_date>2026-12-18T10:00:00.000Z</news:publication_date>
       <news:title>Transizione 5.0: domanda di erogazione entro il 15 aprile 2027</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.edilizia24ore.it/articolo/demolizione-selettiva-inventario-materiali-ristrutturazione</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Edilizia 24 Ore</news:name>
-        <news:language>it</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T07:00:00.000Z</news:publication_date>
-      <news:title>Demolizione selettiva: l’inventario dei materiali</news:title>
     </news:news>
   </url>
 </urlset>
