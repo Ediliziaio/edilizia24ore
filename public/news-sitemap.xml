@@ -2,6 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.edilizia24ore.it/articolo/produzione-costruzioni-ottobre-2026-istat</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Edilizia 24 Ore</news:name>
+        <news:language>it</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-19T05:00:00.000Z</news:publication_date>
+      <news:title>Costruzioni: a ottobre +0,6%, l’anno resta in calo</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.edilizia24ore.it/articolo/prezzi-case-iii-trimestre-2026-istat-omi</loc>
     <news:news>
       <news:publication>

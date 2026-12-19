@@ -47,8 +47,10 @@ import newsAccertamentoCreditiSuperbonus from './accertamento-crediti-superbonus
 import newsCaroMaterialiDl220 from './caro-materiali-dl-220-buco-950-milioni';
 import newsProjectFinancingDl220 from './project-financing-dl-220-art-193';
 import prezziCaseTrimestre from './prezzi-case-iii-trimestre-2026-istat-omi';
+import produzioneCostruzioniOttobre from './produzione-costruzioni-ottobre-2026-istat';
 
 const all: Article[] = [
+  produzioneCostruzioniOttobre,
   prezziCaseTrimestre,
   contributoTransizione,
   auditDemolizione,
