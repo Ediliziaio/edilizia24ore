@@ -14,7 +14,7 @@ const article: Article = {
     "spese condominiali non utilizzate precompilata"
   ],
   "publishedAt": "2026-12-15T11:00:00+01:00",
-  "updatedAt": "2026-12-15T11:00:00+01:00",
+  "updatedAt": "2026-12-20T14:06:00+01:00",
   "author": {
     "name": "Redazione Edilizia 24 Ore",
     "role": "Redazione"
@@ -66,6 +66,7 @@ const article: Article = {
       "heading": "Un esempio ipotetico tra dicembre e gennaio",
       "paragraphs": [
         "Immaginate che il condominio approvi un unico intervento da 18.000 euro su una parte comune e che, per semplicità, al vostro appartamento sia attribuito il dieci per cento di ciascun pagamento. L’impresa riceve 12.000 euro il 22 dicembre e altri 6.000 euro il 18 gennaio. Supponendo che tutte queste spese siano riconducibili allo stesso intervento, la quota aritmetica attribuita è di 1.200 euro sul pagamento di dicembre e di 600 su quello di gennaio. Non sono importi di detrazione e l’esempio non applica aliquote.",
+        "Nel [prospetto delle quote condominiali](https://www.edilizia24ore.it/risorse/prospetto-quote-condominio.csv) trovi i due pagamenti su righe separate. La somma di 1.800 euro serve per verificare il riparto dell’esempio. Se nel documento che hai ricevuto compare solo il totale, chiedi all’amministratore il dettaglio dei due pagamenti. Annota a parte le rate personali, così eviti di sommare due volte la stessa spesa. Il foglio non calcola la detrazione.",
         "Supponete di aver pagato 900 euro a dicembre e altri 300 a febbraio, entrambi imputati dall’amministratore ai 1.200 euro del primo pagamento. La verifica restituisce una quota attribuita di 1.200 euro e una quota versata di 900 più 300. Il pagamento a febbraio è un riscontro distinto; non si aggiunge ai 600 euro riferiti al pagamento di gennaio del condominio. L’anno del bonifico e l’avvenuto pagamento personale si controllano separatamente prima di valutare il trattamento effettivo con chi segue la dichiarazione.",
         "Cambiate ora un solo dato: i 300 euro di febbraio coprono la rata del riscaldamento e non l’intervento. Il denaro uscito dal vostro conto è esattamente lo stesso, eppure il riscontro sui lavori rimane a 900 euro. Con una verifica che guarda solo il totale degli addebiti l’errore resta invisibile. Domandare a quale partita è imputato il versamento risolve prima il problema contabile. Solo dopo si verifica se e come i documenti dovranno essere utilizzati fiscalmente.",
         "Per rendere l’esempio leggibile anche dopo alcune settimane, provate a indicare sulle vostre copie il campo che collega i due pagamenti all’intervento. Un riferimento alla rata straordinaria, alla delibera o all’identificativo usato nel rendiconto consente al destinatario di ritrovare il caso senza conoscere tutta la storia del cantiere. Non modificate gli originali: usate un prospetto di confronto o un appunto separato. Lasciate inoltre chiaro che i numeri del prospetto non sostituiscono la certificazione."
