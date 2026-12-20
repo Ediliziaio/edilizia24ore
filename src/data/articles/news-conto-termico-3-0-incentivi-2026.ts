@@ -35,7 +35,7 @@ const article: Article = {
     },
     {
       q: 'Quanto tempo passa tra domanda e pagamento del Conto Termico?',
-      a: 'Per le domande complete e corrette l’istruttoria GSE richiede in genere alcuni mesi: i tempi medi osservati sulle pratiche 2025-2026 si attestano tra 2 e 6 mesi dalla presentazione, con richieste di integrazione che possono allungare il percorso. L’erogazione avviene a bonifico, in un’unica soluzione sotto la soglia prevista o in rate annuali sopra.',
+      a: 'Il termine per presentare la domanda è distinto dalla data del pagamento. Controlla nel Portaltermico lo stato della pratica, le eventuali richieste di integrazione e il calendario indicato dal GSE dopo l’accoglimento.',
     },
     {
       q: 'Il Conto Termico è cumulabile con Ecobonus o Bonus ristrutturazioni?',
@@ -47,7 +47,7 @@ const article: Article = {
     },
     {
       q: 'Il Conto Termico 3.0 ha una scadenza o un limite di fondi?',
-      a: 'Non ha una scadenza annuale come i bonus fiscali: le dotazioni sono stanziate su base pluriennale e finora non hanno mostrato segnali di esaurimento. Il rischio reale è l’aggiornamento delle tabelle incentivanti: l’incentivo si fissa con la presentazione della domanda, non con il preventivo, quindi conviene non procrastinare.',
+      a: 'Per l’accesso diretto il termine ordinario è di 90 giorni dalla fine dei lavori. Verifica gli avvisi del GSE per le eccezioni e la disponibilità delle risorse prima di impegnare la spesa.',
     },
   ],
   sections: [
@@ -78,9 +78,9 @@ const article: Article = {
     {
       heading: 'Come si presenta la domanda al GSE e quanto dura l’istruttoria?',
       paragraphs: [
-        'La procedura corre passo per passo. L’intervento deve essere concluso — installazione, collaudo, pagamenti tracciabili — prima della presentazione della domanda, che avviene sul portale dedicato del GSE tramite il soggetto beneficiario o un soggetto delegato come l’installatore o l’energy manager. La domanda va in genere trasmessa entro 90 giorni dalla fine dei lavori: la scadenza è perentoria e va calendarizzata già in fase di preventivo.',
+        'Per l’accesso diretto, segna la data di fine lavori e il termine ordinario di 90 giorni per la domanda. Verifica sul portale se ci sono eccezioni applicabili alla tua pratica. La [FAQ del GSE sulla sospensione del Portaltermico](https://assistenza.clienti.gse.it/csm/it?id=faq&sys_id=0e45d0e8fb980f506244fc39aeefdcfd) descrive una proroga limitata a specifiche scadenze del 2026.',
         'La documentazione tipo comprende: fatture e ricevute dei bonifici parlanti o comunque tracciabili, schede tecniche e certificazioni del generatore installato, documentazione fotografica dell’impianto prima e dopo, dichiarazione di conformità dell’impianto, dati catastali e titolo di disponibilità dell’immobile. Per le pompe di calore servono inoltre i dati prestazionali stagionali dichiarati dal costruttore secondo le norme di riferimento.',
-        'Sui tempi: l’istruttoria GSE sulle pratiche complete richiede in media da 2 a 6 mesi, con possibili richieste di integrazione che riavviano parzialmente l’iter. L’erogazione avviene in un’unica soluzione per gli importi sotto la soglia prevista dal meccanismo e in rate annuali (due o cinque, a seconda della fascia) per gli incentivi maggiori. Il bonifico arriva direttamente sul conto indicato in domanda, senza passaggi intermedi.',
+        'Conserva la ricevuta di presentazione e il codice pratica. Se hai delegato la domanda, concorda chi controlla le comunicazioni del GSE e chi risponde alle richieste di integrazione. Annota separatamente data di invio, data di accoglimento e pagamenti.',
       ],
     },
     {
@@ -88,7 +88,7 @@ const article: Article = {
       paragraphs: [
         'Gli errori che fanno decadere le domande si ripetono: prodotto non conforme ai requisiti minimi, pagamenti non correttamente tracciabili, documentazione fotografica assente o insufficiente, domanda oltre i 90 giorni, incoerenza tra dati catastali e intestatari. Il più costoso resta però quello strategico: attivare prima le detrazioni fiscali e poi scoprire che la stessa spesa non può ricevere anche il Conto Termico, o viceversa.',
         'La regola di non cumulabilità impone una scelta preliminare per ciascuna voce di spesa. La pianificazione corretta, nei cantieri di riqualificazione completa, assegna al Conto Termico le voci dove il premio immediato è massimo — in genere la pompa di calore — e alle detrazioni le voci con massimali fiscali convenienti, come serramenti e coibentazioni via Ecobonus. Il termotecnico che redige la relazione tecnica dovrebbe sempre presentare il confronto quantitativo tra i due scenari prima dell’ordine dei materiali.',
-        'Ultimo avviso, di calendario: le dotazioni del meccanismo sono stanziate su base pluriennale e finora non hanno mostrato segnali di esaurimento, a differenza dei treni d’urto dei bonus fiscali. Ciò non elimina il rischio di aggiornamenti delle tabelle: chi ha un intervento pronto farebbe bene a non procrastinare, perché l’incentivo si fissa con la domanda, non con il preventivo.',
+        'Un esempio per il bilancio di casa. L’installatore chiede 12.000 euro, di cui 3.000 alla conferma e 9.000 alla consegna. Se la simulazione indica un incentivo di 4.000 euro da incassare in seguito, la spesa netta ipotetica è 8.000 euro. Alla consegna, però, devi ancora disporre di 9.000 euro. Chiedi che il preventivo distingua sempre il saldo dovuto al fornitore dalla stima del contributo.',
       ],
     },
   ],
