@@ -1,3 +1,4 @@
+import librettoImpianto from './libretto-impianto-rapporto-efficienza-energetica-condominio';
 import tettoCondominiale from './documenti-linea-vita-tetto-condominio';
 import verbaleAscensore from './verbale-verifica-periodica-ascensore-condominio-mancante';
 import conguaglioRiscaldamento from './conguaglio-riscaldamento-condominio-letture-ripartitori';
@@ -54,6 +55,7 @@ import produzioneCostruzioniOttobre from './produzione-costruzioni-ottobre-2026-
 import rialzoTassiBce from './rialzo-tassi-bce-mutui-casa-costruzioni-2027';
 
 const all: Article[] = [
+  librettoImpianto,
   tettoCondominiale,
   verbaleAscensore,
   conguaglioRiscaldamento,
