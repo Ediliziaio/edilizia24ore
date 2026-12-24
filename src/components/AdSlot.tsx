@@ -2,6 +2,8 @@ interface Props {
   /** stable slot identifier, kept as data-ad-slot for future ad-server swaps */
   id: string;
   format: 'leaderboard' | 'sidebar' | 'in-article';
+  /** la grafica di un altro formato: due strisce uguali nella stessa pagina si ripetono */
+  taglio?: 'leaderboard' | 'sidebar' | 'in-article';
   className?: string;
 }
 
@@ -49,10 +51,10 @@ const CREATIVES = {
   },
 } as const;
 
-export default function AdSlot({ id, format, className = '' }: Props) {
+export default function AdSlot({ id, format, taglio = format, className = '' }: Props) {
   if (!AD_INVENTORY_ENABLED) return null;
 
-  const c = CREATIVES[format];
+  const c = CREATIVES[taglio];
 
   return (
     <aside

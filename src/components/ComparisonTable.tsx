@@ -5,9 +5,8 @@ const SOLO_IMPORTO = /^[\d.,\s–-]+€$/;
 
 /**
  * Editorial comparison table for Top-N articles.
- * Responsive: horizontal scroll on small screens with a sticky first column.
- * Semantic <table>/<caption>/<th scope> markup for table rich snippets and
- * AI Overview extraction (rendered in the prerendered HTML).
+ * Sul telefono ogni riga diventa una scheda (classe `schede`): il markup resta
+ * quello di una tabella, con <caption> e <th scope>.
  */
 export default function ComparisonTable({
   table,
@@ -17,13 +16,13 @@ export default function ComparisonTable({
   className?: string;
 }) {
   return (
-    <div className={`overflow-x-auto ${className}`} tabIndex={0} role="region" aria-label={table.caption}>
-      <table className="tab max-md:min-w-[660px]">
+    <div className={className} role="region" aria-label={table.caption}>
+      <table className="tab schede">
         <caption>{table.caption}</caption>
         <thead>
           <tr>
             {table.columns.map((col, i) => (
-              <th key={i} scope="col" className={i === 0 ? 'left-0 z-10 bg-white max-sm:sticky' : ''}>
+              <th key={i} scope="col">
                 {col}
               </th>
             ))}
@@ -34,11 +33,15 @@ export default function ComparisonTable({
             <tr key={ri}>
               {row.map((cell, ci) =>
                 ci === 0 ? (
-                  <th key={ci} scope="row" className="left-0 z-10 bg-white max-sm:sticky max-sm:max-w-[150px]">
+                  <th key={ci} scope="row">
                     {cell}
                   </th>
                 ) : (
-                  <td key={ci} className={SOLO_IMPORTO.test(cell) ? 'whitespace-nowrap' : undefined}>
+                  <td
+                    key={ci}
+                    data-voce={table.columns[ci]}
+                    className={SOLO_IMPORTO.test(cell) ? 'whitespace-nowrap' : undefined}
+                  >
                     {cell}
                   </td>
                 ),

@@ -8,11 +8,11 @@ interface Props {
 export default function Breadcrumbs({ crumbs }: Props) {
   return (
     <nav aria-label="Percorso di navigazione (breadcrumb)" className="mb-3">
-      <ol className="nota flex flex-wrap items-center gap-x-1.5">
+      <ol className="nota flex items-center gap-x-1.5">
         {crumbs.map((c, i) => {
           const last = i === crumbs.length - 1;
           return (
-            <li key={c.path} className="flex min-w-0 items-center gap-1.5">
+            <li key={c.path} className={`flex items-center gap-1.5 ${last ? 'min-w-0' : 'shrink-0'}`}>
               {i > 0 && <span aria-hidden="true">/</span>}
               {last ? (
                 <span aria-current="page" className="line-clamp-1">

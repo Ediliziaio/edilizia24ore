@@ -3,11 +3,12 @@ import SeoHead from '@/components/SeoHead';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import TestataSezione from '@/components/TestataSezione';
 import SectionHeading from '@/components/SectionHeading';
-import ArticleCard from '@/components/ArticleCard';
+import { Forte, Piccolo } from '@/components/Pezzi';
 import AdSlot from '@/components/AdSlot';
 import { getByCategory } from '@/data/articles';
 import { GUIDE_DESCRIPTION, GUIDE_H1 } from '@/data/types';
-import { absoluteUrl, articleUrl, breadcrumbLd } from '@/lib/seo';
+import { absoluteUrl, articleUrl, breadcrumbLd, extractRankedList } from '@/lib/seo';
+import type { Article } from '@/data/types';
 
 const CRUMBS = [
   { name: 'Home', path: '/' },
@@ -22,6 +23,10 @@ const CRUMBS = [
 export default function GuideHub() {
   const top10 = useMemo(() => getByCategory('top-10'), []);
   const top5 = useMemo(() => getByCategory('top-5'), []);
+
+  // In testa a ogni gruppo la guida più recente con la classifica scritta nel testo.
+  const primaTop10 = top10.find((a) => extractRankedList(a).length) ?? top10[0];
+  const primaTop5 = top5.find((a) => extractRankedList(a).length) ?? top5[0];
 
   const jsonLd = useMemo(
     () => [
@@ -73,10 +78,17 @@ export default function GuideHub() {
 
         <section aria-labelledby="guide-top10-heading" className="mb-8">
           <SectionHeading id="guide-top10-heading" title="Top 10 — Le classifiche complete" as="h2" />
-          <div className="grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
-            {top10.map((a) => (
-              <ArticleCard key={a.slug} article={a} />
-            ))}
+          <div>
+            {primaTop10 && (
+              <Forte article={primaTop10} forma="dentro" h="tit-xl">
+                <Primi article={primaTop10} />
+              </Forte>
+            )}
+            <div className="file-4 file-foto">
+              {top10.filter((a) => a !== primaTop10).map((a) => (
+                <Piccolo key={a.slug} article={a} />
+              ))}
+            </div>
           </div>
         </section>
 
@@ -84,14 +96,37 @@ export default function GuideHub() {
 
         <section aria-labelledby="guide-top5-heading">
           <SectionHeading id="guide-top5-heading" title="Top 5 — Le selezioni rapide" as="h2" />
-          <div className="grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
-            {top5.map((a) => (
-              <ArticleCard key={a.slug} article={a} />
-            ))}
+          <div>
+            {primaTop5 && (
+              <Forte article={primaTop5} forma="fianco" h="tit-xl">
+                <Primi article={primaTop5} />
+              </Forte>
+            )}
+            <div className="file-5 file-foto">
+              {top5.filter((a) => a !== primaTop5).map((a) => (
+                <Piccolo key={a.slug} article={a} />
+              ))}
+            </div>
           </div>
         </section>
         </TestataSezione>
       </div>
     </>
+  );
+}
+
+/** Le prime voci della classifica, così come sono scritte nell'articolo. */
+function Primi({ article }: { article: Article }) {
+  const voci = extractRankedList(article).slice(0, 5);
+  if (!voci.length) return null;
+  return (
+    <ol className="primi">
+      {voci.map((v, i) => (
+        <li key={v}>
+          <span aria-hidden="true">{i + 1}</span>
+          {v.replace(/\s*\([^)]*\)\.?$/, '')}
+        </li>
+      ))}
+    </ol>
   );
 }

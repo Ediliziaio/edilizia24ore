@@ -3,11 +3,11 @@ import { Navigate, useParams } from 'react-router';
 import SeoHead from '@/components/SeoHead';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import SectionHeading from '@/components/SectionHeading';
-import ArticleCard from '@/components/ArticleCard';
 import AdSlot from '@/components/AdSlot';
 import GuideHub from '@/components/GuideHub';
 import TestataSezione from '@/components/TestataSezione';
-import Registro from '@/components/Registro';
+import Elenco from '@/components/Elenco';
+import { Forte, ForteCifra, Medio, Piccolo } from '@/components/Pezzi';
 import Scadenzario from '@/components/Scadenzario';
 import { getByCategory } from '@/data/articles';
 import {
@@ -20,6 +20,9 @@ import {
   type NewsSubcategory,
   type NewsSubcategorySlug,
 } from '@/data/types';
+import type { Article } from '@/data/types';
+import { cifraDelTitolo, ePagato } from '@/lib/cifre';
+import { haFoto } from '@/lib/copertine';
 import { absoluteUrl, articleUrl, breadcrumbLd, newsSubcategoryUrl } from '@/lib/seo';
 
 const NEWS_H1 = "News: tutte le notizie dall'edilizia italiana";
@@ -31,6 +34,11 @@ const NEWS_SUBCATEGORIES: NewsSubcategory[] = [
   'Innovazione',
   'Sostenibilità',
 ];
+
+/** Il pezzo forte è il più recente della redazione con una foto o una cifra nel titolo. */
+function capofila(lista: Article[]): Article | undefined {
+  return lista.find((a) => !ePagato(a) && (haFoto(a) || cifraDelTitolo(a)));
+}
 
 export default function Category() {
   const { category = '' } = useParams();
@@ -112,8 +120,9 @@ function AllNews() {
             {NEWS_SUBCATEGORIES.map((sub, i) => {
               const subList = list.filter((a) => a.subcategory === sub);
               if (!subList.length) return null;
+              const forte = subList.find((a) => !ePagato(a) && haFoto(a));
               return (
-                <section key={sub} aria-labelledby={`news-sub-${newsSubcategoryUrl(sub).split('/').pop()}`} className="mb-6">
+                <section key={sub} aria-labelledby={`news-sub-${newsSubcategoryUrl(sub).split('/').pop()}`} className="mb-9">
                   <SectionHeading
                     id={`news-sub-${newsSubcategoryUrl(sub).split('/').pop()}`}
                     title={sub}
@@ -121,13 +130,14 @@ function AllNews() {
                     moreLink={newsSubcategoryUrl(sub)}
                     moreLabel={`Tutte le news su ${sub}`}
                   />
-                  <div>
-                    {subList.map((a) => (
-                      <ArticleCard key={a.slug} article={a} variant="horizontal" />
+                  {forte && <Forte article={forte} forma="dentro" sizes="(min-width: 1024px) 460px, 100vw" />}
+                  <div className="file-2">
+                    {subList.filter((a) => a !== forte).map((a) => (
+                      <Medio key={a.slug} article={a} />
                     ))}
                   </div>
                   {i === 0 && (
-                    <AdSlot id="leaderboard-category-news" format="leaderboard" className="mt-2" />
+                    <AdSlot id="leaderboard-category-news" format="leaderboard" className="mt-6" />
                   )}
                 </section>
               );
@@ -136,7 +146,7 @@ function AllNews() {
 
           <aside aria-label="Contenuti correlati e pubblicità" className="lato">
             <div>
-              <AdSlot id="sidebar-category-news" format="sidebar" className="lato-segue" />
+              <AdSlot id="sidebar-category-news" format="sidebar" />
             </div>
             <div>
               <div className="lato-segue">
@@ -164,10 +174,13 @@ function NewsSubcategoryPage({ slug }: { slug: NewsSubcategorySlug }) {
     () => getByCategory('news').filter((a) => a.subcategory === sub),
     [sub],
   );
-  const breve = list.length < 8;
+  const breve = list.length < 11;
+  const forte = capofila(list);
+  const medi = list.filter((a) => a !== forte && !ePagato(a) && haFoto(a)).slice(0, 2);
+  const righe = list.filter((a) => a !== forte && !medi.includes(a));
   const altre = useMemo(
-    () => getByCategory('news').filter((a) => a.subcategory !== sub).slice(0, 9),
-    [sub],
+    () => getByCategory('news').filter((a) => a.subcategory !== sub && haFoto(a)).slice(0, list.length < 6 ? 9 : 6),
+    [sub, list],
   );
 
   const crumbs = [
@@ -225,15 +238,28 @@ function NewsSubcategoryPage({ slug }: { slug: NewsSubcategorySlug }) {
 
         <div className="con-lato">
           <div>
-            <div className="border-t-[3px] border-ink">
-              {list.slice(0, 3).map((a) => (
-                <ArticleCard key={a.slug} article={a} variant="horizontal" />
-              ))}
+            {forte && (
+              <div className="border-t-[3px] border-ink pt-4">
+                {haFoto(forte) ? (
+                  <Forte article={forte} forma="sopra" h="tit-xl" sizes="(min-width: 1024px) 930px, 100vw" />
+                ) : (
+                  <ForteCifra article={forte} />
+                )}
+              </div>
+            )}
+            {medi.length > 0 && (
+              <div className="file-2 file-foto">
+                {medi.map((a) => (
+                  <Piccolo key={a.slug} article={a} somm />
+                ))}
+              </div>
+            )}
+            {/* La striscia sta due righe più giù: mai nello stesso schermo del riquadro a lato. */}
+            <div className="mt-6">
+              <Elenco articoli={righe.slice(0, 2)} />
             </div>
-            <AdSlot id={`leaderboard-category-${slug}`} format="leaderboard" className="mb-5 mt-1" />
-            {list.slice(3).map((a) => (
-              <ArticleCard key={a.slug} article={a} variant="horizontal" />
-            ))}
+            <AdSlot id={`leaderboard-category-${slug}`} format="leaderboard" className="my-7" />
+            <Elenco articoli={righe.slice(2)} />
             {/* Sezioni con pochi pezzi: si prosegue con le altre, senza colonne vuote. */}
             {breve && (
               <section aria-labelledby="altre-sezioni-heading" className="mt-6">
@@ -243,22 +269,24 @@ function NewsSubcategoryPage({ slug }: { slug: NewsSubcategorySlug }) {
                   moreLink="/categoria/news"
                   moreLabel="Tutte le news"
                 />
-                <Registro articoli={altre} />
+                <div className="file-3 file-foto">
+                  {altre.map((a) => (
+                    <Piccolo key={a.slug} article={a} />
+                  ))}
+                </div>
               </section>
             )}
           </div>
 
           <aside aria-label="Contenuti correlati e pubblicità" className="lato">
             <div>
-              <AdSlot id={`sidebar-category-${slug}`} format="sidebar" className="lato-segue" />
+              <AdSlot id={`sidebar-category-${slug}`} format="sidebar" />
             </div>
-            {!breve && (
-              <div>
-                <div className="lato-segue">
-                  <Scadenzario forma="colonna" />
-                </div>
+            <div>
+              <div className="lato-segue">
+                <Scadenzario forma="colonna" />
               </div>
-            )}
+            </div>
           </aside>
         </div>
         </TestataSezione>

@@ -1,15 +1,16 @@
-import { useMemo } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import SeoHead from '@/components/SeoHead';
 import SectionHeading from '@/components/SectionHeading';
-import ArticleCard, { DataColonna, Quando, Sponsor } from '@/components/ArticleCard';
-import { haFoto } from '@/lib/copertine';
+import ArticleCard, { DataColonna } from '@/components/ArticleCard';
+import { Breve, Forte, ForteCifra, Foglietto, Medio, Piccolo } from '@/components/Pezzi';
 import ArticleVisual from '@/components/ArticleVisual';
 import CategoryBadge from '@/components/CategoryBadge';
 import AdSlot from '@/components/AdSlot';
 import NewsletterBox from '@/components/NewsletterBox';
-import Registro from '@/components/Registro';
 import Scadenzario from '@/components/Scadenzario';
+import { cifraDelTitolo, ePagato } from '@/lib/cifre';
+import { haFoto } from '@/lib/copertine';
 import { articles, getByCategory } from '@/data/articles';
 import {
   SITE_DESCRIPTION,
@@ -17,29 +18,40 @@ import {
   type Article,
   type NewsSubcategory,
 } from '@/data/types';
-import { absoluteUrl, articleUrl, newsSubcategoryUrl } from '@/lib/seo';
+import { absoluteUrl, articleUrl, newsSubcategoryUrl, oraIT, partiData } from '@/lib/seo';
 
-const NEWS_SUBCATEGORIES: NewsSubcategory[] = [
-  'Bonus & Fisco',
-  'Normative',
-  'Mercato',
-  'Innovazione',
-  'Sostenibilità',
-];
+/** Quante notizie accanto all'apertura: cinque titoli, quanto è alta la foto. */
+const NEL_FLUSSO = 5;
 
-/** Quante notizie nel flusso a fianco dell'apertura: bilancia l'altezza delle due colonne. */
-const NEL_FLUSSO = 11;
+/** Per quante ore il campo della testata ha la precedenza in apertura. */
+const ORE_DI_PRECEDENZA = 48;
 
-/** Raggruppa per giorno di pubblicazione, mantenendo l'ordine. */
-function perGiorno(lista: Article[]): { giorno: string; articoli: Article[] }[] {
-  const giorni: { giorno: string; articoli: Article[] }[] = [];
+/** Raggruppa per mese e per giorno, mantenendo l'ordine: il mese si scrive una volta sola. */
+function perMese(lista: Article[]): { mese: string; giorni: { giorno: string; articoli: Article[] }[] }[] {
+  const mesi: { chiave: string; mese: string; giorni: { giorno: string; articoli: Article[] }[] }[] = [];
   for (const a of lista) {
     const giorno = a.publishedAt.slice(0, 10);
-    const ultimo = giorni[giorni.length - 1];
-    if (ultimo?.giorno === giorno) ultimo.articoli.push(a);
-    else giorni.push({ giorno, articoli: [a] });
+    const chiave = giorno.slice(0, 7);
+    let m = mesi[mesi.length - 1];
+    if (m?.chiave !== chiave) mesi.push((m = { chiave, mese: partiData(giorno).mese, giorni: [] }));
+    const g = m.giorni[m.giorni.length - 1];
+    if (g?.giorno === giorno) g.articoli.push(a);
+    else m.giorni.push({ giorno, articoli: [a] });
   }
-  return giorni;
+  return mesi;
+}
+
+/**
+ * Divide una sezione in tre livelli: il pezzo forte è il più recente della
+ * redazione che ha una foto (o, dove serve, una cifra nel titolo), i medi hanno
+ * qualcosa da guardare, le brevi sono tutto il resto. L'ordine resta per data.
+ */
+function livelli(lista: Article[], quantiMedi: number, cifre = false) {
+  const siVede = (a: Article) => haFoto(a) || (cifre && Boolean(cifraDelTitolo(a)));
+  const forte = lista.find((a) => !ePagato(a) && siVede(a));
+  const medi = lista.filter((a) => a !== forte && !ePagato(a) && siVede(a)).slice(0, quantiMedi);
+  const brevi = lista.filter((a) => a !== forte && !medi.includes(a));
+  return { forte, medi, brevi };
 }
 
 const HOME_TITLE = "Edilizia 24 Ore — Bonus e fisco edilizio";
@@ -47,20 +59,31 @@ const HOME_TITLE = "Edilizia 24 Ore — Bonus e fisco edilizio";
 export default function Home() {
   const data = useMemo(() => {
     const news = getByCategory('news');
-    // Apre il pezzo più recente di Bonus & Fisco, il campo della testata; sotto,
-    // i tre successivi. Ogni articolo compare una volta sola nella pagina.
-    const campo = news.filter((a) => a.subcategory === 'Bonus & Fisco' && !a.sponsor);
-    const apertura = campo[0] ?? news[0];
-    const secondi = campo.filter((a) => a !== apertura && haFoto(a)).slice(0, 3);
-    const altre = news.filter((a) => a !== apertura && !secondi.includes(a));
+    // Apre la notizia più fresca con una foto. Se in quelle ore c'è un pezzo di
+    // Bonus & Fisco, il campo della testata, apre quello. Ogni articolo compare
+    // una volta sola nella pagina.
+    const conFoto = news.filter((a) => !ePagato(a) && haFoto(a));
+    const ultima = conFoto[0] ?? news[0];
+    const campo = conFoto.find((a) => a.subcategory === 'Bonus & Fisco');
+    const ore = campo ? (Date.parse(ultima.publishedAt) - Date.parse(campo.publishedAt)) / 3_600_000 : Infinity;
+    const apertura = campo && ore <= ORE_DI_PRECEDENZA ? campo : ultima;
+    const altre = news.filter((a) => a !== apertura);
+    const resto = altre.slice(NEL_FLUSSO);
+    const di = (sub: NewsSubcategory) => resto.filter((a) => a.subcategory === sub);
+    const guide = [...getByCategory('top-10'), ...getByCategory('top-5')];
+    const guida = guide.find((a) => haFoto(a) && /bonus/i.test(a.title)) ?? guide[0];
     return {
       featured: news[0],
       apertura,
-      secondi,
-      flusso: perGiorno(altre.slice(0, NEL_FLUSSO)),
-      resto: altre.slice(NEL_FLUSSO),
-      top10: getByCategory('top-10').slice(0, 6),
-      top5: getByCategory('top-5').slice(0, 6),
+      flusso: perMese(altre.slice(0, NEL_FLUSSO)),
+      bonus: livelli(di('Bonus & Fisco'), 3),
+      normative: livelli(di('Normative'), 3),
+      mercato: livelli(di('Mercato'), 3, true),
+      innovazione: livelli(di('Innovazione'), 3),
+      sostenibilita: livelli(di('Sostenibilità'), 3),
+      guida,
+      top10: getByCategory('top-10').filter((a) => a !== guida).slice(0, 5),
+      top5: getByCategory('top-5').filter((a) => a !== guida).slice(0, 5),
     };
   }, []);
 
@@ -111,36 +134,43 @@ export default function Home() {
 
         <div className="prima">
           <article className="prima-apertura">
-            <p className="flex flex-wrap gap-x-3">
-              <Quando article={data.apertura} />
-              <CategoryBadge category={data.apertura.category} subcategory={data.apertura.subcategory} />
-            </p>
-            <Link to={articleUrl(data.apertura)} className="mt-1 block">
-              <h2 className="tit-xl">{data.apertura.h1 ?? data.apertura.title}</h2>
-            </Link>
-            <p className="mt-3 text-[18px] leading-snug text-neutral-700">{data.apertura.excerpt}</p>
+            <div className="prima-titolo">
+              <p className="flex flex-wrap gap-x-3">
+                <time dateTime={data.apertura.publishedAt} className="quando">
+                  {quando(data.apertura)}
+                </time>
+                <CategoryBadge category={data.apertura.category} subcategory={data.apertura.subcategory} />
+              </p>
+              <Link to={articleUrl(data.apertura)} className="mt-1 block">
+                <h2 className="tit-nove" data-lungo={data.apertura.title.length > 72 ? 'si' : 'no'}>
+                  {data.apertura.title}
+                </h2>
+              </Link>
+            </div>
             {haFoto(data.apertura) && (
               <Link
                 to={articleUrl(data.apertura)}
-                className="mt-4 block"
+                className="prima-foto"
                 aria-label={`Leggi: ${data.apertura.title}`}
                 tabIndex={-1}
               >
                 <ArticleVisual
                   article={data.apertura}
                   priority
-                  sizes="(min-width: 1024px) 760px, 100vw"
-                  className="aspect-[16/9] w-full lg:aspect-[2/1]"
+                  sizes="(min-width: 1024px) 820px, 100vw"
+                  className="aspect-[3/2] w-full sm:aspect-[2/1]"
                 />
+                <Foglietto article={data.apertura} />
               </Link>
             )}
+            <p className="prima-somm">{data.apertura.excerpt}</p>
           </article>
 
           <div className="prima-scad">
             <Scadenzario forma="fascia" />
           </div>
 
-          {/* ULTIME NOTIZIE — flusso per giorno e ora */}
+          {/* ULTIME NOTIZIE — il mese una volta, poi i giorni e le ore */}
           <section aria-labelledby="ultime-notizie-heading" className="prima-flusso">
             <div className="flex items-baseline justify-between gap-4 pb-1">
               <h2 id="ultime-notizie-heading" className="capo-tit">
@@ -150,89 +180,136 @@ export default function Home() {
                 Tutte le news
               </Link>
             </div>
-            {data.flusso.map(({ giorno, articoli }) => (
-              <div key={giorno} className="giornata">
-                <DataColonna iso={giorno} />
-                <div>
-                  {articoli.map((a) => (
-                    <ArticleCard key={a.slug} article={a} variant="lancio" />
-                  ))}
-                </div>
+            {data.flusso.map(({ mese, giorni }) => (
+              <div key={mese}>
+                <p className="mese">{mese}</p>
+                {giorni.map(({ giorno, articoli }) => (
+                  <div key={giorno} className="giornata">
+                    <DataColonna iso={giorno} sotto="settimana" />
+                    <div>
+                      {articoli.map((a) => (
+                        <ArticleCard key={a.slug} article={a} variant="lancio" />
+                      ))}
+                    </div>
+                  </div>
+                ))}
               </div>
             ))}
           </section>
-
-          <div className="prima-secondi grid gap-6 sm:grid-cols-3 lg:border-t lg:border-ink lg:pt-4">
-            {data.secondi.map((a) => (
-              <article key={a.slug} className="grid grid-cols-[112px_minmax(0,1fr)] gap-x-4 sm:block">
-                <Link to={articleUrl(a)} aria-label={`Leggi: ${a.title}`} tabIndex={-1}>
-                  <ArticleVisual
-                    article={a}
-                    sizes="(min-width: 640px) 240px, 112px"
-                    className="aspect-[4/3] w-full sm:mb-2.5 sm:aspect-[16/9]"
-                  />
-                </Link>
-                <div>
-                  <p>
-                    <Quando article={a} />
-                  </p>
-                  <Sponsor article={a} />
-                  <Link to={articleUrl(a)} className="mt-0.5 block">
-                    <h3 className="tit-s">{a.title}</h3>
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
         </div>
 
         <AdSlot id="leaderboard-home-top" format="leaderboard" className="my-8" />
 
-        {/* Il resto dell'archivio notizie, sezione per sezione */}
-        <section aria-label="News per categoria" className="grid gap-y-8">
-          {NEWS_SUBCATEGORIES.map((sub) => {
-            const lista = data.resto.filter((a) => a.subcategory === sub);
-            return (
-              <section key={sub} aria-label={`News — ${sub}`}>
-                <div className="capo">
-                  <h2 className="capo-tit">
-                    <Link
-                      to={newsSubcategoryUrl(sub)}
-                      className="hover:underline"
-                      aria-label={`Vai alla sezione ${sub}`}
-                    >
-                      {sub}
-                    </Link>
-                  </h2>
-                  <Link to={newsSubcategoryUrl(sub)} className="collega">
-                    Tutte le news su {sub}
-                  </Link>
-                </div>
-                {lista.length > 0 && <Registro articoli={lista} />}
-              </section>
-            );
-          })}
-        </section>
+        {/* Le sezioni: ognuna con la sua impaginazione e tre livelli di peso */}
+        <Sezione sub="Bonus & Fisco">
+          <div className="sz-bonus">
+            {data.bonus.forte && <Forte article={data.bonus.forte} forma="sopra" h="tit-xl" />}
+            <div className="medi">
+              {data.bonus.medi.map((a) => (
+                <Medio key={a.slug} article={a} somm />
+              ))}
+            </div>
+          </div>
+          <div className={fila(data.bonus.brevi.length)}>
+            {data.bonus.brevi.filter(haFoto).map((a) => (
+              <Piccolo key={a.slug} article={a} />
+            ))}
+            {data.bonus.brevi.filter((a) => !haFoto(a)).map((a) => (
+              <Breve key={a.slug} article={a} />
+            ))}
+          </div>
+        </Sezione>
 
-        <AdSlot id="leaderboard-home-mid" format="leaderboard" className="my-8" />
+        <Sezione sub="Normative">
+          {data.normative.forte && (
+            <Forte
+              article={data.normative.forte}
+              forma="fianco"
+              h="tit-xl"
+              sizes="(min-width: 1024px) 800px, 100vw"
+            />
+          )}
+          <div className="file-3">
+            {[...data.normative.medi, ...data.normative.brevi].map((a) => (
+              <Medio key={a.slug} article={a} />
+            ))}
+          </div>
+        </Sezione>
+
+        <Sezione sub="Mercato">
+          <div className="sz-mercato">
+            {data.mercato.forte &&
+              (haFoto(data.mercato.forte) ? (
+                <Forte article={data.mercato.forte} forma="sopra" />
+              ) : (
+                <ForteCifra article={data.mercato.forte} />
+              ))}
+            <div className="medi">
+              {data.mercato.medi.map((a) => (
+                <Medio key={a.slug} article={a} somm />
+              ))}
+            </div>
+          </div>
+          <div className={fila(data.mercato.brevi.length)}>
+            {data.mercato.brevi.map((a) => (
+              <Breve key={a.slug} article={a} />
+            ))}
+          </div>
+        </Sezione>
+
+        <div className="sz-due">
+          <div>
+            <Sezione sub="Innovazione">
+              {data.innovazione.forte && (
+                <Forte
+                  article={data.innovazione.forte}
+                  forma="sopra"
+                  h="tit-l !text-[30px]"
+                  sizes="(min-width: 1024px) 510px, 100vw"
+                />
+              )}
+              <div className="medi">
+                {[...data.innovazione.medi, ...data.innovazione.brevi].map((a) => (
+                  <Medio key={a.slug} article={a} />
+                ))}
+              </div>
+            </Sezione>
+            <AdSlot id="leaderboard-home-mid" format="leaderboard" taglio="in-article" className="mt-7" />
+          </div>
+          <Sezione sub="Sostenibilità">
+            {data.sostenibilita.forte && <Forte article={data.sostenibilita.forte} forma="sopra" />}
+            <div className="medi">
+              {data.sostenibilita.medi.map((a) => (
+                <Medio key={a.slug} article={a} somm />
+              ))}
+            </div>
+            <div className="file-2">
+              {data.sostenibilita.brevi.map((a) => (
+                <Breve key={a.slug} article={a} />
+              ))}
+            </div>
+          </Sezione>
+        </div>
 
         {/* Guide e Classifiche */}
         <section aria-labelledby="guide-heading">
           <SectionHeading
             id="guide-heading"
             title="Guide e Classifiche"
+            grande
             moreLink="/guide"
             moreLabel="Tutte le guide"
           />
-          <div className="grid gap-x-12 gap-y-8 lg:grid-cols-2">
+          <div className="sz-guide">
+            {data.guida && <Forte article={data.guida} forma="sopra" sizes="(min-width: 1024px) 510px, 100vw" />}
             <div>
-              <h3 className="tit-m mb-3">Top 10 — Le classifiche complete</h3>
+              <h3 className="tit-m mb-2">Top 10 — Le classifiche complete</h3>
               {data.top10.map((a) => (
                 <ArticleCard key={a.slug} article={a} variant="mini" />
               ))}
             </div>
             <div>
-              <h3 className="tit-m mb-3">Top 5 — Le selezioni rapide</h3>
+              <h3 className="tit-m mb-2">Top 5 — Le selezioni rapide</h3>
               {data.top5.map((a) => (
                 <ArticleCard key={a.slug} article={a} variant="mini" />
               ))}
@@ -245,5 +322,36 @@ export default function Home() {
         </div>
       </div>
     </>
+  );
+}
+
+/** Quante colonne per le brevi: quelle che riempiono l'ultima riga. */
+function fila(n: number): string {
+  const colonne = [4, 5, 3].find((c) => n % c === 0) ?? 4;
+  return `file-${colonne} brevi`;
+}
+
+/** «mercoledì 23 dicembre, ore 11:00» */
+function quando(a: Article): string {
+  const d = partiData(a.publishedAt);
+  const ora = oraIT(a.publishedAt);
+  return `${d.settimana} ${d.giorno} ${d.mese}${ora ? `, ore ${ora}` : ''}`;
+}
+
+function Sezione({ sub, children }: { sub: NewsSubcategory; children: ReactNode }) {
+  return (
+    <section aria-label={`News — ${sub}`} className="sz">
+      <div className="capo">
+        <h2 className="capo-tit capo-tit-l">
+          <Link to={newsSubcategoryUrl(sub)} className="hover:underline" aria-label={`Vai alla sezione ${sub}`}>
+            {sub}
+          </Link>
+        </h2>
+        <Link to={newsSubcategoryUrl(sub)} className="collega">
+          Tutte le news su {sub}
+        </Link>
+      </div>
+      {children}
+    </section>
   );
 }

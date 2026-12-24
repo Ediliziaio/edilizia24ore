@@ -1,46 +1,43 @@
 import { Link } from 'react-router';
+import { ePagato } from '@/lib/cifre';
 import type { Article } from '@/data/types';
+import { articles } from '@/data/articles';
 import { haFoto } from '@/lib/copertine';
 import { articleUrl, formatDateIT, oraIT, partiData } from '@/lib/seo';
 import CategoryBadge from './CategoryBadge';
 import ArticleVisual from './ArticleVisual';
 
-/** «18 dicembre 2026, 18:00»: l'ora solo se è nei dati. */
+/** L'anno dell'ultimo articolo uscito: nelle date si scrive solo l'anno diverso da questo. */
+const ANNO = articles[0]?.publishedAt.slice(0, 4);
+
+/** «18 dicembre»; con l'anno solo se non è quello in corso. L'ora sta nel flusso e nell'articolo. */
 export function Quando({ article, className = 'quando' }: { article: Article; className?: string }) {
-  const ora = oraIT(article.publishedAt);
+  const d = partiData(article.publishedAt);
   return (
     <time dateTime={article.publishedAt} className={className}>
-      {formatDateIT(article.publishedAt)}
-      {ora && `, ${ora}`}
+      {d.anno === ANNO ? `${d.giorno} ${d.mese}` : formatDateIT(article.publishedAt)}
     </time>
   );
 }
 
-/**
- * Data grande in colonna. Nel flusso giorno e mese; negli elenchi (con `ora`,
- * anche vuota) pure l'anno e l'ora di pubblicazione.
- */
-export function DataColonna({ iso, ora }: { iso: string; ora?: string }) {
+/** Il giorno in grande, a sinistra delle righe. Sotto: il giorno della settimana, o mese e anno. */
+export function DataColonna({ iso, sotto }: { iso: string; sotto: 'settimana' | 'mese' }) {
   const d = partiData(iso);
   return (
     <time dateTime={iso} className="giornata-data">
       <span className="giornata-num">{d.giorno}</span>{' '}
       <span className="giornata-mese">
-        {ora === undefined ? d.mese : `${d.meseBreve} ${d.anno}`}
-        {ora && (
-          <>
-            <br />
-            {ora}
-          </>
-        )}
+        {sotto === 'settimana' ? d.settimana.slice(0, 3) : `${d.meseBreve} ${d.anno}`}
       </span>
     </time>
   );
 }
 
 export function Sponsor({ article }: { article: Article }) {
-  if (!article.sponsor) return null;
-  return <p className="sponsor">Contenuto sponsorizzato · {article.sponsor}</p>;
+  if (!ePagato(article)) return null;
+  return (
+    <p className="sponsor">Contenuto sponsorizzato{article.sponsor && ` · ${article.sponsor}`}</p>
+  );
 }
 
 interface Props {
@@ -115,7 +112,7 @@ export default function ArticleCard({ article, variant = 'default', conSezione =
   if (variant === 'horizontal') {
     return (
       <article className="riga" data-foto={foto ? 'si' : 'no'}>
-        <DataColonna iso={article.publishedAt} ora={oraIT(article.publishedAt)} />
+        <DataColonna iso={article.publishedAt} sotto="mese" />
         <div className="min-w-0">
           <Sponsor article={article} />
           <Link to={url} className="block">

@@ -6,6 +6,7 @@ interface Props {
   moreLink?: string;
   moreLabel?: string;
   as?: 'h2' | 'h3';
+  grande?: boolean;
 }
 
 export default function SectionHeading({
@@ -14,10 +15,11 @@ export default function SectionHeading({
   moreLink,
   moreLabel = 'Vedi tutti gli articoli',
   as: Tag = 'h2',
+  grande = false,
 }: Props) {
   return (
     <div className="capo">
-      <Tag className="capo-tit" id={id}>
+      <Tag className={grande ? 'capo-tit capo-tit-l' : 'capo-tit'} id={id}>
         {title}
       </Tag>
       {moreLink && (

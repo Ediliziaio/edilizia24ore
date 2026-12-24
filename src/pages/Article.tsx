@@ -1,5 +1,5 @@
 import type { SectionBlock } from '@/data/types';
-import { useMemo, type ReactNode } from 'react';
+import { Fragment, useMemo, useState, type ReactNode } from 'react';
 import { Link, Navigate, useParams } from 'react-router';
 import SeoHead from '@/components/SeoHead';
 import Breadcrumbs from '@/components/Breadcrumbs';
@@ -14,8 +14,11 @@ import NewsletterBox from '@/components/NewsletterBox';
 import ComparisonTable from '@/components/ComparisonTable';
 import Scadenzario from '@/components/Scadenzario';
 import SectionHeading from '@/components/SectionHeading';
+import { Cifra, Foglietto, Forte, Piccolo, Visivo, haVisivo } from '@/components/Pezzi';
 import { articles, getArticleBySlug, getRelated } from '@/data/articles';
 import { CATEGORY_LABELS } from '@/data/types';
+import { cifraDelTitolo, ePagato } from '@/lib/cifre';
+import { haFoto } from '@/lib/copertine';
 import {
   absoluteUrl,
   articleParentCrumb,
@@ -94,10 +97,12 @@ function renderSectionBlock(b: SectionBlock, j: number): ReactNode {
         </ListTag>
       );
     }
-    case 'table':
+    case 'table': {
+      // Sul telefono le tabelle larghe, o con frasi nelle celle, diventano schede.
+      const schede = b.headers.length > 3 || b.rows.some((r) => r.slice(1).some((c) => c.length > 34));
       return (
-        <div key={j} className="my-6 overflow-x-auto" tabIndex={0} role="region" aria-label="Tabella">
-          <table className="tab min-w-[480px]">
+        <div key={j} className="my-6" role="region" aria-label="Tabella">
+          <table className={schede ? 'tab schede' : 'tab'}>
             <thead>
               <tr>
                 {b.headers.map((h, k) => (
@@ -111,7 +116,9 @@ function renderSectionBlock(b: SectionBlock, j: number): ReactNode {
               {b.rows.map((row, k) => (
                 <tr key={k}>
                   {row.map((cell, c) => (
-                    <td key={c}>{renderInlineLinks(cell)}</td>
+                    <td key={c} data-voce={c > 0 ? b.headers[c] : undefined}>
+                      {renderInlineLinks(cell)}
+                    </td>
                   ))}
                 </tr>
               ))}
@@ -119,6 +126,7 @@ function renderSectionBlock(b: SectionBlock, j: number): ReactNode {
           </table>
         </div>
       );
+    }
   }
 }
 
@@ -126,10 +134,18 @@ export default function Article() {
   const { slug = '' } = useParams();
   const article = getArticleBySlug(slug);
 
-  const related = useMemo(() => (article ? getRelated(article, 4) : []), [article]);
+  const [indiceAperto, setIndiceAperto] = useState(false);
+  // Un pezzo a metà lettura e tre in fondo, dalla stessa sezione. Di sponsorizzati
+  // al massimo uno, in coda, e mai al posto grande.
+  const { aMeta, related } = useMemo(() => {
+    const vicini = article ? getRelated(article, 99).filter(haVisivo) : [];
+    const [meta, ...altri] = vicini.filter((a) => !ePagato(a));
+    const pagato = vicini.slice(0, 8).find((a) => ePagato(a));
+    return { aMeta: meta, related: pagato ? [...altri.slice(0, 2), pagato] : altri.slice(0, 3) };
+  }, [article]);
   const recenti = useMemo(
-    () => articles.filter((item) => item.slug !== slug && !related.includes(item)).slice(0, 5),
-    [slug, related],
+    () => articles.filter((item) => item.slug !== slug && item !== aMeta && !related.includes(item)).slice(0, 5),
+    [slug, aMeta, related],
   );
 
   const jsonLd = useMemo(() => {
@@ -155,6 +171,10 @@ export default function Article() {
   if (!article) return <Navigate to="/404" replace />;
 
   const h1 = article.h1 ?? article.title;
+  // In testa una foto vera; le copertine disegnate vanno dentro il testo, dove si leggono.
+  const foto = haFoto(article);
+  const cifra = !foto && cifraDelTitolo(article);
+  const meta = article.sections.length > 6 ? 3 : 2;
   const crumbs = [
     { name: 'Home', path: '/' },
     articleParentCrumb(article),
@@ -203,49 +223,90 @@ export default function Article() {
                 Contenuto sponsorizzato · {article.sponsor}
               </p>
             )}
-            <h1 itemProp="headline" className="tit-pagina mt-1.5">
+            <h1 itemProp="headline" className="tit-art mt-1.5">
               {h1}
             </h1>
           </header>
 
-          <div className="art-apre">
-            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 pb-4">
-              <p className="nota flex min-w-0 flex-[1_1_280px] flex-wrap gap-x-3">
-                <span>
-                  Di{' '}
-                  <strong className="text-ink" itemProp="author">
-                    {article.author.name}
-                  </strong>
-                  {article.author.role ? `, ${article.author.role}` : ''}
-                </span>
-                <span>
-                  Aggiornato il{' '}
-                  <time dateTime={article.updatedAt} itemProp="dateModified">
-                    {formatDateIT(article.updatedAt)}
-                  </time>
-                </span>
-                <span>{article.readingTime} min di lettura</span>
+          <div className="art-apre" data-apre={foto ? 'foto' : cifra ? 'cifra' : 'testo'}>
+            {foto && (
+              <figure className="art-foto">
+                <div className="relative">
+                  <ArticleVisual
+                    article={article}
+                    priority
+                    sizes="(min-width: 1024px) 860px, 100vw"
+                    className="aspect-[16/9] w-full"
+                  />
+                  <Foglietto article={article} />
+                </div>
+                {article.image?.caption && <figcaption className="nota mt-2">{article.image.caption}</figcaption>}
+              </figure>
+            )}
+            {cifra && (
+              <div className="rosso art-cifra">
+                <Cifra article={article} />
+              </div>
+            )}
+            <div className="art-somm">
+              {/* "In breve" answer-first box (AEO/GEO pattern) */}
+              <div className="in-breve" role="note" aria-label="Risposta in breve">
+                <p className="in-breve-tit">In breve</p>
+                <p itemProp="description">{article.excerpt}</p>
+              </div>
+              <div className="art-firma">
+                <p className="nota">
+                  <span className="block">
+                    Di{' '}
+                    <strong className="text-ink" itemProp="author">
+                      {article.author.name}
+                    </strong>
+                    {article.author.role ? `, ${article.author.role}` : ''}
+                  </span>
+                  <span className="block">
+                    Aggiornato il{' '}
+                    <time dateTime={article.updatedAt} itemProp="dateModified">
+                      {formatDateIT(article.updatedAt)}
+                    </time>
+                    , {article.readingTime} min di lettura
+                  </span>
+                </p>
+                <GooglePreferiti />
+              </div>
+            </div>
+          </div>
+
+          {/* Table of contents */}
+          <nav aria-label="Indice dell'articolo" className="art-indice">
+            <div>
+              <p className="art-indice-tit">
+                <span>Indice dei contenuti</span>
+                <button
+                  type="button"
+                  aria-expanded={indiceAperto}
+                  aria-controls="indice-voci"
+                  onClick={() => setIndiceAperto((v) => !v)}
+                >
+                  {indiceAperto ? 'Chiudi' : `Apri (${article.sections.length + 1})`}
+                </button>
               </p>
-              <GooglePreferiti />
+              <ol id="indice-voci" data-aperto={indiceAperto ? 'si' : 'no'}>
+                {article.sections.map((s, i) => (
+                  <li key={i}>
+                    <a href={`#${headingId(s.heading, i)}`}>{s.heading}</a>
+                  </li>
+                ))}
+                <li>
+                  <a href="#faq-heading-anchor">Domande frequenti</a>
+                </li>
+              </ol>
             </div>
+          </nav>
 
-            <ArticleVisual
-              article={article}
-              priority
-              sizes="(min-width: 1024px) 640px, 100vw"
-              className="aspect-[16/9] w-full"
-            />
-            {article.image?.caption && <p className="nota mt-2">{article.image.caption}</p>}
-
-            {/* "In breve" answer-first box (AEO/GEO pattern) */}
-            <div className="in-breve mt-6" role="note" aria-label="Risposta in breve">
-              <p className="in-breve-tit">In breve</p>
-              <p itemProp="description">{article.excerpt}</p>
-            </div>
-
+          <div className="art-corpo">
             {/* Ranked list early in the page for Top-N articles (GEO: listicle extraction) */}
             {rankedList.length > 0 && (
-              <section aria-labelledby="classifica-heading" className="mt-8">
+              <section aria-labelledby="classifica-heading" className="mb-9">
                 <h2 id="classifica-heading" className="tit-l">
                   La classifica in sintesi
                 </h2>
@@ -264,7 +325,7 @@ export default function Article() {
 
             {/* Editorial comparison table for Top-N articles (table rich snippets) */}
             {article.table && (
-              <section aria-labelledby="tabella-confronto-heading" className="mt-8">
+              <section aria-labelledby="tabella-confronto-heading" className="mb-9">
                 <h2 id="tabella-confronto-heading" className="tit-l">
                   La tabella comparativa
                 </h2>
@@ -276,35 +337,15 @@ export default function Article() {
                 <ComparisonTable table={article.table} className="mt-4" />
               </section>
             )}
-          </div>
 
-          {/* Table of contents */}
-          <nav aria-label="Indice dell'articolo" className="art-indice">
-            <div>
-              <p className="border-t-[3px] border-ink pb-2 pt-2 text-[16px] font-bold text-ink">
-                Indice dei contenuti
-              </p>
-              <ol>
-                {article.sections.map((s, i) => (
-                  <li key={i}>
-                    <a href={`#${headingId(s.heading, i)}`}>{s.heading}</a>
-                  </li>
-                ))}
-                <li>
-                  <a href="#faq-heading-anchor">Domande frequenti</a>
-                </li>
-              </ol>
-            </div>
-          </nav>
-
-          <div className="art-corpo">
             {/* Body sections with in-article ads after 2nd and 5th section */}
             <div data-editorial-body className="article-body" itemProp="articleBody">
               {article.intro?.map((p, j) => (
                 <p key={`intro-${j}`}>{renderInlineLinks(p)}</p>
               ))}
               {article.sections.map((s, i) => (
-                <section key={i} aria-labelledby={headingId(s.heading, i)} className="mt-9 first:mt-0">
+                <Fragment key={i}>
+                <section aria-labelledby={headingId(s.heading, i)} className="mt-9 first:mt-0">
                   <h2 id={headingId(s.heading, i)}>{s.heading}</h2>
                   {s.blocks
                     ? s.blocks.map(renderSectionBlock)
@@ -313,6 +354,24 @@ export default function Article() {
                     <AdSlot id={`in-article-${i === 1 ? '1' : '2'}-${article.slug}`} format="in-article" className="my-8" />
                   )}
                 </section>
+                {i === 0 && !foto && article.image && (
+                  <figure className="my-8">
+                    <ArticleVisual article={article} sizes="(min-width: 1024px) 640px, 100vw" className="w-full" />
+                    {article.image.caption && <figcaption className="nota mt-2">{article.image.caption}</figcaption>}
+                  </figure>
+                )}
+                {i === meta && aMeta && (
+                  <aside className="leggi-anche" aria-label="Leggi anche">
+                    <Link to={articleUrl(aMeta)}>
+                      <Visivo article={aMeta} sizes="200px" className="aspect-[3/2]" />
+                      <span className="block">
+                        <span className="quando block">Leggi anche</span>
+                        <span className="tit-m block">{aMeta.title}</span>
+                      </span>
+                    </Link>
+                  </aside>
+                )}
+                </Fragment>
               ))}
             </div>
 
@@ -359,9 +418,10 @@ export default function Article() {
         {related.length > 0 && (
           <section aria-labelledby="related-heading" className="mt-10">
             <SectionHeading id="related-heading" title="Articoli correlati" />
-            <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
-              {related.map((a) => (
-                <ArticleCard key={a.slug} article={a} />
+            <div className="sz-fine">
+              <Forte article={related[0]} forma="dentro" sizes="(min-width: 1024px) 420px, 100vw" />
+              {related.slice(1).map((a) => (
+                <Piccolo key={a.slug} article={a} />
               ))}
             </div>
           </section>
