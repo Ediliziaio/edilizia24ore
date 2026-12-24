@@ -416,7 +416,7 @@
   .menu a {
     display: flex;
     align-items: center;
-    height: 44px;
+    height: 42px;
     padding: 3px 10px 0;
     border-bottom: 3px solid transparent;
     color: var(--nero);
@@ -436,18 +436,21 @@
   }
   @media (min-width: 768px) {
     .marchio {
-      gap: 14px;
+      gap: 12px;
     }
     .marchio svg {
-      width: 62px;
-      height: 62px;
+      width: 48px;
+      height: 48px;
     }
     .marchio-nome {
-      font-size: 46px;
+      font-size: 36px;
     }
     .marchio-campo {
-      margin-top: 6px;
-      font-size: 16px;
+      margin-top: 4px;
+      font-size: 15px;
+    }
+    .ricerca-testata :is(.campo, .bottone) {
+      min-height: 38px;
     }
     .menu {
       margin-inline: -10px;

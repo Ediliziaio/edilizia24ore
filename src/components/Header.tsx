@@ -44,13 +44,13 @@ export default function Header() {
   return (
     <>
       <header className="bg-white">
-        <div className="gabbia flex items-center justify-between gap-4 py-2 md:py-4">
+        <div className="gabbia flex items-center justify-between gap-4 py-2 md:py-2.5">
           <Link to="/" aria-label="Edilizia 24 Ore — home page" className="shrink-0">
             <Marchio />
           </Link>
 
           <div className="hidden lg:block">
-            <div className="mb-2 flex items-baseline justify-end gap-5 text-[15px]">
+            <div className="mb-1 flex items-baseline justify-end gap-5 text-[15px]">
               <time dateTime={oggi} className="font-semibold text-brand">
                 {data.settimana} {data.giorno} {data.mese} {data.anno}
               </time>
@@ -60,7 +60,7 @@ export default function Header() {
                 </Link>
               ))}
             </div>
-            <div className="ml-auto w-[400px]">
+            <div className="ricerca-testata ml-auto w-[380px]">
               <SearchBox id="header-search" />
             </div>
           </div>
