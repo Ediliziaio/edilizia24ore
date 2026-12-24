@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import SeoHead from '@/components/SeoHead';
-import Breadcrumbs from '@/components/Breadcrumbs';
+import PaginaServizio from '@/components/PaginaServizio';
 import { SITE_URL } from '@/data/types';
 import { breadcrumbLd } from '@/lib/seo';
 
@@ -44,16 +44,7 @@ export default function ChiSiamo() {
         jsonLd={[breadcrumbLd(crumbs)]}
       />
 
-      <div className="mx-auto max-w-3xl px-4 py-10">
-        <Breadcrumbs crumbs={crumbs} />
-
-        <article>
-          <h1 className="font-serif text-3xl font-bold text-ink sm:text-4xl">
-            Chi siamo: la redazione di Edilizia 24 Ore
-          </h1>
-
-          <div className="article-body mt-6">
-            <p>
+      <PaginaServizio crumbs={crumbs} titolo="Chi siamo: la redazione di Edilizia 24 Ore">            <p>
               Edilizia 24 Ore è una testata online indipendente che si occupa di bonus e fisco
               edilizio: detrazioni per la casa e il condominio, Conto Termico, IVA agevolata nei
               lavori edili, crediti d'imposta, cessione e sconto in fattura. Scriviamo per i
@@ -75,13 +66,11 @@ export default function ChiSiamo() {
               chiude con le domande più frequenti. Niente riempitivi, niente copia-incolla dai
               comunicati stampa.
             </p>
-          </div>
 
-          <section aria-labelledby="team-heading" className="mt-12">
-            <h2 id="team-heading" className="mb-4 font-serif text-2xl font-bold text-ink">
+          <section aria-labelledby="team-heading">
+            <h2 id="team-heading">
               Chi firma gli articoli
             </h2>
-            <div className="article-body">
               <p>
                 Gli articoli di Edilizia 24 Ore sono firmati <strong>«Redazione Edilizia 24 Ore»</strong>:
                 sono il risultato di un lavoro collettivo di stesura, verifica e aggiornamento, non
@@ -91,37 +80,35 @@ export default function ChiSiamo() {
               <p>
                 La responsabilità editoriale e legale dei contenuti è di Domus Group S.r.l., i cui
                 dati completi sono in fondo a ogni pagina e nella{' '}
-                <Link to="/contatti" className="font-medium text-brand underline">
+                <Link to="/contatti" className="collega">
                   pagina contatti
                 </Link>
                 .
               </p>
-            </div>
 
-            <h3 className="mb-4 mt-8 font-serif text-xl font-bold text-ink">Le aree che seguiamo</h3>
-            <div className="grid gap-5 sm:grid-cols-2">
+            <h3>Le aree che seguiamo</h3>
+            <div className="grid gap-x-8 sm:grid-cols-2">
               {DESKS.map((d) => (
-                <div key={d.area} className="rounded-md border border-neutral-200 p-5">
-                  <h4 className="font-serif text-lg font-bold text-ink">{d.area}</h4>
-                  <p className="mt-2 text-sm leading-relaxed text-neutral-600">{d.detail}</p>
+                <div key={d.area} className="border-t border-neutral-300 py-3">
+                  <h4 className="text-[18px] font-bold leading-snug text-ink">{d.area}</h4>
+                  <p className="somm mt-1">{d.detail}</p>
                 </div>
               ))}
             </div>
-            <p className="mt-6 text-sm text-neutral-600">
+            <p>
               Per le classifiche comparative i criteri, le fonti e i limiti del metodo sono
               dichiarati nella{' '}
-              <Link to="/metodologia" className="font-medium text-brand underline">
+              <Link to="/metodologia" className="collega">
                 pagina metodologia
               </Link>
               .
             </p>
           </section>
 
-          <section aria-labelledby="linea-heading" className="mt-12">
-            <h2 id="linea-heading" className="mb-4 font-serif text-2xl font-bold text-ink">
+          <section aria-labelledby="linea-heading">
+            <h2 id="linea-heading">
               Linea editoriale e correzioni
             </h2>
-            <div className="article-body">
               <p>
                 Le norme edilizie cambiano in fretta: quando un decreto o una circolare modifica
                 quanto scritto, aggiorniamo l'articolo e indichiamo la data di ultimo aggiornamento
@@ -132,10 +119,8 @@ export default function ChiSiamo() {
                 Edilizia 24 Ore è edito da Domus Group S.r.l. I contenuti hanno finalità informativa
                 e non sostituiscono la consulenza di un professionista abilitato.
               </p>
-            </div>
           </section>
-        </article>
-      </div>
+      </PaginaServizio>
     </>
   );
 }

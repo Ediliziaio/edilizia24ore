@@ -1,5 +1,8 @@
-import { useEffect, useState } from 'react';
-import { Link, NavLink } from 'react-router';
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router';
+import { useOggi } from '@/hooks/use-oggi';
+import { partiData } from '@/lib/seo';
+import Marchio from './Marchio';
 import SearchBox from './SearchBox';
 
 const NAV_ITEMS = [
@@ -20,157 +23,115 @@ const SECONDARY_ITEMS = [
   { to: '/contatti', label: 'Contatti' },
 ];
 
-export default function Header() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+const PULSANTE = 'inline-flex h-11 w-11 items-center justify-center text-ink lg:hidden';
 
+export default function Header() {
+  const [aperto, setAperto] = useState<'menu' | 'ricerca' | null>(null);
+  const { pathname } = useLocation();
+  const menu = useRef<HTMLDivElement>(null);
+  const oggi = useOggi();
+  const data = partiData(oggi);
+
+  const chiudi = () => setAperto(null);
+
+  // Sul telefono il menu scorre: la voce della pagina aperta deve essere in vista.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 80);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    const riga = menu.current;
+    const voce = riga?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (riga && voce) riga.scrollLeft = voce.offsetLeft - riga.offsetLeft - 16;
+  }, [pathname]);
 
   return (
-    <header className="sticky top-0 z-50 border-b-2 border-brand bg-white shadow-sm">
-
-      <div className="mx-auto max-w-7xl px-4">
-        <div
-          className={`flex min-w-0 items-center justify-between gap-2 transition-all sm:gap-4 ${
-            scrolled ? 'py-2' : 'py-3 sm:py-4'
-          }`}
-        >
+    <>
+      <header className="bg-white">
+        <div className="gabbia flex items-center justify-between gap-4 py-2 md:py-4">
           <Link to="/" aria-label="Edilizia 24 Ore — home page" className="shrink-0">
-            <img
-              src="/logo.png"
-              alt="Edilizia 24 Ore — il portale dell'edilizia italiana"
-              className={`w-auto transition-all ${scrolled ? 'h-10 sm:h-11' : 'h-14 sm:h-16'}`}
-              width={219}
-              height={64}
-              loading="eager"
-              decoding="async"
-            />
+            <Marchio />
           </Link>
 
-          {/* Desktop nav */}
-          <nav aria-label="Navigazione principale" className="hidden min-w-0 flex-1 lg:block">
-            <ul className="flex flex-wrap items-center justify-end gap-x-0.5 gap-y-1">
-              {NAV_ITEMS.map((item) => (
-                <li key={item.to}>
-                  <NavLink
-                    to={item.to}
-                    end={item.to === '/'}
-                    className={({ isActive }) =>
-                      `block whitespace-nowrap px-2.5 py-2 text-[13px] font-semibold uppercase tracking-wide transition-colors ${
-                        isActive
-                          ? 'border-b-2 border-brand text-brand'
-                          : 'text-ink hover:text-brand'
-                      }`
-                    }
-                  >
-                    {item.label}
-                  </NavLink>
-                </li>
+          <div className="hidden lg:block">
+            <div className="mb-2 flex items-baseline justify-end gap-5 text-[15px]">
+              <time dateTime={oggi} className="font-semibold text-brand">
+                {data.settimana} {data.giorno} {data.mese} {data.anno}
+              </time>
+              {SECONDARY_ITEMS.map((item) => (
+                <Link key={item.to} to={item.to} className="font-medium text-ink hover:underline">
+                  {item.label}
+                </Link>
               ))}
-              <li>
-                <NavLink
-                  to="/chi-siamo"
-                  className={({ isActive }) =>
-                    `block whitespace-nowrap px-2.5 py-2 text-[13px] font-semibold uppercase tracking-wide transition-colors ${
-                      isActive ? 'border-b-2 border-brand text-brand' : 'text-neutral-500 hover:text-brand'
-                    }`
-                  }
-                >
-                  Chi siamo
-                </NavLink>
-              </li>
-            </ul>
-          </nav>
+            </div>
+            <div className="ml-auto w-[400px]">
+              <SearchBox id="header-search" />
+            </div>
+          </div>
 
-          {/* Actions: search toggle + mobile hamburger */}
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="-mr-2 flex shrink-0 lg:hidden">
             <button
               type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-neutral-300 text-ink transition-colors hover:border-brand hover:text-brand"
-              aria-label={searchOpen ? 'Chiudi la ricerca' : 'Apri la ricerca nel sito'}
-              aria-expanded={searchOpen}
-              onClick={() => setSearchOpen((v) => !v)}
+              className={PULSANTE}
+              aria-label={aperto === 'ricerca' ? 'Chiudi la ricerca' : 'Apri la ricerca nel sito'}
+              aria-expanded={aperto === 'ricerca'}
+              onClick={() => setAperto((v) => (v === 'ricerca' ? null : 'ricerca'))}
             >
-              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <circle cx="9" cy="9" r="6" stroke="currentColor" strokeWidth="2" />
-                <path d="m13.5 13.5 4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              <svg width="24" height="24" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" strokeWidth="2" />
+                <path d="m12.8 12.8 4.7 4.7" stroke="currentColor" strokeWidth="2" />
               </svg>
             </button>
-
-            {/* Mobile hamburger */}
             <button
               type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-neutral-300 lg:hidden"
-              aria-label={menuOpen ? 'Chiudi menu di navigazione' : 'Apri menu di navigazione'}
-              aria-expanded={menuOpen}
-              onClick={() => setMenuOpen((v) => !v)}
+              className={PULSANTE}
+              aria-label={aperto === 'menu' ? 'Chiudi menu di navigazione' : 'Apri menu di navigazione'}
+              aria-expanded={aperto === 'menu'}
+              onClick={() => setAperto((v) => (v === 'menu' ? null : 'menu'))}
             >
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                {menuOpen ? (
-                  <path d="M4 4l12 12M16 4L4 16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              <svg width="24" height="24" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                {aperto === 'menu' ? (
+                  <path d="M4 4l12 12M16 4L4 16" stroke="currentColor" strokeWidth="2" />
                 ) : (
-                  <path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                  <path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" strokeWidth="2" />
                 )}
               </svg>
             </button>
           </div>
         </div>
-      </div>
 
-      {/* Expandable search bar (all breakpoints; keeps the nav row stable) */}
-      {searchOpen && (
-        <div className="border-t border-neutral-200 bg-white">
-          <div className="mx-auto max-w-7xl px-4 py-3">
-            <SearchBox
-              id="header-search"
-              autoFocus
-              onSubmitted={() => {
-                setSearchOpen(false);
-                setMenuOpen(false);
-              }}
-            />
+        {aperto === 'ricerca' && (
+          <div className="gabbia pb-3 lg:hidden">
+            <SearchBox id="mobile-menu-search" autoFocus onSubmitted={chiudi} />
           </div>
-        </div>
-      )}
+        )}
 
-      {/* Mobile menu */}
-      {menuOpen && (
-        <nav aria-label="Navigazione mobile" className="border-t border-neutral-200 bg-white lg:hidden">
-          <div className="border-b border-neutral-100 px-4 py-3">
-            <SearchBox
-              id="mobile-menu-search"
-              onSubmitted={() => {
-                setMenuOpen(false);
-                setSearchOpen(false);
-              }}
-            />
-          </div>
-          <ul className="divide-y divide-neutral-100">
-            {[...NAV_ITEMS, ...SECONDARY_ITEMS].map((item) => (
-              <li key={item.to}>
-                <NavLink
-                  to={item.to}
-                  end={item.to === '/'}
-                  onClick={() => setMenuOpen(false)}
-                  className={({ isActive }) =>
-                    `block px-4 py-3 text-sm font-semibold uppercase tracking-wider ${
-                      isActive ? 'bg-brand-light text-brand' : 'text-ink'
-                    }`
-                  }
-                >
-                  {item.label}
-                </NavLink>
-              </li>
+        {aperto === 'menu' && (
+          <nav aria-label="Navigazione mobile" className="gabbia pb-3 lg:hidden">
+            <ul className="grid grid-cols-2 gap-x-6">
+              {[...NAV_ITEMS, ...SECONDARY_ITEMS].map((item) => (
+                <li key={item.to} className="border-t border-neutral-300">
+                  <Link
+                    to={item.to}
+                    onClick={chiudi}
+                    className="flex min-h-11 items-center text-[16px] font-semibold text-ink"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+      </header>
+
+      <div className="barra">
+        <nav aria-label="Navigazione principale" className="gabbia">
+          <div className="menu" ref={menu}>
+            {NAV_ITEMS.map((item) => (
+              <NavLink key={item.to} to={item.to} end={item.to === '/'}>
+                {item.label}
+              </NavLink>
             ))}
-          </ul>
+          </div>
         </nav>
-      )}
-    </header>
+      </div>
+    </>
   );
 }

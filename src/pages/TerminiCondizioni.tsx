@@ -1,5 +1,5 @@
 import SeoHead from '@/components/SeoHead';
-import Breadcrumbs from '@/components/Breadcrumbs';
+import PaginaServizio from '@/components/PaginaServizio';
 import { SITE_URL } from '@/data/types';
 import { breadcrumbLd } from '@/lib/seo';
 
@@ -20,17 +20,12 @@ export default function TerminiCondizioni() {
         jsonLd={[breadcrumbLd(crumbs)]}
       />
 
-      <div className="mx-auto max-w-3xl px-4 py-10">
-        <Breadcrumbs crumbs={crumbs} />
-
-        <article>
-          <h1 className="font-serif text-3xl font-bold text-ink sm:text-4xl">
-            Termini e Condizioni d'uso
-          </h1>
-          <p className="mt-2 text-sm text-neutral-500">Ultimo aggiornamento: {LAST_UPDATE}</p>
-
-          <div className="mt-6 space-y-4 text-[16px] leading-[1.7] text-neutral-800">
-            <h2 className="pt-2 font-serif text-xl font-bold text-ink sm:text-2xl">
+      <PaginaServizio
+        crumbs={crumbs}
+        titolo="Termini e Condizioni d'uso"
+        nota={`Ultimo aggiornamento: ${LAST_UPDATE}`}
+      >
+            <h2>
               1. Oggetto
             </h2>
             <p>
@@ -42,7 +37,7 @@ export default function TerminiCondizioni() {
               proseguire nella navigazione.
             </p>
 
-            <h2 className="pt-4 font-serif text-xl font-bold text-ink sm:text-2xl">
+            <h2>
               2. Proprietà intellettuale
             </h2>
             <p>
@@ -53,7 +48,7 @@ export default function TerminiCondizioni() {
               preventiva autorizzazione scritta.
             </p>
 
-            <h2 className="pt-4 font-serif text-xl font-bold text-ink sm:text-2xl">
+            <h2>
               3. Limitazione di responsabilità
             </h2>
             <p>
@@ -79,7 +74,7 @@ export default function TerminiCondizioni() {
               certificazioni tecniche né garanzie sui prodotti o sui servizi citati.
             </p>
 
-            <h2 className="pt-4 font-serif text-xl font-bold text-ink sm:text-2xl">
+            <h2>
               4. Link esterni
             </h2>
             <p>
@@ -88,7 +83,7 @@ export default function TerminiCondizioni() {
               delle pratiche dei siti collegati, ai quali si applicano i rispettivi termini d'uso.
             </p>
 
-            <h2 className="pt-4 font-serif text-xl font-bold text-ink sm:text-2xl">
+            <h2>
               5. Modifiche al servizio e ai termini
             </h2>
             <p>
@@ -97,7 +92,7 @@ export default function TerminiCondizioni() {
               pubblicata in questa pagina con la data di ultimo aggiornamento.
             </p>
 
-            <h2 className="pt-4 font-serif text-xl font-bold text-ink sm:text-2xl">
+            <h2>
               6. Legge applicabile e foro competente
             </h2>
             <p>
@@ -106,9 +101,7 @@ export default function TerminiCondizioni() {
               altri casi, il foro di <strong>Milano</strong>, salvo diversa
               previsione inderogabile di legge.
             </p>
-          </div>
-        </article>
-      </div>
+      </PaginaServizio>
     </>
   );
 }

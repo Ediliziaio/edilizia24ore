@@ -3,7 +3,6 @@ interface Props {
   id: string;
   format: 'leaderboard' | 'sidebar' | 'in-article';
   className?: string;
-  sticky?: boolean;
 }
 
 /**
@@ -35,7 +34,7 @@ const CREATIVES = {
     // Wide strip on desktop, taller cut on mobile where 10.78:1 would be unreadable.
     mobile: { src: '/images/ads/eic-leaderboard-mobile.jpg', w: 1200, h: 498 },
     desktop: { src: '/images/ads/eic-leaderboard-wide.jpg', w: 1940, h: 180 },
-    maxWidth: 1200,
+    maxWidth: 1280,
   },
   sidebar: {
     // Native Half Page 300x600: displayed 1:1, no upscaling.
@@ -50,28 +49,28 @@ const CREATIVES = {
   },
 } as const;
 
-export default function AdSlot({ id, format, className = '', sticky = false }: Props) {
+export default function AdSlot({ id, format, className = '' }: Props) {
   if (!AD_INVENTORY_ENABLED) return null;
 
   const c = CREATIVES[format];
 
   return (
     <aside
-      className={`${sticky ? 'sticky top-24 ' : ''}${className}`}
+      className={className}
       aria-label={`Pubblicità: ${CAMPAIGN.advertiser}`}
       data-ad-slot={id}
       data-ad-format={format}
     >
       <div className="mx-auto" style={{ maxWidth: c.maxWidth }}>
         {/* Advertising must stay visually recognisable as such. */}
-        <span className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.18em] text-neutral-400">
+        <span className="mb-1 block text-[13px] leading-tight text-neutral-600">
           Pubblicità
         </span>
         <a
           href={CAMPAIGN.href}
           target="_blank"
           rel="sponsored noopener noreferrer"
-          className="block overflow-hidden rounded-sm ring-1 ring-neutral-200 transition-opacity hover:opacity-90"
+          className="block overflow-hidden"
         >
           <picture>
             {c.desktop && (

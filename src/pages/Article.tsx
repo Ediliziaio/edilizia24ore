@@ -12,6 +12,8 @@ import ArticleCard from '@/components/ArticleCard';
 import AdSlot from '@/components/AdSlot';
 import NewsletterBox from '@/components/NewsletterBox';
 import ComparisonTable from '@/components/ComparisonTable';
+import Scadenzario from '@/components/Scadenzario';
+import SectionHeading from '@/components/SectionHeading';
 import { articles, getArticleBySlug, getRelated } from '@/data/articles';
 import { CATEGORY_LABELS } from '@/data/types';
 import {
@@ -25,6 +27,7 @@ import {
   formatDateIT,
   headingId,
   newsArticleLd,
+  oraIT,
 } from '@/lib/seo';
 
 /**
@@ -36,7 +39,7 @@ import {
  */
 const INLINE_RE = /\[([^\]]+)\]\((\/[^)\s]*|https?:\/\/[^)\s]+)(?:\s+"([^"]*)")?\)|\*\*(.+?)\*\*/g;
 const LINK_CLS =
-  'font-medium text-brand underline decoration-brand/40 underline-offset-2 transition-colors hover:text-ink hover:decoration-ink';
+  'font-medium text-ink underline decoration-1 underline-offset-[3px] hover:decoration-2';
 
 function renderInlineLinks(text: string): ReactNode {
   INLINE_RE.lastIndex = 0;
@@ -80,15 +83,11 @@ function renderSectionBlock(b: SectionBlock, j: number): ReactNode {
     case 'p':
       return <p key={j}>{renderInlineLinks(b.text)}</p>;
     case 'h3':
-      return (
-        <h3 key={j} className="mb-2 mt-6 font-serif text-xl font-bold text-ink">
-          {b.text}
-        </h3>
-      );
+      return <h3 key={j}>{b.text}</h3>;
     case 'list': {
       const ListTag = b.ordered ? 'ol' : 'ul';
       return (
-        <ListTag key={j} className={`my-4 space-y-1.5 pl-6 ${b.ordered ? 'list-decimal' : 'list-disc'}`}>
+        <ListTag key={j}>
           {b.items.map((item, k) => (
             <li key={k}>{renderInlineLinks(item)}</li>
           ))}
@@ -97,12 +96,12 @@ function renderSectionBlock(b: SectionBlock, j: number): ReactNode {
     }
     case 'table':
       return (
-        <div key={j} className="my-6 overflow-x-auto">
-          <table className="w-full border-collapse text-[15px]">
+        <div key={j} className="my-6 overflow-x-auto" tabIndex={0} role="region" aria-label="Tabella">
+          <table className="tab min-w-[480px]">
             <thead>
               <tr>
                 {b.headers.map((h, k) => (
-                  <th key={k} className="border-b-2 border-ink/80 px-3 py-2 text-left align-bottom font-semibold text-ink">
+                  <th key={k} scope="col">
                     {h}
                   </th>
                 ))}
@@ -112,9 +111,7 @@ function renderSectionBlock(b: SectionBlock, j: number): ReactNode {
               {b.rows.map((row, k) => (
                 <tr key={k}>
                   {row.map((cell, c) => (
-                    <td key={c} className="border-b border-neutral-200 px-3 py-2 align-top">
-                      {renderInlineLinks(cell)}
-                    </td>
+                    <td key={c}>{renderInlineLinks(cell)}</td>
                   ))}
                 </tr>
               ))}
@@ -130,7 +127,10 @@ export default function Article() {
   const article = getArticleBySlug(slug);
 
   const related = useMemo(() => (article ? getRelated(article, 4) : []), [article]);
-  const piuLetti = useMemo(() => articles.filter((item) => item.slug !== slug).slice(0, 5), [slug]);
+  const recenti = useMemo(
+    () => articles.filter((item) => item.slug !== slug && !related.includes(item)).slice(0, 5),
+    [slug, related],
+  );
 
   const jsonLd = useMemo(() => {
     if (!article) return [];
@@ -183,184 +183,192 @@ export default function Article() {
         jsonLd={jsonLd}
       />
 
-      <div className="mx-auto max-w-7xl px-4 py-8">
-        <div className="grid gap-10 lg:grid-cols-3">
-          {/* Main column */}
-          <div className="lg:col-span-2">
-            <Breadcrumbs crumbs={crumbs} />
+      <div className="gabbia pb-4 pt-4">
+        <Breadcrumbs crumbs={crumbs} />
 
-            <article itemScope itemType="https://schema.org/NewsArticle">
-              <header className="mb-6">
-                <CategoryBadge category={article.category} subcategory={article.subcategory} size="md" />
-                {article.sponsor && <p className="my-3 font-sans text-xs font-bold uppercase tracking-wide" role="note">Contenuto sponsorizzato · {article.sponsor}</p>}
-            <h1
-                  itemProp="headline"
-                  className="mt-3 font-serif text-3xl font-bold leading-tight text-ink sm:text-4xl"
-                >
-                  {h1}
-                </h1>
-                <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-neutral-600">
-                  <span>
-                    Di{' '}
-                    <strong className="text-ink" itemProp="author">
-                      {article.author.name}
-                    </strong>
-                    {article.author.role ? `, ${article.author.role}` : ''}
-                  </span>
-                  <span aria-hidden="true">·</span>
-                  <span>
-                    Pubblicato il{' '}
-                    <time dateTime={article.publishedAt} itemProp="datePublished">
-                      {formatDateIT(article.publishedAt)}
-                    </time>
-                  </span>
-                  <span aria-hidden="true">·</span>
-                  <span>
-                    Aggiornato il{' '}
-                    <time dateTime={article.updatedAt} itemProp="dateModified">
-                      {formatDateIT(article.updatedAt)}
-                    </time>
-                  </span>
-                  <span aria-hidden="true">·</span>
-                  <span>{article.readingTime} min di lettura</span>
-                </p>
-              </header>
+        <article itemScope itemType="https://schema.org/NewsArticle" className="art">
+          <header className="art-testa">
+            <p className="flex flex-wrap items-baseline gap-x-3">
+              <span className="quando">
+                Pubblicato il{' '}
+                <time dateTime={article.publishedAt} itemProp="datePublished">
+                  {formatDateIT(article.publishedAt)}
+                </time>
+                {oraIT(article.publishedAt) && `, ore ${oraIT(article.publishedAt)}`}
+              </span>
+              <CategoryBadge category={article.category} subcategory={article.subcategory} />
+            </p>
+            {article.sponsor && (
+              <p className="sponsor mt-1 text-[15px]" role="note">
+                Contenuto sponsorizzato · {article.sponsor}
+              </p>
+            )}
+            <h1 itemProp="headline" className="tit-pagina mt-1.5">
+              {h1}
+            </h1>
+          </header>
 
+          <div className="art-apre">
+            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 pb-4">
+              <p className="nota flex min-w-0 flex-[1_1_280px] flex-wrap gap-x-3">
+                <span>
+                  Di{' '}
+                  <strong className="text-ink" itemProp="author">
+                    {article.author.name}
+                  </strong>
+                  {article.author.role ? `, ${article.author.role}` : ''}
+                </span>
+                <span>
+                  Aggiornato il{' '}
+                  <time dateTime={article.updatedAt} itemProp="dateModified">
+                    {formatDateIT(article.updatedAt)}
+                  </time>
+                </span>
+                <span>{article.readingTime} min di lettura</span>
+              </p>
               <GooglePreferiti />
+            </div>
 
-              <ArticleVisual
-                article={article}
-                priority
-                sizes="(min-width: 1024px) 760px, 100vw"
-                className="aspect-[16/9] w-full rounded-md"
-              />
-              {article.image?.caption && (
-                <p className="mt-2 text-xs text-neutral-600">{article.image.caption}</p>
-              )}
+            <ArticleVisual
+              article={article}
+              priority
+              sizes="(min-width: 1024px) 640px, 100vw"
+              className="aspect-[16/9] w-full"
+            />
+            {article.image?.caption && <p className="nota mt-2">{article.image.caption}</p>}
 
-              {/* "In breve" answer-first box (AEO/GEO pattern) */}
-              <div className="in-breve mt-8" role="note" aria-label="Risposta in breve">
-                <p className="mb-2 text-xs font-bold uppercase tracking-[0.15em] text-brand">In breve</p>
-                <p itemProp="description">{article.excerpt}</p>
-              </div>
+            {/* "In breve" answer-first box (AEO/GEO pattern) */}
+            <div className="in-breve mt-6" role="note" aria-label="Risposta in breve">
+              <p className="in-breve-tit">In breve</p>
+              <p itemProp="description">{article.excerpt}</p>
+            </div>
 
-              {/* Ranked list early in the page for Top-N articles (GEO: listicle extraction) */}
-              {rankedList.length > 0 && (
-                <section aria-labelledby="classifica-heading" className="mt-8 rounded-md border border-neutral-200 bg-white p-5">
-                  <h2 id="classifica-heading" className="font-serif text-xl font-bold text-ink">
-                    La classifica in sintesi
-                  </h2>
-                  <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-[15px] text-neutral-800">
-                    {rankedList.map((item, i) => (
-                      <li key={i} className="pl-1 marker:font-bold marker:text-brand">
-                        {item}
-                      </li>
-                    ))}
-                  </ol>
-                </section>
-              )}
-
-              {/* Editorial comparison table for Top-N articles (table rich snippets) */}
-              {article.table && (
-                <section aria-labelledby="tabella-confronto-heading" className="mt-8">
-                  <h2 id="tabella-confronto-heading" className="font-serif text-xl font-bold text-ink">
-                    La tabella comparativa
-                  </h2>
-                  <p className="mt-2 text-[15px] text-neutral-700">
-                    Per confrontare a colpo d&apos;occhio i protagonisti della classifica, ecco la
-                    tabella riepilogativa della redazione con prezzi indicativi, punti di forza e
-                    destinazione d&apos;uso ideale di ciascuna voce selezionata.
-                  </p>
-                  <ComparisonTable table={article.table} className="mt-4" />
-                </section>
-              )}
-
-              {/* Table of contents */}
-              <nav aria-label="Indice dell'articolo" className="mt-8 rounded-md bg-neutral-50 p-5">
-                <p className="text-xs font-bold uppercase tracking-[0.15em] text-neutral-500">
-                  Indice dei contenuti
-                </p>
-                <ol className="mt-3 space-y-1.5 text-[15px]">
-                  {article.sections.map((s, i) => (
-                    <li key={i}>
-                      <a href={`#${headingId(s.heading, i)}`} className="text-ink underline-offset-2 hover:text-brand hover:underline">
-                        {s.heading}
-                      </a>
+            {/* Ranked list early in the page for Top-N articles (GEO: listicle extraction) */}
+            {rankedList.length > 0 && (
+              <section aria-labelledby="classifica-heading" className="mt-8">
+                <h2 id="classifica-heading" className="tit-l">
+                  La classifica in sintesi
+                </h2>
+                <ol className="mt-3 border-b border-neutral-300">
+                  {rankedList.map((item, i) => (
+                    <li key={i} className="flex gap-3 border-t border-neutral-300 py-2 text-[17px] leading-snug">
+                      <span aria-hidden="true" className="w-6 shrink-0 font-bold tabular-nums">
+                        {i + 1}
+                      </span>
+                      <span>{item}</span>
                     </li>
                   ))}
-                  <li>
-                    <a href="#faq-heading-anchor" className="text-ink underline-offset-2 hover:text-brand hover:underline">
-                      Domande frequenti
-                    </a>
-                  </li>
                 </ol>
-              </nav>
-
-              {/* Body sections with in-article ads after 2nd and 5th section */}
-              <div data-editorial-body className="article-body mt-10" itemProp="articleBody">
-                {article.intro?.map((p, j) => (
-                  <p key={`intro-${j}`}>{renderInlineLinks(p)}</p>
-                ))}
-                {article.sections.map((s, i) => (
-                  <section key={i} aria-labelledby={headingId(s.heading, i)} className="mt-10 first:mt-0">
-                    <h2 id={headingId(s.heading, i)} className="mb-4 font-serif text-2xl font-bold text-ink">
-                      {s.heading}
-                    </h2>
-                    {s.blocks
-                      ? s.blocks.map(renderSectionBlock)
-                      : s.paragraphs.map((p, j) => <p key={j}>{renderInlineLinks(p)}</p>)}
-                    {(i === 1 || i === 4) && (
-                      <AdSlot id={`in-article-${i === 1 ? '1' : '2'}-${article.slug}`} format="in-article" className="my-8" />
-                    )}
-                  </section>
-                ))}
-              </div>
-
-              {article.slug === "preventivo-lavori-prezzo-ipotesi-bonus" && (<aside className="my-7 border-l-4 border-current pl-5 py-2" aria-labelledby="esempio-operativo">
-              <h2 id="esempio-operativo" className="text-2xl font-bold leading-tight">Come separare il prezzo dei lavori dal risparmio ipotizzato</h2>
-              <p className="my-4 leading-relaxed">Supponiamo che l’offerta A riporti 18.000 € di lavori e metta in evidenza 12.000 € dopo un recupero ipotetico. L’offerta B indica 16.500 € per lo stesso perimetro, senza simulazioni. A parità di imposte, il primo contratto costa 1.500 € in più.</p><p className="my-4 leading-relaxed">Chiedi due prospetti separati. Nel primo annota acconto, pagamenti intermedi, saldo ed esclusioni. Nel secondo fai indicare chi ha calcolato l’eventuale beneficio e su quali presupposti. Usa il primo per pianificare i pagamenti.</p>
-              <a className="font-semibold underline underline-offset-4" href="/guide">Consulta le altre guide ai lavori</a>
-            </aside>)}
-            <span id="faq-heading-anchor" aria-hidden="true" />
-              <FaqAccordion faq={article.faq} />
-
-              <AuthorBox name={article.author.name} />
-            </article>
-
-            {/* Related articles */}
-            {related.length > 0 && (
-              <section aria-labelledby="related-heading" className="mt-14">
-                <h2 id="related-heading" className="mb-6 border-b-2 border-ink pb-2 font-serif text-2xl font-bold uppercase tracking-tight text-ink">
-                  <span className="mr-2 inline-block h-5 w-1.5 bg-brand align-middle" aria-hidden="true" />
-                  Articoli correlati
-                </h2>
-                <div className="grid gap-6 sm:grid-cols-2">
-                  {related.map((a) => (
-                    <ArticleCard key={a.slug} article={a} />
-                  ))}
-                </div>
               </section>
             )}
 
-            <div className="mt-12">
-              <NewsletterBox />
-            </div>
+            {/* Editorial comparison table for Top-N articles (table rich snippets) */}
+            {article.table && (
+              <section aria-labelledby="tabella-confronto-heading" className="mt-8">
+                <h2 id="tabella-confronto-heading" className="tit-l">
+                  La tabella comparativa
+                </h2>
+                <p className="somm mt-2">
+                  Per confrontare a colpo d&apos;occhio i protagonisti della classifica, ecco la
+                  tabella riepilogativa della redazione con prezzi indicativi, punti di forza e
+                  destinazione d&apos;uso ideale di ciascuna voce selezionata.
+                </p>
+                <ComparisonTable table={article.table} className="mt-4" />
+              </section>
+            )}
           </div>
 
-          {/* Sidebar */}
-          <aside aria-label="Pubblicità e articoli più letti" className="lg:col-span-1">
-            <AdSlot id={`sidebar-article-${article.slug}`} format="sidebar" sticky className="mb-10" />
-            <section aria-labelledby="piu-letti-heading" className="rounded-md border border-neutral-200 p-5">
-              <h2 id="piu-letti-heading" className="mb-2 font-serif text-xl font-bold text-ink">
-                Più letti
-              </h2>
-              <div>
-                {piuLetti.map((a) => (
+          {/* Table of contents */}
+          <nav aria-label="Indice dell'articolo" className="art-indice">
+            <div>
+              <p className="border-t-[3px] border-ink pb-2 pt-2 text-[16px] font-bold text-ink">
+                Indice dei contenuti
+              </p>
+              <ol>
+                {article.sections.map((s, i) => (
+                  <li key={i}>
+                    <a href={`#${headingId(s.heading, i)}`}>{s.heading}</a>
+                  </li>
+                ))}
+                <li>
+                  <a href="#faq-heading-anchor">Domande frequenti</a>
+                </li>
+              </ol>
+            </div>
+          </nav>
+
+          <div className="art-corpo">
+            {/* Body sections with in-article ads after 2nd and 5th section */}
+            <div data-editorial-body className="article-body" itemProp="articleBody">
+              {article.intro?.map((p, j) => (
+                <p key={`intro-${j}`}>{renderInlineLinks(p)}</p>
+              ))}
+              {article.sections.map((s, i) => (
+                <section key={i} aria-labelledby={headingId(s.heading, i)} className="mt-9 first:mt-0">
+                  <h2 id={headingId(s.heading, i)}>{s.heading}</h2>
+                  {s.blocks
+                    ? s.blocks.map(renderSectionBlock)
+                    : s.paragraphs.map((p, j) => <p key={j}>{renderInlineLinks(p)}</p>)}
+                  {(i === 1 || i === 4) && (
+                    <AdSlot id={`in-article-${i === 1 ? '1' : '2'}-${article.slug}`} format="in-article" className="my-8" />
+                  )}
+                </section>
+              ))}
+            </div>
+
+            {article.slug === 'preventivo-lavori-prezzo-ipotesi-bonus' && (
+              <aside className="testo mt-9 border-b border-t-[3px] border-ink pb-5 pt-3" aria-labelledby="esempio-operativo">
+                <h2 id="esempio-operativo">Come separare il prezzo dei lavori dal risparmio ipotizzato</h2>
+                <p>Supponiamo che l’offerta A riporti 18.000 € di lavori e metta in evidenza 12.000 € dopo un recupero ipotetico. L’offerta B indica 16.500 € per lo stesso perimetro, senza simulazioni. A parità di imposte, il primo contratto costa 1.500 € in più.</p>
+                <p>Chiedi due prospetti separati. Nel primo annota acconto, pagamenti intermedi, saldo ed esclusioni. Nel secondo fai indicare chi ha calcolato l’eventuale beneficio e su quali presupposti. Usa il primo per pianificare i pagamenti.</p>
+                <p>
+                  <a className="collega" href="/guide">Consulta le altre guide ai lavori</a>
+                </p>
+              </aside>
+            )}
+            <span id="faq-heading-anchor" aria-hidden="true" className="block scroll-mt-16" />
+            <FaqAccordion faq={article.faq} />
+
+            <AuthorBox name={article.author.name} />
+          </div>
+
+          {/* Colonna laterale: ogni riquadro segue la lettura nella sua parte di pagina */}
+          <aside aria-label="Pubblicità, articoli recenti e scadenzario" className="lato">
+            <div className="order-last lg:order-none">
+              <AdSlot id={`sidebar-article-${article.slug}`} format="sidebar" className="lato-segue" />
+            </div>
+            <div>
+              <section aria-labelledby="piu-letti-heading" className="lato-segue border-t-[3px] border-ink">
+                <h2 id="piu-letti-heading" className="capo-tit py-2">
+                  Appena pubblicati
+                </h2>
+                {recenti.map((a) => (
                   <ArticleCard key={a.slug} article={a} variant="compact" />
                 ))}
+              </section>
+            </div>
+            <div>
+              <div className="lato-segue">
+                <Scadenzario forma="colonna" />
               </div>
-            </section>
+            </div>
           </aside>
+        </article>
+
+        {/* Related articles */}
+        {related.length > 0 && (
+          <section aria-labelledby="related-heading" className="mt-10">
+            <SectionHeading id="related-heading" title="Articoli correlati" />
+            <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+              {related.map((a) => (
+                <ArticleCard key={a.slug} article={a} />
+              ))}
+            </div>
+          </section>
+        )}
+
+        <div className="mt-10">
+          <NewsletterBox />
         </div>
       </div>
     </>

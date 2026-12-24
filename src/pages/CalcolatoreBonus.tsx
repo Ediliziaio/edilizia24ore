@@ -221,27 +221,28 @@ export default function CalcolatoreBonus() {
         jsonLd={[appLd, faqLd, breadcrumbLd(crumbs)]}
       />
 
-      <div className="mx-auto max-w-3xl px-4 py-10">
+      <div className="gabbia pb-6 pt-4">
         <Breadcrumbs crumbs={crumbs} />
 
         <article>
-          <h1 className="font-serif text-3xl font-bold text-ink sm:text-4xl">
+          <h1 className="tit-pagina max-w-[900px]">
             Calcolatore bonus edilizi 2026: quale ti spetta e quanto recuperi
           </h1>
-          <p className="mt-4 text-lg text-ink/80">
+          <p className="mt-2 max-w-[760px] text-[18px] leading-snug text-neutral-700">
             Indica che lavori farai e quanto prevedi di spendere: lo strumento dice quale incentivo si
             applica, con aliquota, massimale, detrazione totale e rata annua.
           </p>
 
-          <section className="mt-8 rounded-xl border border-ink/10 bg-neutral-50 p-5 sm:p-6">
-            <h2 className="font-serif text-xl font-bold text-ink">La tua situazione</h2>
+          <div className="mt-6 grid gap-x-14 gap-y-8 lg:grid-cols-2">
+          <section className="self-start border-t-[3px] border-ink bg-neutral-100 p-4 sm:p-6 lg:sticky lg:top-16">
+            <h2 className="capo-tit">La tua situazione</h2>
 
-            <label className="mt-4 block text-sm font-semibold text-ink" htmlFor="intervento">
+            <label className="mt-4 block text-[16px] font-semibold text-ink" htmlFor="intervento">
               Che lavori farai
             </label>
             <select
               id="intervento"
-              className="mt-2 w-full rounded-lg border border-ink/15 bg-white px-3 py-3 text-base"
+              className="campo mt-1.5"
               value={intervento}
               onChange={(e) => setIntervento(e.target.value as Intervento)}
             >
@@ -252,7 +253,7 @@ export default function CalcolatoreBonus() {
               ))}
             </select>
 
-            <label className="mt-4 block text-sm font-semibold text-ink" htmlFor="spesa">
+            <label className="mt-4 block text-[16px] font-semibold text-ink" htmlFor="spesa">
               Spesa prevista (€)
             </label>
             <input
@@ -261,50 +262,51 @@ export default function CalcolatoreBonus() {
               min={0}
               step={1000}
               inputMode="numeric"
-              className="mt-2 w-full max-w-xs rounded-lg border border-ink/15 bg-white px-3 py-3 text-base"
+              className="campo mt-1.5"
               value={spesa}
               onChange={(e) => setSpesa(Number(e.target.value))}
             />
 
-            <label className="mt-4 flex items-center gap-2 text-sm text-ink">
+            <label className="mt-3 flex min-h-11 items-center gap-2.5 text-[16px] text-ink">
               <input
                 type="checkbox"
+                className="h-5 w-5 accent-ink"
                 checked={principale}
                 onChange={(e) => setPrincipale(e.target.checked)}
               />
               È la mia abitazione principale
             </label>
 
-            <div className="mt-6" aria-live="polite">
+            <div className="mt-4" aria-live="polite">
               {esiti.length === 0 ? (
-                <p className="text-sm text-ink/60">Inserisci una spesa per vedere il calcolo.</p>
+                <p className="text-[16px] text-neutral-700">Inserisci una spesa per vedere il calcolo.</p>
               ) : (
-                <ul className="space-y-4">
+                <ul>
                   {esiti.map((e) => (
-                    <li key={e.nome} className="rounded-lg border border-ink/10 bg-white p-4">
-                      <p className="font-semibold text-ink">
+                    <li key={e.nome} className="border-t border-ink py-3">
+                      <p className="text-[18px] font-bold text-ink">
                         {e.nome}
                         {e.aliquota !== null && (
-                          <span className="ml-2 text-sm font-normal text-ink/60">
+                          <span className="ml-2 text-[16px] font-normal text-neutral-700">
                             aliquota {Math.round(e.aliquota * 100)}%
                           </span>
                         )}
                       </p>
                       {e.fiscale ? (
-                        <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
-                          <dt className="text-ink/60">Spesa ammessa</dt>
+                        <dl className="mt-2 grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 text-[16px]">
+                          <dt className="text-neutral-700">Spesa ammessa</dt>
                           <dd className="text-right tabular-nums">{eur(e.spesaAmmessa)}</dd>
-                          <dt className="text-ink/60">Massimale</dt>
+                          <dt className="text-neutral-700">Massimale</dt>
                           <dd className="text-right tabular-nums">{eur(e.massimale)}</dd>
-                          <dt className="text-ink/60">Detrazione totale</dt>
-                          <dd className="text-right font-semibold tabular-nums">{eur(e.beneficio)}</dd>
-                          <dt className="text-ink/60">Rata annua ({e.rate} anni)</dt>
+                          <dt className="text-neutral-700">Detrazione totale</dt>
+                          <dd className="text-right text-[22px] font-bold leading-tight tabular-nums">{eur(e.beneficio)}</dd>
+                          <dt className="text-neutral-700">Rata annua ({e.rate} anni)</dt>
                           <dd className="text-right tabular-nums">{eur(e.beneficio / e.rate)}</dd>
                         </dl>
                       ) : null}
-                      <p className="mt-3 text-sm text-ink/70">{e.nota}</p>
+                      <p className="mt-2 text-[15px] leading-snug text-neutral-700">{e.nota}</p>
                       {e.fiscale && spesa > e.massimale && (
-                        <p className="mt-2 text-sm text-ink/70">
+                        <p className="mt-2 text-[15px] leading-snug text-neutral-700">
                           La spesa supera il massimale: l’eccedenza di {eur(spesa - e.massimale)} non
                           genera detrazione.
                         </p>
@@ -316,26 +318,27 @@ export default function CalcolatoreBonus() {
             </div>
           </section>
 
-          <h2 className="mt-10 font-serif text-2xl font-bold text-ink">Le regole che fanno perdere il bonus</h2>
-          <p className="mt-3 text-ink/80">
+          <div className="testo">
+          <h2>Le regole che fanno perdere il bonus</h2>
+          <p>
             Per tutte le detrazioni fiscali serve il <strong>bonifico parlante</strong>: causale che richiama
             la norma agevolativa, codice fiscale di chi detrae, partita IVA o codice fiscale di chi riceve il
             pagamento. Pagamenti in contanti o con carta non danno diritto alla detrazione. Il Conto Termico
             3.0 segue invece una procedura diversa, con domanda al GSE e contributo erogato direttamente.
           </p>
-          <p className="mt-3 text-ink/80">
+          <p>
             I bonus <strong>non sono cumulabili sulla stessa spesa</strong>: ogni fattura può essere coperta da
             un solo incentivo. È però possibile applicare misure diverse a interventi diversi sullo stesso
             immobile — per esempio Ecobonus per il cappotto e Bonus ristrutturazioni per il bagno — tenendo
             separate pratiche e contabilità.
           </p>
-          <p className="mt-3 text-ink/80">
+          <p>
             Le detrazioni ordinarie valgono per i bonifici effettuati entro il <strong>31 dicembre 2026</strong>:
             per il 2027 la norma in vigore prevede il 36% e il 30%, mentre il disegno di legge di bilancio 2027, ancora in Parlamento, propone di mantenere il 50% e il 36%.
           </p>
 
-          <h2 className="mt-10 font-serif text-2xl font-bold text-ink">I limiti di questa stima</h2>
-          <p className="mt-3 text-ink/80">
+          <h2>I limiti di questa stima</h2>
+          <p>
             Il calcolo applica aliquote e massimali ordinari a un caso singolo. Non tiene conto della{' '}
             <strong>capienza IRPEF</strong> — se l’imposta dovuta in un anno è inferiore alla rata, la parte
             eccedente si perde — né dei lavori condominiali, degli immobili vincolati, delle variazioni legate
@@ -344,29 +347,31 @@ export default function CalcolatoreBonus() {
             abilitato.
           </p>
 
-          <h2 className="mt-10 font-serif text-2xl font-bold text-ink">Approfondimenti</h2>
-          <ul className="mt-3 list-disc space-y-2 pl-5 text-ink/80">
+          <h2>Approfondimenti</h2>
+          <ul>
             <li>
-              <Link className="text-brand hover:underline" to="/articolo/top-5-bonus-edilizi-2026">
+              <Link className="collega" to="/articolo/top-5-bonus-edilizi-2026">
                 Bonus edilizi 2026: i 5 incentivi attivi e come usarli
               </Link>
             </li>
             <li>
-              <Link className="text-brand hover:underline" to="/articolo/news-bonus-ristrutturazioni-50-2026">
+              <Link className="collega" to="/articolo/news-bonus-ristrutturazioni-50-2026">
                 Bonus ristrutturazioni al 50% nel 2026
               </Link>
             </li>
             <li>
-              <Link className="text-brand hover:underline" to="/articolo/news-conto-termico-3-0-incentivi-2026">
+              <Link className="collega" to="/articolo/news-conto-termico-3-0-incentivi-2026">
                 Conto Termico 3.0: come funziona l’incentivo GSE
               </Link>
             </li>
             <li>
-              <Link className="text-brand hover:underline" to="/metodologia">
+              <Link className="collega" to="/metodologia">
                 Come lavoriamo: metodo, fonti e limiti dichiarati
               </Link>
             </li>
           </ul>
+          </div>
+          </div>
         </article>
       </div>
     </>

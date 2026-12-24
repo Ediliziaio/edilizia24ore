@@ -1,84 +1,162 @@
 import { Link } from 'react-router';
 import type { Article } from '@/data/types';
-import { articleUrl, formatDateIT } from '@/lib/seo';
+import { haFoto } from '@/lib/copertine';
+import { articleUrl, formatDateIT, oraIT, partiData } from '@/lib/seo';
 import CategoryBadge from './CategoryBadge';
 import ArticleVisual from './ArticleVisual';
 
-interface Props {
-  article: Article;
-  /** compact = senza excerpt, per sidebar e liste strette */
-  variant?: 'default' | 'compact' | 'horizontal';
+/** «18 dicembre 2026, 18:00»: l'ora solo se è nei dati. */
+export function Quando({ article, className = 'quando' }: { article: Article; className?: string }) {
+  const ora = oraIT(article.publishedAt);
+  return (
+    <time dateTime={article.publishedAt} className={className}>
+      {formatDateIT(article.publishedAt)}
+      {ora && `, ${ora}`}
+    </time>
+  );
 }
 
-export default function ArticleCard({ article, variant = 'default' }: Props) {
+/**
+ * Data grande in colonna. Nel flusso giorno e mese; negli elenchi (con `ora`,
+ * anche vuota) pure l'anno e l'ora di pubblicazione.
+ */
+export function DataColonna({ iso, ora }: { iso: string; ora?: string }) {
+  const d = partiData(iso);
+  return (
+    <time dateTime={iso} className="giornata-data">
+      <span className="giornata-num">{d.giorno}</span>{' '}
+      <span className="giornata-mese">
+        {ora === undefined ? d.mese : `${d.meseBreve} ${d.anno}`}
+        {ora && (
+          <>
+            <br />
+            {ora}
+          </>
+        )}
+      </span>
+    </time>
+  );
+}
+
+export function Sponsor({ article }: { article: Article }) {
+  if (!article.sponsor) return null;
+  return <p className="sponsor">Contenuto sponsorizzato · {article.sponsor}</p>;
+}
+
+interface Props {
+  article: Article;
+  /**
+   * default = foto, titolo e sommario · lancio = ora e titolo, per il flusso
+   * compact = data e titolo · horizontal = riga di elenco con la data in colonna
+   * mini = foto piccola e titolo
+   */
+  variant?: 'default' | 'lancio' | 'compact' | 'horizontal' | 'mini';
+  /** horizontal: scrive anche la sezione (ricerca e argomenti) */
+  conSezione?: boolean;
+}
+
+export default function ArticleCard({ article, variant = 'default', conSezione = false }: Props) {
+  const url = articleUrl(article);
+  const foto = haFoto(article);
+
+  if (variant === 'lancio') {
+    const ora = oraIT(article.publishedAt);
+    return (
+      <article className="lancio">
+        <div className="lancio-testa">
+          {ora && (
+            <time dateTime={article.publishedAt} className="quando">
+              {ora}
+            </time>
+          )}
+          <CategoryBadge category={article.category} subcategory={article.subcategory} />
+        </div>
+        <Sponsor article={article} />
+        <Link to={url} className="block">
+          <h3 className="tit-s">{article.title}</h3>
+        </Link>
+      </article>
+    );
+  }
+
   if (variant === 'compact') {
     return (
-      <article className="group border-b border-neutral-200 py-3 last:border-b-0">
-        <Link to={articleUrl(article)} className="block">
-          {article.sponsor && <p className="mb-1 font-sans text-[10px] font-bold uppercase tracking-wide">Contenuto sponsorizzato · {article.sponsor}</p>}
-          <h3 className="font-serif text-[15px] font-bold leading-snug text-ink group-hover:text-brand">
-            {article.title}
-          </h3>
+      <article className="border-t border-neutral-300 py-3 first:border-t-0 first:pt-1">
+        <Sponsor article={article} />
+        <Link to={url} className="block">
+          <h3 className="tit-xs">{article.title}</h3>
         </Link>
-        <p className="mt-1 text-xs text-neutral-500">
-          <time dateTime={article.publishedAt}>{formatDateIT(article.publishedAt)}</time>
-          {' · '}
-          {article.readingTime} min di lettura
+        <p className="mt-1">
+          <Quando article={article} />
         </p>
+      </article>
+    );
+  }
+
+  if (variant === 'mini') {
+    return (
+      <article className="flex items-start gap-4 border-t border-neutral-300 py-3 first:border-t-0 first:pt-1">
+        {foto && (
+          <Link to={url} className="w-[112px] shrink-0" aria-label={`Leggi: ${article.title}`} tabIndex={-1}>
+            <ArticleVisual article={article} sizes="112px" className="aspect-[16/9] w-full" />
+          </Link>
+        )}
+        <div className="min-w-0">
+          <Sponsor article={article} />
+          <Link to={url} className="block">
+            <h4 className="tit-xs">{article.title}</h4>
+          </Link>
+          <p className="nota mt-1">{article.readingTime} min di lettura</p>
+        </div>
       </article>
     );
   }
 
   if (variant === 'horizontal') {
     return (
-      <article className="group flex gap-4 border-b border-neutral-200 py-5 last:border-b-0">
-        <Link
-          to={articleUrl(article)}
-          className="w-28 shrink-0 overflow-hidden sm:w-40"
-          aria-label={`Leggi: ${article.title}`}
-          tabIndex={-1}
-        >
-          <ArticleVisual article={article} className="aspect-[4/3] h-full w-full" />
-        </Link>
+      <article className="riga" data-foto={foto ? 'si' : 'no'}>
+        <DataColonna iso={article.publishedAt} ora={oraIT(article.publishedAt)} />
         <div className="min-w-0">
-          <CategoryBadge category={article.category} subcategory={article.subcategory} />
-          <Link to={articleUrl(article)} className="mt-2 block">
-            {article.sponsor && <p className="mb-1 font-sans text-[10px] font-bold uppercase tracking-wide">Contenuto sponsorizzato · {article.sponsor}</p>}
-          <h3 className="font-serif text-lg font-bold leading-snug text-ink group-hover:text-brand sm:text-xl">
-              {article.title}
-            </h3>
+          <Sponsor article={article} />
+          <Link to={url} className="block">
+            <h3 className="tit-m">{article.title}</h3>
           </Link>
-          <p className="mt-1 line-clamp-2 text-sm text-neutral-600">{article.excerpt}</p>
-          <p className="mt-2 text-xs text-neutral-500">
-            <time dateTime={article.publishedAt}>{formatDateIT(article.publishedAt)}</time>
-            {' · '}
+          <p className="somm mt-1.5">{article.excerpt}</p>
+          <p className="nota mt-1.5">
+            {conSezione && (
+              <>
+                <CategoryBadge category={article.category} subcategory={article.subcategory} />
+                {' · '}
+              </>
+            )}
             {article.readingTime} min di lettura
           </p>
         </div>
+        {foto && (
+          <Link to={url} className="riga-foto" aria-label={`Leggi: ${article.title}`} tabIndex={-1}>
+            <ArticleVisual article={article} sizes="208px" className="aspect-[16/9] w-full" />
+          </Link>
+        )}
       </article>
     );
   }
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-md border border-neutral-200 bg-white transition-shadow hover:shadow-md">
-      <Link to={articleUrl(article)} aria-label={`Leggi: ${article.title}`} tabIndex={-1}>
-        <ArticleVisual article={article} className="aspect-[16/9] w-full" />
-      </Link>
-      <div className="flex flex-1 flex-col p-4">
-        <CategoryBadge category={article.category} subcategory={article.subcategory} />
-        <Link to={articleUrl(article)} className="mt-2 block">
-          {article.sponsor && <p className="mb-1 font-sans text-[10px] font-bold uppercase tracking-wide">Contenuto sponsorizzato · {article.sponsor}</p>}
-          <h3 className="font-serif text-lg font-bold leading-snug text-ink group-hover:text-brand">
-            {article.title}
-          </h3>
+    <article className="scheda" data-foto={foto ? 'si' : 'no'}>
+      {foto && (
+        <Link to={url} aria-label={`Leggi: ${article.title}`} tabIndex={-1}>
+          <ArticleVisual article={article} className="aspect-[4/3] w-full sm:aspect-[16/9]" />
         </Link>
-        <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-neutral-600">
-          {article.excerpt}
-        </p>
-        <p className="mt-3 border-t border-neutral-100 pt-2 text-xs text-neutral-500">
-          <time dateTime={article.publishedAt}>{formatDateIT(article.publishedAt)}</time>
-          {' · '}
-          {article.readingTime} min di lettura
+      )}
+      <div className="min-w-0">
+        <Sponsor article={article} />
+        <Link to={url} className="block">
+          <h3 className="tit-s">{article.title}</h3>
+        </Link>
+        <p className={`somm mt-1.5 ${foto ? 'line-clamp-3' : ''}`}>{article.excerpt}</p>
+        <p className="mt-1.5 flex flex-wrap gap-x-3">
+          <Quando article={article} />
+          <span className="nota">{article.readingTime} min di lettura</span>
         </p>
       </div>
     </article>

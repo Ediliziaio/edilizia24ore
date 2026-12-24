@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import SeoHead from '@/components/SeoHead';
-import Breadcrumbs from '@/components/Breadcrumbs';
+import PaginaServizio from '@/components/PaginaServizio';
 import { SITE_URL } from '@/data/types';
 import { articles } from '@/data/articles';
 import { absoluteUrl, articleUrl, breadcrumbLd, publisherOrganizationLd } from '@/lib/seo';
@@ -80,16 +80,9 @@ export default function Metodologia() {
         jsonLd={[howToLd, breadcrumbLd(crumbs)]}
       />
 
-      <div className="mx-auto max-w-3xl px-4 py-10">
-        <Breadcrumbs crumbs={crumbs} />
-
-        <article>
-          <h1 className="font-serif text-3xl font-bold text-ink sm:text-4xl">
-            Come costruiamo le nostre classifiche
-          </h1>
-
-          <div className="in-breve mt-6" role="note" aria-label="Risposta in breve">
-            <p className="mb-2 text-xs font-bold uppercase tracking-[0.15em] text-brand">In breve</p>
+      <PaginaServizio crumbs={crumbs} titolo="Come costruiamo le nostre classifiche">
+          <div className="in-breve" role="note" aria-label="Risposta in breve">
+            <p className="in-breve-tit">In breve</p>
             <p>
               Le {rankings.length} classifiche di Edilizia 24 Ore confrontano i prodotti su quattro
               criteri dichiarati — prestazione tecnica di targa, prezzo indicativo di mercato, punto
@@ -99,8 +92,6 @@ export default function Metodologia() {
               indicativi.
             </p>
           </div>
-
-          <div className="article-body mt-8">
             <p>
               Una classifica ha valore solo se si capisce come è stata fatta. Per questo pubblichiamo
               i criteri prima dei risultati: chi legge deve poter rifare il ragionamento, non fidarsi
@@ -108,30 +99,27 @@ export default function Metodologia() {
               se il tuo contesto è diverso, saprai esattamente quale colonna guardare per riordinarla
               secondo le tue priorità.
             </p>
-          </div>
 
-          <section aria-labelledby="criteri" className="mt-10">
-            <h2 id="criteri" className="font-serif text-2xl font-bold text-ink">
+          <section aria-labelledby="criteri">
+            <h2 id="criteri">
               I quattro criteri di confronto
             </h2>
-            <ol className="mt-5 space-y-5">
+            <ol>
               {CRITERIA.map((c, i) => (
-                <li key={c.name} className="rounded-md border border-neutral-200 p-5">
-                  <h3 className="font-serif text-lg font-bold text-ink">
-                    <span className="mr-2 text-brand">{i + 1}.</span>
-                    {c.name}
+                <li key={c.name} className="border-t border-neutral-300 py-3">
+                  <h3 className="!mt-0 !mb-1">
+                    {i + 1}. {c.name}
                   </h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-neutral-700">{c.detail}</p>
+                  <p>{c.detail}</p>
                 </li>
               ))}
             </ol>
           </section>
 
-          <section aria-labelledby="fonti" className="mt-10">
-            <h2 id="fonti" className="font-serif text-2xl font-bold text-ink">
+          <section aria-labelledby="fonti">
+            <h2 id="fonti">
               Quali fonti usiamo
             </h2>
-            <div className="article-body">
               <p>
                 Schede tecniche e manuali dei produttori per i dati di targa; listini pubblici e
                 prezzi di rivenditori per gli intervalli di costo; Gazzetta Ufficiale, provvedimenti
@@ -139,82 +127,71 @@ export default function Metodologia() {
                 ANCE e dati Istat per il quadro di mercato. Quando un dato dipende da una norma,
                 citiamo la norma.
               </p>
-            </div>
           </section>
 
-          <section aria-labelledby="aggiornamento" className="mt-10">
-            <h2 id="aggiornamento" className="font-serif text-2xl font-bold text-ink">
+          <section aria-labelledby="aggiornamento">
+            <h2 id="aggiornamento">
               Ogni quanto aggiorniamo
             </h2>
-            <div className="article-body">
               <p>
                 Ogni classifica porta l’anno nel titolo e la data di ultimo aggiornamento in
                 apertura. Rivediamo una classifica quando esce un modello rilevante, quando i prezzi
                 si muovono in modo sensibile o quando cambia una norma che tocca requisiti o
                 incentivi. Le correzioni sostanziali vengono segnalate in calce all’articolo.
               </p>
-            </div>
           </section>
 
-          <section aria-labelledby="limiti" className="mt-10">
-            <h2 id="limiti" className="font-serif text-2xl font-bold text-ink">
+          <section aria-labelledby="limiti">
+            <h2 id="limiti">
               Che cosa questo metodo non è
             </h2>
-            <ul className="mt-4 space-y-3">
+            <ul>
               {LIMITS.map((l) => (
-                <li
-                  key={l}
-                  className="rounded-md border-l-4 border-brand bg-neutral-50 px-4 py-3 text-[15px] leading-relaxed text-neutral-800"
-                >
-                  {l}
-                </li>
+                <li key={l}>{l}</li>
               ))}
             </ul>
           </section>
 
-          <section aria-labelledby="pubblicita" className="mt-10">
-            <h2 id="pubblicita" className="font-serif text-2xl font-bold text-ink">
+          <section aria-labelledby="pubblicita">
+            <h2 id="pubblicita">
               Pubblicità e indipendenza editoriale
             </h2>
-            <div className="article-body">
               <p>
                 Gli spazi pubblicitari presenti sul sito sono contrassegnati dall’etichetta
                 «Pubblicità» e i relativi link sono marcati come sponsorizzati. Sono separati dai
                 contenuti editoriali: nessuna posizione in classifica è acquistabile.
               </p>
-            </div>
           </section>
 
-          <section aria-labelledby="dove" className="mt-10">
-            <h2 id="dove" className="font-serif text-2xl font-bold text-ink">
+          <section aria-labelledby="dove">
+            <h2 id="dove">
               Dove vedere il metodo applicato
             </h2>
-            <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+            <ul>
               {withTables.slice(0, 6).map((a) => (
                 <li key={a.slug}>
                   <Link
                     to={articleUrl(a)}
-                    className="text-[15px] font-medium text-brand hover:underline"
+                    className="collega"
                   >
                     {a.title}
                   </Link>
                 </li>
               ))}
             </ul>
-            <p className="mt-5 text-sm text-neutral-600">
+            <p>
               Tutte le classifiche sono raccolte nell’hub{' '}
-              <Link to="/guide" className="font-medium text-brand underline">
+              <Link to="/guide" className="collega">
                 Guide e Classifiche
               </Link>
               . Se trovi un dato che non torna,{' '}
-              <Link to="/contatti" className="font-medium text-brand underline">
+              <Link to="/contatti" className="collega">
                 segnalacelo
               </Link>
               : le correzioni vengono pubblicate.
             </p>
           </section>
-        </article>
-      </div>
+      </PaginaServizio>
     </>
   );
 }

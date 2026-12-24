@@ -92,22 +92,24 @@ export default function NewsletterBox() {
   return (
     <section
       aria-labelledby="newsletter-heading"
-      className="rounded-md border-2 border-ink bg-white p-6 sm:p-8"
+      className="grid gap-x-12 gap-y-4 bg-neutral-100 p-5 md:grid-cols-2 md:p-7"
     >
-      <div className="mx-auto max-w-2xl text-center">
-        <h2 id="newsletter-heading" className="font-serif text-2xl font-bold text-ink sm:text-3xl">
+      <div>
+        <h2 id="newsletter-heading" className="tit-l">
           La newsletter dell'edilizia, ogni mattina
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-neutral-600 sm:text-base">
+        <p className="somm mt-2">
           Bonus, normative, prezzi dei materiali e le classifiche della settimana: un'email al
           giorno con quello che conta davvero per chi costruisce e ristruttura. Gratuita.
         </p>
+      </div>
 
+      <div className="self-center">
         {subscribed ? (
           <div
             role="status"
             aria-live="polite"
-            className="mt-5 rounded-md bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
+            className="border-t-[3px] border-ink pt-3 text-[16px] text-ink"
           >
             {status === 'success' ? (
               <>
@@ -131,7 +133,7 @@ export default function NewsletterBox() {
                 <button
                   type="button"
                   onClick={handleUnsubscribe}
-                  className="mt-2 text-xs font-semibold underline underline-offset-2 hover:text-emerald-950"
+                  className="mt-1 min-h-10 text-[15px] font-semibold underline underline-offset-2"
                 >
                   Annulla iscrizione
                 </button>
@@ -139,7 +141,7 @@ export default function NewsletterBox() {
             )}
           </div>
         ) : (
-          <form className="mt-5 flex flex-col gap-3 sm:flex-row" onSubmit={handleSubmit} noValidate>
+          <form className="flex flex-col gap-2 sm:flex-row sm:gap-0" onSubmit={handleSubmit} noValidate>
             <div className="flex-1 text-left">
               <label htmlFor="newsletter-email" className="sr-only">
                 Indirizzo email
@@ -162,10 +164,10 @@ export default function NewsletterBox() {
                 aria-invalid={status === 'error' && !!error}
                 aria-describedby={error ? 'newsletter-email-error' : undefined}
                 disabled={status === 'loading'}
-                className="w-full rounded-md border border-neutral-300 px-4 py-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 disabled:opacity-60 aria-[invalid=true]:border-brand aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-brand/20"
+                className="campo disabled:opacity-60 aria-[invalid=true]:border-brand"
               />
               {error && (
-                <p id="newsletter-email-error" role="alert" className="mt-1.5 text-xs font-semibold text-brand">
+                <p id="newsletter-email-error" role="alert" className="mt-1.5 text-[15px] font-semibold text-brand-dark">
                   {error}
                 </p>
               )}
@@ -173,16 +175,16 @@ export default function NewsletterBox() {
             <button
               type="submit"
               disabled={status === 'loading'}
-              className="rounded-md bg-brand px-6 py-3 text-sm font-bold uppercase tracking-wider text-white transition-colors hover:bg-brand-dark disabled:cursor-wait disabled:opacity-70"
+              className="bottone disabled:cursor-wait"
             >
               {status === 'loading' ? 'Iscrizione…' : 'Iscriviti gratis'}
             </button>
           </form>
         )}
 
-        <p className="mt-3 text-xs text-neutral-400">
+        <p className="nota mt-2.5">
           Iscrivendoti accetti la nostra{' '}
-          <Link to="/privacy-policy" className="underline underline-offset-2 hover:text-brand">
+          <Link to="/privacy-policy" className="collega">
             informativa privacy
           </Link>
           . Niente spam: puoi cancellarti in qualsiasi momento con un clic.

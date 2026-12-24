@@ -1,5 +1,5 @@
 import SeoHead from '@/components/SeoHead';
-import Breadcrumbs from '@/components/Breadcrumbs';
+import PaginaServizio from '@/components/PaginaServizio';
 import { SITE_URL } from '@/data/types';
 import { breadcrumbLd } from '@/lib/seo';
 
@@ -20,25 +20,18 @@ export default function PrivacyPolicy() {
         jsonLd={[breadcrumbLd(crumbs)]}
       />
 
-      <div className="mx-auto max-w-3xl px-4 py-10">
-        <Breadcrumbs crumbs={crumbs} />
-
-        <article>
-          <h1 className="font-serif text-3xl font-bold text-ink sm:text-4xl">
-            Privacy Policy
-          </h1>
-          <p className="mt-2 text-sm text-neutral-500">
-            Ultimo aggiornamento: {LAST_UPDATE}
-          </p>
-
-          <div className="mt-6 space-y-4 text-[16px] leading-[1.7] text-neutral-800">
+      <PaginaServizio
+        crumbs={crumbs}
+        titolo="Privacy Policy"
+        nota={`Ultimo aggiornamento: ${LAST_UPDATE}`}
+      >
             <p>
               La presente informativa descrive le modalità di trattamento dei dati personali degli
               utenti che consultano il sito Edilizia 24 Ore, ai sensi del Regolamento (UE) 2016/679
               («GDPR») e del D.Lgs. 196/2003 come modificato dal D.Lgs. 101/2018.
             </p>
 
-            <h2 className="pt-4 font-serif text-xl font-bold text-ink sm:text-2xl">
+            <h2>
               1. Titolare del trattamento
             </h2>
             <p>
@@ -53,10 +46,10 @@ export default function PrivacyPolicy() {
               titolare ai recapiti sopra indicati.
             </p>
 
-            <h2 className="pt-4 font-serif text-xl font-bold text-ink sm:text-2xl">
+            <h2>
               2. Tipologie di dati raccolti
             </h2>
-            <ul className="list-disc space-y-2 pl-6">
+            <ul>
               <li>
                 <strong>Dati di navigazione</strong>: indirizzo IP, tipo di browser, sistema
                 operativo, pagine visitate, orari di accesso e altri parametri tecnici trasmessi
@@ -69,17 +62,17 @@ export default function PrivacyPolicy() {
               </li>
               <li>
                 <strong>Cookie e strumenti di tracciamento</strong>: per il dettaglio si rinvia alla{' '}
-                <a href="/cookie-policy" className="font-medium text-brand underline">
+                <a href="/cookie-policy" className="collega">
                   Cookie Policy
                 </a>
                 .
               </li>
             </ul>
 
-            <h2 className="pt-4 font-serif text-xl font-bold text-ink sm:text-2xl">
+            <h2>
               3. Finalità e basi giuridiche del trattamento
             </h2>
-            <ul className="list-disc space-y-2 pl-6">
+            <ul>
               <li>
                 <strong>Funzionamento e sicurezza del sito</strong> (basi giuridiche: legittimo
                 interesse del titolare, art. 6, par. 1, lett. f GDPR).
@@ -102,20 +95,20 @@ export default function PrivacyPolicy() {
               </li>
             </ul>
 
-            <h2 className="pt-4 font-serif text-xl font-bold text-ink sm:text-2xl">
+            <h2>
               4. Cookie
             </h2>
             <p>
               Il sito utilizza cookie tecnici e, previo consenso, cookie di analytics e di
               marketing. Le categorie, le terze parti coinvolte e le modalità per modificare o
               revocare il consenso sono descritte nella{' '}
-              <a href="/cookie-policy" className="font-medium text-brand underline">
+              <a href="/cookie-policy" className="collega">
                 Cookie Policy
               </a>
               .
             </p>
 
-            <h2 className="pt-4 font-serif text-xl font-bold text-ink sm:text-2xl">
+            <h2>
               5. Newsletter
             </h2>
             <p>
@@ -125,7 +118,7 @@ export default function PrivacyPolicy() {
               pregiudica la liceità del trattamento precedente.
             </p>
 
-            <h2 className="pt-4 font-serif text-xl font-bold text-ink sm:text-2xl">
+            <h2>
               6. Destinatari e trasferimenti dei dati
             </h2>
             <p>
@@ -136,10 +129,10 @@ export default function PrivacyPolicy() {
               degli artt. 44 ss. GDPR (decisioni di adeguatezza o clausole contrattuali standard).
             </p>
 
-            <h2 className="pt-4 font-serif text-xl font-bold text-ink sm:text-2xl">
+            <h2>
               7. Tempi di conservazione
             </h2>
-            <ul className="list-disc space-y-2 pl-6">
+            <ul>
               <li>
                 <strong>Dati di navigazione</strong>: per il tempo strettamente necessario alle
                 finalità tecniche e, comunque, secondo i termini indicati nella Cookie Policy.
@@ -156,7 +149,7 @@ export default function PrivacyPolicy() {
               </li>
             </ul>
 
-            <h2 className="pt-4 font-serif text-xl font-bold text-ink sm:text-2xl">
+            <h2>
               8. Diritti degli interessati (artt. 15–22 GDPR)
             </h2>
             <p>
@@ -173,7 +166,7 @@ export default function PrivacyPolicy() {
               GDPR.
             </p>
 
-            <h2 className="pt-4 font-serif text-xl font-bold text-ink sm:text-2xl">
+            <h2>
               9. Modifiche alla presente informativa
             </h2>
             <p>
@@ -181,9 +174,7 @@ export default function PrivacyPolicy() {
               è quella pubblicata in questa pagina con l'indicazione della data di ultimo
               aggiornamento.
             </p>
-          </div>
-        </article>
-      </div>
+      </PaginaServizio>
     </>
   );
 }

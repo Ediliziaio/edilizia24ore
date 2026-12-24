@@ -1,5 +1,5 @@
 import SeoHead from '@/components/SeoHead';
-import Breadcrumbs from '@/components/Breadcrumbs';
+import PaginaServizio from '@/components/PaginaServizio';
 import { SITE_URL } from '@/data/types';
 import { breadcrumbLd } from '@/lib/seo';
 
@@ -20,15 +20,12 @@ export default function CookiePolicy() {
         jsonLd={[breadcrumbLd(crumbs)]}
       />
 
-      <div className="mx-auto max-w-3xl px-4 py-10">
-        <Breadcrumbs crumbs={crumbs} />
-
-        <article>
-          <h1 className="font-serif text-3xl font-bold text-ink sm:text-4xl">Cookie Policy</h1>
-          <p className="mt-2 text-sm text-neutral-500">Ultimo aggiornamento: {LAST_UPDATE}</p>
-
-          <div className="mt-6 space-y-4 text-[16px] leading-[1.7] text-neutral-800">
-            <h2 className="pt-2 font-serif text-xl font-bold text-ink sm:text-2xl">
+      <PaginaServizio
+        crumbs={crumbs}
+        titolo="Cookie Policy"
+        nota={`Ultimo aggiornamento: ${LAST_UPDATE}`}
+      >
+            <h2>
               1. Cosa sono i cookie
             </h2>
             <p>
@@ -39,50 +36,50 @@ export default function CookiePolicy() {
               pubblicità).
             </p>
 
-            <h2 className="pt-4 font-serif text-xl font-bold text-ink sm:text-2xl">
+            <h2>
               2. Categorie di cookie utilizzati
             </h2>
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[560px] border-collapse text-left text-sm">
+            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Categorie di cookie">
+              <table className="tab min-w-[560px]">
                 <thead>
-                  <tr className="border-b-2 border-ink">
-                    <th className="py-2 pr-3 font-semibold text-ink">Categoria</th>
-                    <th className="py-2 pr-3 font-semibold text-ink">Finalità</th>
-                    <th className="py-2 pr-3 font-semibold text-ink">Esempi</th>
-                    <th className="py-2 font-semibold text-ink">Base giuridica</th>
+                  <tr>
+                    <th scope="col">Categoria</th>
+                    <th scope="col">Finalità</th>
+                    <th scope="col">Esempi</th>
+                    <th scope="col">Base giuridica</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr className="border-b border-neutral-200 align-top">
-                    <td className="py-3 pr-3 font-medium text-ink">Tecnici / necessari</td>
-                    <td className="py-3 pr-3">
+                  <tr>
+                    <td>Tecnici / necessari</td>
+                    <td>
                       Navigazione, sicurezza, memorizzazione delle preferenze di consenso.
                     </td>
-                    <td className="py-3 pr-3">Cookie di sessione, preferenza consenso</td>
-                    <td className="py-3">Legittimo interesse — non richiedono consenso</td>
+                    <td>Cookie di sessione, preferenza consenso</td>
+                    <td>Legittimo interesse — non richiedono consenso</td>
                   </tr>
-                  <tr className="border-b border-neutral-200 align-top">
-                    <td className="py-3 pr-3 font-medium text-ink">Analytics</td>
-                    <td className="py-3 pr-3">
+                  <tr>
+                    <td>Analytics</td>
+                    <td>
                       Statistiche di utilizzo in forma anonima/aggregata per migliorare contenuti e
                       performance.
                     </td>
-                    <td className="py-3 pr-3">Google Analytics (es. _ga, _gid)</td>
-                    <td className="py-3">Consenso</td>
+                    <td>Google Analytics (es. _ga, _gid)</td>
+                    <td>Consenso</td>
                   </tr>
-                  <tr className="align-top">
-                    <td className="py-3 pr-3 font-medium text-ink">Marketing / profilazione</td>
-                    <td className="py-3 pr-3">
+                  <tr>
+                    <td>Marketing / profilazione</td>
+                    <td>
                       Pubblicità personalizzata, remarketing e misurazione delle campagne.
                     </td>
-                    <td className="py-3 pr-3">Google AdSense (es. IDE, NID)</td>
-                    <td className="py-3">Consenso</td>
+                    <td>Google AdSense (es. IDE, NID)</td>
+                    <td>Consenso</td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
-            <h2 className="pt-4 font-serif text-xl font-bold text-ink sm:text-2xl">
+            <h2>
               3. Gestione del consenso
             </h2>
             <p>
@@ -95,7 +92,7 @@ export default function CookiePolicy() {
             <p>
               È inoltre possibile gestire o eliminare i cookie dalle impostazioni del browser:
             </p>
-            <ul className="list-disc space-y-1 pl-6">
+            <ul>
               <li>Chrome: Impostazioni → Privacy e sicurezza → Cookie</li>
               <li>Safari: Preferenze → Privacy → Gestione dati siti web</li>
               <li>Firefox: Impostazioni → Privacy e sicurezza → Cookie e dati dei siti web</li>
@@ -105,14 +102,14 @@ export default function CookiePolicy() {
               La disattivazione dei cookie tecnici può compromettere alcune funzionalità del sito.
             </p>
 
-            <h2 className="pt-4 font-serif text-xl font-bold text-ink sm:text-2xl">
+            <h2>
               4. Cookie di terze parti
             </h2>
             <p>
               Previo consenso, il sito può utilizzare servizi di terze parti che installano cookie
               propri:
             </p>
-            <ul className="list-disc space-y-2 pl-6">
+            <ul>
               <li>
                 <strong>Google Analytics</strong> (Google Ireland Ltd.): statistiche di utilizzo del
                 sito con IP anonimizzato. Privacy policy: policies.google.com/privacy. Opt-out:
@@ -129,7 +126,7 @@ export default function CookiePolicy() {
               seconda del servizio: si rimanda alle rispettive informative per i dettagli.
             </p>
 
-            <h2 className="pt-4 font-serif text-xl font-bold text-ink sm:text-2xl">
+            <h2>
               5. Aggiornamenti
             </h2>
             <p>
@@ -137,14 +134,12 @@ export default function CookiePolicy() {
               normative: la versione vigente è quella pubblicata in questa pagina con la data di
               ultimo aggiornamento. Per maggiori informazioni sul trattamento dei dati personali
               consulta la{' '}
-              <a href="/privacy-policy" className="font-medium text-brand underline">
+              <a href="/privacy-policy" className="collega">
                 Privacy Policy
               </a>
               .
             </p>
-          </div>
-        </article>
-      </div>
+      </PaginaServizio>
     </>
   );
 }

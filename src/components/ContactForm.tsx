@@ -82,18 +82,20 @@ export default function ContactForm(){
   useEffect(()=>{if(ref.current) return collega(ref.current)},[]);
   return <div className="richiesta-testata">
     <style>{`
-.richiesta-testata{max-width:680px;margin:20px auto;color:#17283a;font:16px/1.5 system-ui,sans-serif}
-.richiesta-testata form{display:grid;gap:16px;border:1px solid #d5dce2;border-top:4px solid #98301a;border-radius:8px;padding:clamp(14px,3vw,26px);background:white;min-width:0}
+.richiesta-testata{color:#1c1c1c;font-size:16px;line-height:1.5}
+.richiesta-testata form{display:grid;gap:16px;border-top:3px solid #0b0b0b;padding:16px 0 0;min-width:0}
 .richiesta-testata fieldset{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0;padding:0;border:0;margin:0}
-.richiesta-testata label{display:block;font:600 15px/1.45 system-ui,sans-serif;color:#17283a;min-width:0}
-.richiesta-testata :is(input:not([type=checkbox]),textarea,select){display:block;font:400 16px/1.45 system-ui,sans-serif;border:1px solid #8797a6;border-radius:5px;width:100%;min-width:0;max-width:100%;box-sizing:border-box;padding:10px;background:white;color:#17283a;margin-top:5px}
-.richiesta-testata :focus-visible{outline:3px solid #98301a;outline-offset:2px}
-.richiesta-testata button[type=submit],.richiesta-testata a.autore{background:#98301a;color:white;padding:13px 18px;font-weight:650;border-radius:5px;cursor:pointer;text-align:center;border:0}
-.richiesta-testata a,.richiesta-testata button[type=button]{color:#98301a;text-decoration:underline;cursor:pointer;font:inherit}
+.richiesta-testata label{display:block;font-size:15px;font-weight:600;line-height:1.45;color:#0b0b0b;min-width:0}
+.richiesta-testata :is(input:not([type=checkbox]),textarea,select){display:block;font:inherit;font-size:16px;font-weight:400;border:1px solid #767676;border-radius:0;width:100%;min-width:0;max-width:100%;min-height:46px;box-sizing:border-box;padding:10px 12px;background:white;color:#0b0b0b;margin-top:5px}
+.richiesta-testata input[type=checkbox]{width:20px;height:20px;margin-right:6px;vertical-align:-4px;accent-color:#0b0b0b}
+.richiesta-testata :focus-visible{outline:3px solid #d8000f;outline-offset:2px}
+.richiesta-testata button[type=submit],.richiesta-testata a.autore{background:#0b0b0b;color:white;min-height:48px;padding:12px 24px;font-size:16px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none;border:0;justify-self:start}
+.richiesta-testata :is(button[type=submit],a.autore):hover{background:#3a3a3a}
+.richiesta-testata label a,.richiesta-testata button[type=button]{color:#0b0b0b;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit;font-weight:600}
 .richiesta-testata button[type=button]{background:none;border:0;padding:0}
-.richiesta-testata small{display:block;font:400 14px/1.5 system-ui,sans-serif}
-.richiesta-testata [role=alert]{color:#a41616}
-.richiesta-testata [role=status]{background:#e8f6ec;padding:20px}
+.richiesta-testata small{display:block;font-size:14px;font-weight:400;line-height:1.5;color:#444}
+.richiesta-testata [role=alert]{color:#a8000c;font-weight:600}
+.richiesta-testata [role=status]{border-top:3px solid #0b0b0b;padding:16px 0;font-weight:600}
 .richiesta-testata [hidden]{display:none!important}
 `}</style>
     <form ref={ref} method="post" aria-label="Scrivi alla testata">
@@ -102,7 +104,7 @@ export default function ContactForm(){
           {motivi.map(([id,nome])=><option key={id} value={id}>{nome}</option>)}
         </select>
       </label>
-      <a hidden data-per="autore" className="autore" href="/diventa-autore">Vai a Diventa autore →</a>
+      <a hidden data-per="autore" className="autore" href="/diventa-autore">Vai a Diventa autore</a>
       <fieldset disabled>
         <small data-per="articolo" hidden>La redazione valuterà la proposta. La pubblicazione non è garantita. Vuoi promuovere un prodotto? <button type="button">Scegli pubblicità</button></small>
         <label data-per="rettifica" hidden>Titolo o link dell’articolo *<input name="articolo" required maxLength={500}/></label>

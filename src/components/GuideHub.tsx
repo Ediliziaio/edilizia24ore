@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import SeoHead from '@/components/SeoHead';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import TestataSezione from '@/components/TestataSezione';
 import SectionHeading from '@/components/SectionHeading';
 import ArticleCard from '@/components/ArticleCard';
 import AdSlot from '@/components/AdSlot';
@@ -56,37 +57,40 @@ export default function GuideHub() {
         jsonLd={jsonLd}
       />
 
-      <div className="mx-auto max-w-7xl px-4 py-8">
+      <div className="gabbia pb-4 pt-4">
         <Breadcrumbs crumbs={CRUMBS} />
 
-        <header className="mb-8 max-w-3xl">
-          <h1 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">{GUIDE_H1}</h1>
-          <p className="mt-4 leading-relaxed text-neutral-700">{GUIDE_DESCRIPTION}</p>
-          <p className="mt-2 text-sm text-neutral-500">
-            {top10.length + top5.length} guide pubblicate: {top10.length} classifiche Top 10 e {top5.length}{' '}
-            selezioni Top 5
-          </p>
-        </header>
+        <TestataSezione
+          titolo={GUIDE_H1}
+          descrizione={GUIDE_DESCRIPTION}
+          conteggio={
+            <>
+              {top10.length + top5.length} guide pubblicate: {top10.length} classifiche Top 10 e {top5.length}{' '}
+              selezioni Top 5
+            </>
+          }
+        >
 
-        <AdSlot id="leaderboard-guide" format="leaderboard" className="mb-10" />
-
-        <section aria-labelledby="guide-top10-heading" className="mb-14">
-          <SectionHeading title="Top 10 — Le classifiche complete" as="h2" />
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <section aria-labelledby="guide-top10-heading" className="mb-8">
+          <SectionHeading id="guide-top10-heading" title="Top 10 — Le classifiche complete" as="h2" />
+          <div className="grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
             {top10.map((a) => (
               <ArticleCard key={a.slug} article={a} />
             ))}
           </div>
         </section>
 
+        <AdSlot id="leaderboard-guide" format="leaderboard" className="mb-8" />
+
         <section aria-labelledby="guide-top5-heading">
-          <SectionHeading title="Top 5 — Le selezioni rapide" as="h2" />
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <SectionHeading id="guide-top5-heading" title="Top 5 — Le selezioni rapide" as="h2" />
+          <div className="grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
             {top5.map((a) => (
               <ArticleCard key={a.slug} article={a} />
             ))}
           </div>
         </section>
+        </TestataSezione>
       </div>
     </>
   );

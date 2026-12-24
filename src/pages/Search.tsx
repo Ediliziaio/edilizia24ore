@@ -1,13 +1,14 @@
 import { useMemo } from 'react';
-import { Link, useSearchParams } from 'react-router';
+import { useSearchParams } from 'react-router';
 import SeoHead from '@/components/SeoHead';
 import SearchBox from '@/components/SearchBox';
 import ArticleCard from '@/components/ArticleCard';
+import Voci from '@/components/Voci';
 import { articles } from '@/data/articles';
 import { SITE_URL, type Article } from '@/data/types';
 import { tags, tagUrl } from '@/lib/tags';
 
-const POPULAR_LINKS = [
+const SEZIONI = [
   { to: '/categoria/bonus-fisco', label: 'Bonus & Fisco' },
   { to: '/categoria/normative', label: 'Normative' },
   { to: '/categoria/mercato', label: 'Mercato' },
@@ -76,103 +77,69 @@ export default function Search() {
         robots="noindex, follow"
       />
 
-      <div className="mx-auto max-w-7xl px-4 py-8">
-        <header className="mb-8 max-w-3xl">
-          <h1 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
-            Cerca nel sito
-          </h1>
-          <p className="mt-2 text-sm leading-relaxed text-neutral-600 sm:text-base">
-            Cerca per titolo, argomento o parola chiave tra tutti gli articoli di Edilizia 24 Ore.
-          </p>
-          <div className="mt-5">
-            <SearchBox
-              id="search-page-input"
-              size="lg"
-              autoFocus
-              value={query}
-              onValueChange={handleQueryChange}
-            />
+      <div className="gabbia pb-6 pt-6">
+        <header className="mb-6 grid gap-x-12 gap-y-4 lg:grid-cols-2 lg:items-end">
+          <div>
+            <h1 className="tit-pagina">Cerca nel sito</h1>
+            <p className="somm mt-2">
+              Cerca per titolo, argomento o parola chiave tra tutti gli articoli di Edilizia 24 Ore.
+            </p>
           </div>
+          <SearchBox
+            id="search-page-input"
+            size="lg"
+            autoFocus
+            value={query}
+            onValueChange={handleQueryChange}
+          />
         </header>
 
         {trimmed ? (
           <section aria-label="Risultati di ricerca">
-            <p role="status" className="mb-6 text-sm text-neutral-600">
+            <p role="status" className="border-t-[3px] border-ink py-3 text-[17px]">
               {results.length === 0 ? (
                 <>
-                  Nessun risultato per <strong className="text-ink">«{trimmed}»</strong>
+                  Nessun risultato per <strong>«{trimmed}»</strong>
                 </>
               ) : (
                 <>
-                  <strong className="text-ink">
+                  <strong>
                     {results.length} {results.length === 1 ? 'risultato' : 'risultati'}
                   </strong>{' '}
-                  per <strong className="text-ink">«{trimmed}»</strong>
+                  per <strong>«{trimmed}»</strong>
                 </>
               )}
             </p>
 
             {results.length > 0 ? (
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="due">
                 {results.map((a) => (
-                  <ArticleCard key={a.slug} article={a} />
+                  <ArticleCard key={a.slug} article={a} variant="horizontal" conSezione />
                 ))}
               </div>
             ) : (
-              <div className="rounded-md border-2 border-dashed border-neutral-300 bg-neutral-50 p-8 text-center">
-                <h2 className="font-serif text-xl font-bold text-ink">Nessun risultato</h2>
-                <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-neutral-600">
+              <div className="border-t border-neutral-300 pt-4">
+                <h2 className="tit-m">Nessun risultato</h2>
+                <p className="somm mt-1 max-w-prose">
                   Prova con parole più generiche (es. «bonus», «fotovoltaico», «cappotto
-                  termico») oppure esplora le sezioni più lette del portale.
+                  termico») oppure esplora le sezioni.
                 </p>
-                <nav aria-label="Sezioni popolari" className="mt-6 flex flex-wrap justify-center gap-2">
-                  {POPULAR_LINKS.map((l) => (
-                    <Link
-                      key={l.to}
-                      to={l.to}
-                      className="rounded-full border border-neutral-300 bg-white px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-ink transition-colors hover:border-brand hover:text-brand"
-                    >
-                      {l.label}
-                    </Link>
-                  ))}
-                </nav>
+                <Voci etichetta="Sezioni" voci={SEZIONI} />
               </div>
             )}
           </section>
         ) : (
-          <section aria-label="Suggerimenti di ricerca" className="space-y-10">
-            <div>
-              <h2 className="text-sm font-bold uppercase tracking-wider text-ink">
-                Tag più cercati
-              </h2>
-              <nav aria-label="Tag popolari" className="mt-3 flex flex-wrap gap-2">
-                {tags.map((t) => (
-                  <Link
-                    key={t.slug}
-                    to={tagUrl(t)}
-                    className="rounded-full border border-neutral-300 bg-white px-4 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-brand hover:text-brand"
-                  >
-                    {t.label}
-                    <span className="ml-1.5 text-neutral-400">({t.count})</span>
-                  </Link>
-                ))}
-              </nav>
+          <section aria-label="Suggerimenti di ricerca" className="grid gap-x-12 gap-y-6 lg:grid-cols-[2fr_1fr]">
+            <div className="border-t-[3px] border-ink pt-2">
+              <h2 className="capo-tit">Argomenti</h2>
+              <Voci
+                etichetta="Argomenti"
+                voci={tags.map((t) => ({ to: tagUrl(t), label: t.label, conta: t.count }))}
+              />
             </div>
-            <div>
-              <h2 className="text-sm font-bold uppercase tracking-wider text-ink">
-                Sezioni popolari
-              </h2>
-              <nav aria-label="Sezioni popolari" className="mt-3 flex flex-wrap gap-2">
-                {POPULAR_LINKS.map((l) => (
-                  <Link
-                    key={l.to}
-                    to={l.to}
-                    className="rounded-full border border-neutral-300 bg-white px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-ink transition-colors hover:border-brand hover:text-brand"
-                  >
-                    {l.label}
-                  </Link>
-                ))}
-              </nav>
+            <div className="border-t-[3px] border-ink pt-2">
+              <h2 className="capo-tit">Sezioni</h2>
+              <Voci etichetta="Sezioni" voci={SEZIONI} />
             </div>
           </section>
         )}

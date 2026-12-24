@@ -55,7 +55,7 @@ export default function SearchBox({
       method="get"
       role="search"
       onSubmit={handleSubmit}
-      className="flex w-full items-stretch gap-2"
+      className="flex w-full items-stretch"
     >
       <label htmlFor={id} className="sr-only">
         Cerca nel sito
@@ -69,28 +69,14 @@ export default function SearchBox({
         value={query}
         onChange={(e) => handleChange(e.target.value)}
         placeholder={placeholder}
-        className={`min-w-0 flex-1 rounded-md border border-neutral-300 outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 ${
-          large ? 'px-4 py-3 text-base' : 'px-3 py-2 text-sm'
-        }`}
+        className={`campo flex-1 ${large ? 'text-[18px]' : ''}`}
       />
       <button
         type="submit"
         aria-label="Avvia la ricerca"
-        className={`inline-flex shrink-0 items-center gap-2 rounded-md bg-brand font-bold uppercase tracking-wider text-white transition-colors hover:bg-brand-dark ${
-          large ? 'px-5 py-3 text-sm' : 'px-3 py-2 text-xs'
-        }`}
+        className={`bottone shrink-0 ${large ? 'px-7' : 'px-4'}`}
       >
-        <svg
-          width={large ? 18 : 15}
-          height={large ? 18 : 15}
-          viewBox="0 0 20 20"
-          fill="none"
-          aria-hidden="true"
-        >
-          <circle cx="9" cy="9" r="6" stroke="currentColor" strokeWidth="2" />
-          <path d="m13.5 13.5 4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-        </svg>
-        <span className={large ? 'inline' : 'hidden sm:inline'}>Cerca</span>
+        Cerca
       </button>
     </form>
   );

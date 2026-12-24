@@ -1,8 +1,9 @@
 import { useMemo } from 'react';
-import { Link, useParams } from 'react-router';
+import { useParams } from 'react-router';
 import SeoHead from '@/components/SeoHead';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import ArticleCard from '@/components/ArticleCard';
+import Voci from '@/components/Voci';
 import {
   getArticlesByTag,
   getRelatedTags,
@@ -92,40 +93,30 @@ function TagPage({ slug }: { slug: string }) {
         jsonLd={jsonLd}
       />
 
-      <div className="mx-auto max-w-7xl px-4 py-8">
+      <div className="gabbia pb-6 pt-4">
         <Breadcrumbs crumbs={crumbs} />
 
-        <header className="mb-8 max-w-3xl">
-          <p className="text-xs font-bold uppercase tracking-widest text-brand">Tag</p>
-          <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
-            {info.label}
-          </h1>
-          <p className="mt-3 leading-relaxed text-neutral-700">{intro}</p>
+        <header className="mb-5">
+          <h1 className="tit-pagina">{info.label}</h1>
+          <p className="somm mt-1">{intro}</p>
         </header>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="due border-t-[3px] border-ink">
           {list.map((a) => (
-            <ArticleCard key={a.slug} article={a} />
+            <ArticleCard key={a.slug} article={a} variant="horizontal" conSezione />
           ))}
         </div>
 
         {related.length > 0 && (
-          <nav aria-label="Tag correlati" className="mt-12 border-t border-neutral-200 pt-6">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-ink">Tag correlati</h2>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {related.map((t) => (
-                <li key={t.slug}>
-                  <Link
-                    to={tagUrl(t)}
-                    className="inline-block rounded-full border border-neutral-300 bg-white px-4 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-brand hover:text-brand"
-                  >
-                    {t.label}
-                    <span className="ml-1.5 text-neutral-400">({t.count})</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <section aria-labelledby="tag-correlati" className="mt-6 border-t-[3px] border-ink pt-2">
+            <h2 id="tag-correlati" className="capo-tit">
+              Tag correlati
+            </h2>
+            <Voci
+              etichetta="Tag correlati"
+              voci={related.map((t) => ({ to: tagUrl(t), label: t.label, conta: t.count }))}
+            />
+          </section>
         )}
       </div>
     </>
@@ -146,43 +137,26 @@ function UnknownTag({ slug }: { slug: string }) {
         robots="noindex, follow"
       />
 
-      <div className="mx-auto max-w-3xl px-4 py-16 text-center">
-        <p className="font-serif text-5xl font-bold text-brand" aria-hidden="true">
-          #
-        </p>
-        <h1 className="mt-3 font-serif text-3xl font-bold text-ink">Tag non trovato</h1>
-        <p className="mx-auto mt-4 max-w-md leading-relaxed text-neutral-600">
+      <div className="gabbia pb-6 pt-8">
+        <h1 className="tit-pagina">Tag non trovato</h1>
+        <p className="somm mt-2 max-w-prose">
           Il tag <strong className="text-ink">«{slug}»</strong> non corrisponde a nessun
           argomento del portale. Ecco i tag e le sezioni principali per continuare la
           lettura.
         </p>
-
-        {tags.length > 0 && (
-          <nav aria-label="Tutti i tag" className="mt-8 flex flex-wrap justify-center gap-2">
-            {tags.map((t) => (
-              <Link
-                key={t.slug}
-                to={tagUrl(t)}
-                className="rounded-full border border-neutral-300 bg-white px-4 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-brand hover:text-brand"
-              >
-                {t.label}
-                <span className="ml-1.5 text-neutral-400">({t.count})</span>
-              </Link>
-            ))}
-          </nav>
-        )}
-
-        <nav aria-label="Categorie principali" className="mt-10 flex flex-wrap justify-center gap-3">
-          {CATEGORY_LINKS.map((l) => (
-            <Link
-              key={l.to}
-              to={l.to}
-              className="rounded-md border border-neutral-300 px-5 py-2.5 text-sm font-bold uppercase tracking-wider text-ink transition-colors hover:border-brand hover:text-brand"
-            >
-              {l.label}
-            </Link>
-          ))}
-        </nav>
+        <div className="mt-6 grid gap-x-12 gap-y-6 lg:grid-cols-[2fr_1fr]">
+          {tags.length > 0 && (
+            <div className="border-t-[3px] border-ink pt-2">
+              <Voci
+                etichetta="Tutti i tag"
+                voci={tags.map((t) => ({ to: tagUrl(t), label: t.label, conta: t.count }))}
+              />
+            </div>
+          )}
+          <div className="border-t-[3px] border-ink pt-2">
+            <Voci etichetta="Categorie principali" voci={CATEGORY_LINKS} />
+          </div>
+        </div>
       </div>
     </>
   );

@@ -1,5 +1,8 @@
 import type { ComparisonTable as ComparisonTableData } from '@/data/types';
 
+/** Celle con il solo importo («5.500-8.000 €»): restano su una riga. */
+const SOLO_IMPORTO = /^[\d.,\s–-]+€$/;
+
 /**
  * Editorial comparison table for Top-N articles.
  * Responsive: horizontal scroll on small screens with a sticky first column.
@@ -14,23 +17,13 @@ export default function ComparisonTable({
   className?: string;
 }) {
   return (
-    <div
-      className={`overflow-x-auto rounded-md border border-neutral-200 bg-white shadow-sm ${className}`}
-    >
-      <table className="w-full min-w-[680px] border-collapse text-left text-[14px] leading-snug">
-        <caption className="border-b-2 border-brand bg-neutral-50 px-4 py-3 text-left font-serif text-base font-bold text-ink">
-          {table.caption}
-        </caption>
+    <div className={`overflow-x-auto ${className}`} tabIndex={0} role="region" aria-label={table.caption}>
+      <table className="tab max-md:min-w-[660px]">
+        <caption>{table.caption}</caption>
         <thead>
-          <tr className="border-b border-neutral-200 bg-white">
+          <tr>
             {table.columns.map((col, i) => (
-              <th
-                key={i}
-                scope="col"
-                className={`whitespace-nowrap px-4 py-3 text-xs font-bold uppercase tracking-[0.08em] ${
-                  i === 0 ? 'sticky left-0 z-10 bg-inherit text-brand' : 'text-neutral-600'
-                }`}
-              >
+              <th key={i} scope="col" className={i === 0 ? 'left-0 z-10 bg-white max-sm:sticky' : ''}>
                 {col}
               </th>
             ))}
@@ -38,21 +31,14 @@ export default function ComparisonTable({
         </thead>
         <tbody>
           {table.rows.map((row, ri) => (
-            <tr
-              key={ri}
-              className="border-b border-neutral-100 odd:bg-white even:bg-neutral-50 last:border-0"
-            >
+            <tr key={ri}>
               {row.map((cell, ci) =>
                 ci === 0 ? (
-                  <th
-                    key={ci}
-                    scope="row"
-                    className="sticky left-0 z-10 bg-inherit px-4 py-3 font-semibold text-ink"
-                  >
+                  <th key={ci} scope="row" className="left-0 z-10 bg-white max-sm:sticky max-sm:max-w-[150px]">
                     {cell}
                   </th>
                 ) : (
-                  <td key={ci} className="px-4 py-3 text-neutral-700">
+                  <td key={ci} className={SOLO_IMPORTO.test(cell) ? 'whitespace-nowrap' : undefined}>
                     {cell}
                   </td>
                 ),

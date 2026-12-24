@@ -4,39 +4,19 @@ module.exports = {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
+      // Un solo carattere per tutta la testata: Archivo variabile (peso e larghezza).
+      // I titoli usano la larghezza stretta, vedi le classi `.tit*` in index.css.
       fontFamily: {
-        // Modern geometric/grotesque sans everywhere: the legacy `font-serif`
-        // utility is remapped to the same stack, so old classes render sans.
-        serif: [
-          '"Inter"',
-          '"SF Pro Display"',
-          'system-ui',
-          '-apple-system',
-          '"Segoe UI"',
-          'Roboto',
-          '"Helvetica Neue"',
-          'Arial',
-          'sans-serif',
-        ],
-        sans: [
-          '"Inter"',
-          '"SF Pro Display"',
-          'system-ui',
-          '-apple-system',
-          '"Segoe UI"',
-          'Roboto',
-          '"Helvetica Neue"',
-          'Arial',
-          'sans-serif',
-        ],
+        serif: ['"Archivo"', '"Archivo ripiego"', 'Arial', 'sans-serif'],
+        sans: ['"Archivo"', '"Archivo ripiego"', 'Arial', 'sans-serif'],
       },
       colors: {
         brand: {
-          DEFAULT: '#E30613',
-          dark: '#B30510',
+          DEFAULT: '#D8000F',
+          dark: '#A8000C',
           light: '#FDEAEB',
         },
-        ink: '#111111',
+        ink: '#0B0B0B',
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

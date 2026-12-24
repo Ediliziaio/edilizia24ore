@@ -6,6 +6,9 @@ import SectionHeading from '@/components/SectionHeading';
 import ArticleCard from '@/components/ArticleCard';
 import AdSlot from '@/components/AdSlot';
 import GuideHub from '@/components/GuideHub';
+import TestataSezione from '@/components/TestataSezione';
+import Registro from '@/components/Registro';
+import Scadenzario from '@/components/Scadenzario';
 import { getByCategory } from '@/data/articles';
 import {
   CATEGORY_DESCRIPTIONS,
@@ -91,27 +94,28 @@ function AllNews() {
         jsonLd={jsonLd}
       />
 
-      <div className="mx-auto max-w-7xl px-4 py-8">
+      <div className="gabbia pb-4 pt-4">
         <Breadcrumbs crumbs={crumbs} />
 
-        <header className="mb-8 max-w-3xl">
-          <h1 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">{NEWS_H1}</h1>
-          <p className="mt-4 leading-relaxed text-neutral-700">{CATEGORY_DESCRIPTIONS.news}</p>
-          <p className="mt-2 text-sm text-neutral-500">
-            {list.length} {list.length === 1 ? 'articolo pubblicato' : 'articoli pubblicati'}
-          </p>
-        </header>
+        <TestataSezione
+          titolo={NEWS_H1}
+          descrizione={CATEGORY_DESCRIPTIONS.news}
+          conteggio={
+            <>
+              {list.length} {list.length === 1 ? 'articolo pubblicato' : 'articoli pubblicati'}
+            </>
+          }
+        >
 
-        <AdSlot id="leaderboard-category-news" format="leaderboard" className="mb-10" />
-
-        <div className="grid gap-10 lg:grid-cols-3">
-          <div className="lg:col-span-2">
-            {NEWS_SUBCATEGORIES.map((sub) => {
+        <div className="con-lato">
+          <div>
+            {NEWS_SUBCATEGORIES.map((sub, i) => {
               const subList = list.filter((a) => a.subcategory === sub);
               if (!subList.length) return null;
               return (
-                <section key={sub} aria-labelledby={`news-sub-${sub}`} className="mb-12">
+                <section key={sub} aria-labelledby={`news-sub-${newsSubcategoryUrl(sub).split('/').pop()}`} className="mb-6">
                   <SectionHeading
+                    id={`news-sub-${newsSubcategoryUrl(sub).split('/').pop()}`}
                     title={sub}
                     as="h2"
                     moreLink={newsSubcategoryUrl(sub)}
@@ -122,15 +126,26 @@ function AllNews() {
                       <ArticleCard key={a.slug} article={a} variant="horizontal" />
                     ))}
                   </div>
+                  {i === 0 && (
+                    <AdSlot id="leaderboard-category-news" format="leaderboard" className="mt-2" />
+                  )}
                 </section>
               );
             })}
           </div>
 
-          <aside aria-label="Contenuti correlati e pubblicità" className="lg:col-span-1">
-            <AdSlot id="sidebar-category-news" format="sidebar" sticky />
+          <aside aria-label="Contenuti correlati e pubblicità" className="lato">
+            <div>
+              <AdSlot id="sidebar-category-news" format="sidebar" className="lato-segue" />
+            </div>
+            <div>
+              <div className="lato-segue">
+                <Scadenzario forma="colonna" />
+              </div>
+            </div>
           </aside>
         </div>
+        </TestataSezione>
       </div>
     </>
   );
@@ -147,6 +162,11 @@ function NewsSubcategoryPage({ slug }: { slug: NewsSubcategorySlug }) {
 
   const list = useMemo(
     () => getByCategory('news').filter((a) => a.subcategory === sub),
+    [sub],
+  );
+  const breve = list.length < 8;
+  const altre = useMemo(
+    () => getByCategory('news').filter((a) => a.subcategory !== sub).slice(0, 9),
     [sub],
   );
 
@@ -190,32 +210,58 @@ function NewsSubcategoryPage({ slug }: { slug: NewsSubcategorySlug }) {
         jsonLd={jsonLd}
       />
 
-      <div className="mx-auto max-w-7xl px-4 py-8">
+      <div className="gabbia pb-4 pt-4">
         <Breadcrumbs crumbs={crumbs} />
 
-        <header className="mb-8 max-w-3xl">
-          <h1 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">{h1}</h1>
-          <p className="mt-4 leading-relaxed text-neutral-700">{description}</p>
-          <p className="mt-2 text-sm text-neutral-500">
-            {list.length} {list.length === 1 ? 'articolo pubblicato' : 'articoli pubblicati'}
-          </p>
-        </header>
+        <TestataSezione
+          titolo={h1}
+          descrizione={description}
+          conteggio={
+            <>
+              {list.length} {list.length === 1 ? 'articolo pubblicato' : 'articoli pubblicati'}
+            </>
+          }
+        >
 
-        <AdSlot id={`leaderboard-category-${slug}`} format="leaderboard" className="mb-10" />
-
-        <div className="grid gap-10 lg:grid-cols-3">
-          <div className="lg:col-span-2">
-            <div>
-              {list.map((a) => (
+        <div className="con-lato">
+          <div>
+            <div className="border-t-[3px] border-ink">
+              {list.slice(0, 3).map((a) => (
                 <ArticleCard key={a.slug} article={a} variant="horizontal" />
               ))}
             </div>
+            <AdSlot id={`leaderboard-category-${slug}`} format="leaderboard" className="mb-5 mt-1" />
+            {list.slice(3).map((a) => (
+              <ArticleCard key={a.slug} article={a} variant="horizontal" />
+            ))}
+            {/* Sezioni con pochi pezzi: si prosegue con le altre, senza colonne vuote. */}
+            {breve && (
+              <section aria-labelledby="altre-sezioni-heading" className="mt-6">
+                <SectionHeading
+                  id="altre-sezioni-heading"
+                  title="Dalle altre sezioni"
+                  moreLink="/categoria/news"
+                  moreLabel="Tutte le news"
+                />
+                <Registro articoli={altre} />
+              </section>
+            )}
           </div>
 
-          <aside aria-label="Contenuti correlati e pubblicità" className="lg:col-span-1">
-            <AdSlot id={`sidebar-category-${slug}`} format="sidebar" sticky />
+          <aside aria-label="Contenuti correlati e pubblicità" className="lato">
+            <div>
+              <AdSlot id={`sidebar-category-${slug}`} format="sidebar" className="lato-segue" />
+            </div>
+            {!breve && (
+              <div>
+                <div className="lato-segue">
+                  <Scadenzario forma="colonna" />
+                </div>
+              </div>
+            )}
           </aside>
         </div>
+        </TestataSezione>
       </div>
     </>
   );

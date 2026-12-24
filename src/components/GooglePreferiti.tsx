@@ -5,7 +5,7 @@
  */
 export default function GooglePreferiti() {
   return (
-    <div style={{ margin: '12px 0 20px' }}>
+    <div>
       <a
         className="gpref"
         href="https://www.google.com/preferences/favorites?q=edilizia24ore.it"

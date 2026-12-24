@@ -61,7 +61,7 @@ function Sezioni({ voci }: { voci: Sezione[] }) {
     const Elenco = passaggi ? "ol" : "ul";
     return (
       <section key={titolo}>
-        <h2 className="font-serif font-bold">{titolo}</h2>
+        <h2>{titolo}</h2>
         {testo?.map((t) => <p key={t}>{t}</p>)}
         {elenco && <Elenco>{elenco.map((v) => <li key={v}>{v}</li>)}</Elenco>}
       </section>
@@ -71,17 +71,17 @@ function Sezioni({ voci }: { voci: Sezione[] }) {
 
 export default function PaginaAutore() {
   return (
-    <div className="da" style={{ "--ma-colore": "#111111" } as CSSProperties}>
+    <div className="da" style={{ "--ma-colore": "#0b0b0b" } as CSSProperties}>
       <p className="da-intro">{INTRO}</p>
       <a className="da-salta" href="#candidatura">Vai al modulo</a>
       <Sezioni voci={PRIMA} />
-      <h2 className="font-serif font-bold">Invia la candidatura</h2>
+      <h2>Invia la candidatura</h2>
       <ModuloAutore
         formId="c9263a68-9320-4b8c-b2ab-f58b2c945301"
         argomenti={["Bonus ristrutturazione","Ecobonus e Sismabonus","Dichiarazione dei redditi","Controlli e sanzioni","IVA e contratti"]}
         esempio="Es. Bonifico parlante sbagliato: in quali casi si può rimediare, con quale dichiarazione dell’impresa e cosa dice la prassi."
         privacyHref="/privacy-policy"
-        colore="#111111"
+        colore="#0b0b0b"
       />
       <Sezioni voci={DOPO} />
     </div>

@@ -1,5 +1,5 @@
 import SeoHead from '@/components/SeoHead';
-import Breadcrumbs from '@/components/Breadcrumbs';
+import PaginaServizio from '@/components/PaginaServizio';
 import PaginaAutore, { DESCRIZIONE } from '@/components/autore/PaginaAutore';
 import { SITE_URL } from '@/data/types';
 import { breadcrumbLd } from '@/lib/seo';
@@ -18,11 +18,9 @@ export default function DiventaAutore() {
         canonical={`${SITE_URL}/diventa-autore`}
         jsonLd={[breadcrumbLd(crumbs)]}
       />
-      <div className="mx-auto max-w-3xl px-4 py-10">
-        <Breadcrumbs crumbs={crumbs} />
-        <h1 className="mb-6 font-serif text-3xl font-bold text-ink sm:text-4xl">Diventa autore</h1>
+      <PaginaServizio crumbs={crumbs} titolo="Diventa autore">
         <PaginaAutore />
-      </div>
+      </PaginaServizio>
     </>
   );
 }

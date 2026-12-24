@@ -11,7 +11,26 @@ export function formatDateIT(iso: string): string {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
+    timeZone: 'Europe/Rome',
   }).format(new Date(iso));
+}
+
+/** Ora di pubblicazione così com'è scritta nei dati («18:00»); vuota se c'è solo la data. */
+export function oraIT(iso: string): string {
+  return /T(\d{2}:\d{2})/.exec(iso)?.[1] ?? '';
+}
+
+/** Parti di una data per i calendari: giorno, mese, anno, giorno della settimana. */
+export function partiData(iso: string): { giorno: string; mese: string; meseBreve: string; anno: string; settimana: string } {
+  const d = new Date(`${iso.slice(0, 10)}T12:00:00Z`);
+  const f = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('it-IT', { timeZone: 'UTC', ...o }).format(d);
+  return {
+    giorno: f({ day: 'numeric' }),
+    mese: f({ month: 'long' }),
+    meseBreve: f({ month: 'short' }),
+    anno: f({ year: 'numeric' }),
+    settimana: f({ weekday: 'long' }),
+  };
 }
 
 export function categoryUrl(category: Article['category']): string {
