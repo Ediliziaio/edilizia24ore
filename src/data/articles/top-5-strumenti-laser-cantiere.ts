@@ -2,8 +2,8 @@ import type { Article } from '../types';
 
 const article: Article = {
   slug: 'top-5-strumenti-laser-cantiere',
-  title: 'Strumenti laser cantiere 2026: i 5 migliori testati',
-  h1: 'Strumenti laser da cantiere: la Top 5 del 2026 per misurazioni precise',
+  title: 'Laser da cantiere e livelle a linee sotto i 300 euro',
+  h1: 'Strumenti laser da cantiere e livelle a linee per interni',
   category: 'top-5',
   excerpt:
     'Livelle laser, misuratori di distanza e rotanti: la Top 5 2026 dei migliori strumenti laser da cantiere, tra precisione al millimetro, luce verde e prezzi.',
@@ -20,7 +20,7 @@ const article: Article = {
     'prezzo livella laser professionale',
   ],
   publishedAt: '2026-06-24T09:00:00+02:00',
-  updatedAt: '2026-07-13T10:00:00+02:00',
+  updatedAt: '2026-12-25T09:00:00+01:00',
   author: { name: 'Redazione Edilizia 24 Ore', role: '' },
   readingTime: 9,
   faq: [
@@ -50,6 +50,13 @@ const article: Article = {
     },
   ],
   sections: [
+    {
+      heading: 'Come scegliere un laser a linee sotto i 300 euro?',
+      paragraphs: [
+        'Per allineare pensili o posare rivestimenti in una stanza, confronta prima le livelle a linee incrociate. Se devi riportare la stessa quota sulle quattro pareti, verifica se la linea orizzontale copre tutto il perimetro senza spostare lo strumento. Chiedi di provarla alla distanza effettiva di lavoro e con la luce che troverai sul posto.',
+        'Calcola il costo del kit pronto per il lavoro. Esempio ipotetico con prezzi IVA inclusa. Una livella da 249 euro, una staffa da 32 e una batteria da 29 arrivano a 310 euro. Un kit da 289 euro con gli stessi accessori resta entro il budget. Verifica nella scheda della specifica confezione quali accessori sono inclusi e se servono adattatori.',
+      ],
+    },
     {
       heading: 'Strumenti laser da cantiere: la Top 5 2026 in sintesi',
       paragraphs: [
