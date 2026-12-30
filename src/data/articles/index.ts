@@ -54,7 +54,10 @@ import prezziCaseTrimestre from './prezzi-case-iii-trimestre-2026-istat-omi';
 import produzioneCostruzioniOttobre from './produzione-costruzioni-ottobre-2026-istat';
 import rialzoTassiBce from './rialzo-tassi-bce-mutui-casa-costruzioni-2027';
 
+import prezziProduzioneNovembre from './prezzi-produzione-costruzioni-novembre-2026-istat';
+
 const all: Article[] = [
+  prezziProduzioneNovembre,
   librettoImpianto,
   tettoCondominiale,
   verbaleAscensore,
