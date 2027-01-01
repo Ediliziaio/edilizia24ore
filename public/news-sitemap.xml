@@ -2,47 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
-    <loc>https://www.edilizia24ore.it/articolo/rialzo-tassi-bce-mutui-casa-costruzioni-2027</loc>
+    <loc>https://www.edilizia24ore.it/articolo/fiducia-imprese-costruzioni-dicembre-2026-istat</loc>
     <news:news>
       <news:publication>
         <news:name>Edilizia 24 Ore</news:name>
         <news:language>it</news:language>
       </news:publication>
-      <news:publication_date>2026-12-19T17:00:00.000Z</news:publication_date>
-      <news:title>BCE al 2,75%: mutui e case nel 2027</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.edilizia24ore.it/articolo/produzione-costruzioni-ottobre-2026-istat</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Edilizia 24 Ore</news:name>
-        <news:language>it</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-19T05:00:00.000Z</news:publication_date>
-      <news:title>Costruzioni: a ottobre +0,6%, l’anno resta in calo</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.edilizia24ore.it/articolo/prezzi-case-iii-trimestre-2026-istat-omi</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Edilizia 24 Ore</news:name>
-        <news:language>it</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T17:00:00.000Z</news:publication_date>
-      <news:title>Prezzi case +4% nel III trimestre 2026</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://www.edilizia24ore.it/articolo/transizione-50-erogazione-contributo-progetti-ammessi</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Edilizia 24 Ore</news:name>
-        <news:language>it</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T10:00:00.000Z</news:publication_date>
-      <news:title>Transizione 5.0: domanda di erogazione entro il 15 aprile 2027</news:title>
+      <news:publication_date>2027-01-01T10:00:00.000Z</news:publication_date>
+      <news:title>Fiducia delle imprese di costruzione: 95,8 a dicembre, perché ordini e occupazione raccontano cose diverse</news:title>
     </news:news>
   </url>
 </urlset>

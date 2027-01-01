@@ -56,7 +56,10 @@ import rialzoTassiBce from './rialzo-tassi-bce-mutui-casa-costruzioni-2027';
 
 import prezziProduzioneNovembre from './prezzi-produzione-costruzioni-novembre-2026-istat';
 
+import fiduciaCostruzioniDicembre from './fiducia-imprese-costruzioni-dicembre-2026-istat';
+
 const all: Article[] = [
+  fiduciaCostruzioniDicembre,
   prezziProduzioneNovembre,
   librettoImpianto,
   tettoCondominiale,
